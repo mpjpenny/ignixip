@@ -390,3 +390,28 @@ footer li a:hover { color: var(--acc2); }
     .guide-cta { flex-direction: column; align-items: flex-start; padding: 22px; }
     .guide-cta .ix-btn { width: 100%; }
 }
+
+.seo h3 { font-size: 20px; letter-spacing: -0.02em; margin: 18px 0 8px; }
+.leak-verdict { border-radius: 14px; padding: 16px 18px; margin: 0 0 12px; font-weight: 700; font-size: 20px; letter-spacing: -0.02em; line-height: 1.35; }
+.leak-verdict.ok { border: 1px solid rgba(52, 211, 153, 0.45); background: rgba(52, 211, 153, 0.08); color: var(--ok); }
+.leak-verdict.leak { border: 1px solid rgba(251, 191, 36, 0.5); background: rgba(251, 191, 36, 0.1); color: #fbbf24; }
+.leak-verdict.blocked { border: 1px solid var(--line); background: var(--bg2); color: var(--mut); }
+.leak-summary, .leak-site, .leak-pending, .leak-note { color: var(--mut); }
+.leak-summary { margin: 0 0 12px; }
+.leak-site { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; margin: 0 0 8px; }
+.leak-pending { margin: 0; }
+.leak-note { margin: 8px 0 0; font-size: 15px; }
+.leak-list { list-style: none; margin: 0 0 12px; padding: 0; }
+.leak-row { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.leak-addr { font-family: 'JetBrains Mono', ui-monospace, monospace; overflow-wrap: anywhere; }
+.leak-type { color: var(--mut); font-size: 14px; }
+.leak-tool .ix-btn { margin-top: 14px; }
+.leak-tool .ix-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.leak-copy ul { color: var(--text-muted); margin: 0 0 16px; padding-left: 1.25em; }
+.leak-copy li { margin: 8px 0; }
+.leak-copy li strong, .leak-copy h2 { color: var(--tx); }
+.seo .leak-copy h2 { margin-top: 28px; }
+@media (max-width: 700px) {
+    .leak-row { flex-direction: column; align-items: flex-start; gap: 2px; }
+    .leak-tool .ix-btn { width: 100%; }
+}
