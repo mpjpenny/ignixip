@@ -66,6 +66,21 @@ TOOLS = [
         ],
     },
     {
+        "slug": "vpn-check",
+        "client": "vpncheck",
+        "title": "VPN check",
+        "h1": "VPN check",
+        "description": "See how a VPN, proxy, or Tor connection looks from the internet: the public address, DNS resolvers, and whether WebRTC reveals a different IP.",
+        "lead": "One summary, then the public address, the DNS resolvers, and the WebRTC leak test.",
+        "body": "Use this while a VPN, proxy, or Tor is connected. It shows the address sites see, the resolvers that looked up a name for this browser, and whether WebRTC gathered a different public address. The WebRTC part is the same test as the WebRTC leak test.",
+        "faqs": [
+            ("What does Looks private mean?", "The public address is a known VPN or a Tor exit, the DNS resolvers match that network or a chosen DNS provider such as Cloudflare, Google, or Quad9, and WebRTC did not reveal a different public IP."),
+            ("What is a DNS leak?", "A DNS leak is when the public address is a VPN, datacentre, or Tor exit, but a resolver on a different network, often a home ISP, still answers the lookup. A resolver that matches the VPN, or a chosen provider such as Cloudflare, Google, or Quad9, is not a leak."),
+            ("What does this page send, and is it stored?", "The WebRTC test talks to stun.l.google.com, stun.cloudflare.com, and api.ipify.org. The address and DNS checks talk to tools.ignixip.com. The DNS test also asks your resolver to look up a random name under dl.ignixip.com. That name is kept for about 10 minutes and then dropped. This page adds no tracker."),
+            ("Why does a card say it is temporarily unavailable?", "The address and DNS checks need tools.ignixip.com. If that service does not answer, that card says so and the other checks still run."),
+        ],
+    },
+    {
         "slug": "blacklist-check",
         "tab": "bl",
         "embed": "blacklist",
@@ -222,6 +237,7 @@ def footer():
                 <ul>
                     <li><a href="/tools/ip-lookup/">IP lookup</a></li>
                     <li><a href="/tools/webrtc-leak-test/">WebRTC leak test</a></li>
+                    <li><a href="/tools/vpn-check/">VPN check</a></li>
                     <li><a href="/tools/dns-lookup/">DNS lookup</a></li>
                     <li><a href="/tools/asn-lookup/">ASN lookup</a></li>
                     <li><a href="/tools/blacklist-check/">Blacklist check</a></li>
@@ -463,6 +479,49 @@ def webrtc_sections():
 </ul>
 <p>If the address this site sees is a shared VPN exit, and a website or a mail server is refusing it, that is a listing of the exit, not a WebRTC leak. Read <a href="/guides/why-is-my-vpn-ip-blacklisted/">why a VPN IP is blacklisted</a>.</p>
 <p>Nothing from this test is sent to ignixip. The only requests the test adds are those two STUN servers and <code>api.ipify.org</code>, the same IP detection <a href="/my-ip.html">What is my IP</a> uses. Candidate addresses stay in this page.</p>
+<p>The <a href="/tools/vpn-check/">VPN check</a> runs this WebRTC test together with the public address and a DNS leak test.</p>
+</div>
+"""
+
+
+def vpncheck_sections():
+    return """
+<div id="vpn-check" class="vpn-check" aria-busy="true">
+    <div id="vpn-summary" class="vpn-summary pending" data-summary="pending" role="status">
+        <p class="vpn-summary-title">Checking this connection…</p>
+    </div>
+    <div class="vpn-cards">
+        <section class="vpn-card" id="vpn-ip" aria-labelledby="vpn-ip-title">
+            <h2 id="vpn-ip-title">Public IP</h2>
+            <div id="vpn-ip-body"><p class="vpn-pending">Checking the address this connection uses…</p></div>
+        </section>
+        <section class="vpn-card" id="vpn-dns" aria-labelledby="vpn-dns-title">
+            <h2 id="vpn-dns-title">DNS</h2>
+            <div id="vpn-dns-body"><p class="vpn-pending">Checking which resolvers answered…</p></div>
+        </section>
+        <section class="vpn-card vpn-card-webrtc" id="vpn-webrtc" aria-labelledby="vpn-webrtc-title">
+            <h2 id="vpn-webrtc-title">WebRTC</h2>
+            <p class="vpn-card-lead">This card is the <a href="/tools/webrtc-leak-test/">WebRTC leak test</a>. A hostname ending in .local is not a leak.</p>
+            <div class="widget leak-tool" id="webrtc-leak">
+                <div id="leak-result" aria-live="polite">
+                    <p class="leak-pending">Checking this browser…</p>
+                </div>
+                <button class="ix-btn pri" type="button" id="leak-again">Test again</button>
+            </div>
+        </section>
+    </div>
+    <button class="ix-btn pri" type="button" id="vpn-again">Check again</button>
+</div>
+<noscript><p>This check needs JavaScript. It still does not add a tracker.</p></noscript>
+<h2>What the result means</h2>
+<div class="leak-copy">
+<p><strong>Public IP.</strong> The card names the address, the ISP or organisation, and the country returned for this connection. It then says what sites will likely think: a home connection, a VPN, a datacentre, or Tor. The lookup link opens the full report for that address.</p>
+<p><strong>DNS.</strong> The browser looks up six random names. The resolvers that ask about those names are listed. If a resolver belongs to your ISP while the public address is a VPN, a datacentre, or Tor, that is a DNS leak. A resolver that matches the public address network, or a chosen DNS provider such as Cloudflare, Google, or Quad9, is not a leak. Compare the resolver organisation and ASN with the public-address card.</p>
+<p><strong>WebRTC.</strong> The card above is the same test as the <a href="/tools/webrtc-leak-test/">WebRTC leak test</a>, including the same script. A public address that differs from the one <code>api.ipify.org</code> reports is a possible leak. A name ending in <code>.local</code> is not.</p>
+<h2>What this page sends</h2>
+<p>The WebRTC test creates an <code>RTCPeerConnection</code> and asks <code>stun.l.google.com:19302</code> and <code>stun.cloudflare.com:3478</code> for ICE candidates. It also asks <code>api.ipify.org</code> for the address this page sees, the same service as <a href="/my-ip.html">What is my IP</a>. Candidate addresses stay in the page.</p>
+<p>The public-address check requests <code>https://tools.ignixip.com/api/vpncheck</code>. That server sees the IP this browser uses to reach it. The DNS check picks a random 16-character name and loads <code>https://&lt;token&gt;-1.dl.ignixip.com/</code> through <code>-6</code>. Those loads are expected to fail. It then asks <code>https://tools.ignixip.com/api/dnsleak/&lt;token&gt;</code> which resolvers queried the name. The token is kept for about 10 minutes so the result can be read, then dropped. This page does not add a tracker.</p>
+<p>If the public address is a VPN or a datacentre, sites and mail servers may refuse it because the exit is shared. Read <a href="/guides/why-is-my-vpn-ip-blacklisted/">why a VPN IP is blacklisted</a>.</p>
 </div>
 """
 
@@ -474,6 +533,8 @@ def tool_page(tool, guides):
     body_html = tool["body"] if tool.get("body_html") else esc(tool["body"])
     if tool.get("client") == "webrtc":
         middle = webrtc_sections()
+    elif tool.get("client") == "vpncheck":
+        middle = vpncheck_sections()
     else:
         middle = "%s<h2>Use the tool</h2>\n%s" % (
             tool_guide_links(tool["slug"], guides),
@@ -509,6 +570,8 @@ if (/[?&]q=/.test(location.search)) {
     ]
     if tool.get("client") == "webrtc":
         extra = '<script src="/webrtc-leak.js"></script>\n'
+    elif tool.get("client") == "vpncheck":
+        extra = '<script src="/webrtc-leak.js"></script>\n<script src="/vpn-check.js"></script>\n'
     elif tool.get("embed") in ("dns", "dmarc"):
         extra = '<script src="/watch-cta.js"></script>\n'
     else:
@@ -797,12 +860,18 @@ def main():
         text = text.rstrip() + "\nSitemap: https://ignixip.com/sitemap.xml\n"
     robots.write_text(text if text.endswith("\n") else text + "\n", encoding="utf-8")
     guide_slugs = {guide["slug"] for guide in guides}
-    for href in guide_hrefs(webrtc_sections()):
-        check_guide_link(href, guide_slugs)
+    for fragment in (webrtc_sections(), vpncheck_sections()):
+        for href in guide_hrefs(fragment):
+            check_guide_link(href, guide_slugs)
+    required_links = (
+        'href="/tools/webrtc-leak-test/"',
+        'href="/tools/vpn-check/"',
+    )
     for rel in ("index.html", "watch/index.html", "privacy/index.html", "my-ip.html"):
         text = (ROOT / rel).read_text(encoding="utf-8")
-        if 'href="/tools/webrtc-leak-test/"' not in text:
-            raise SystemExit("%s is missing the WebRTC leak test link" % rel)
+        for href in required_links:
+            if href not in text:
+                raise SystemExit("%s is missing %s" % (rel, href))
     print("internal links ok")
     print("ips", len(ips), "asns", len(asns), "tools", len(TOOLS), "guides", len(guides), "urls", len(locs))
     return 0
