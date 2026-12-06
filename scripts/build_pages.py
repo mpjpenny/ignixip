@@ -52,6 +52,20 @@ TOOLS = [
         ],
     },
     {
+        "slug": "webrtc-leak-test",
+        "client": "webrtc",
+        "title": "WebRTC leak test",
+        "h1": "WebRTC leak test",
+        "description": "See whether your browser is exposing a public IPv4 or IPv6 address through WebRTC that differs from the address this site sees. Runs in your browser.",
+        "lead": "Check whether WebRTC is showing a public IP that is not the address this site sees. A hostname ending in .local is not a leak.",
+        "body": "WebRTC gathers addresses a browser can be reached on. A server-reflexive address is the public IP a STUN server sees. This page compares those public addresses with the IP this site sees. A hostname ending in .local is an mDNS name, not a public address, and it is not a leak.",
+        "faqs": [
+            ("What counts as a WebRTC leak?", "A public address the browser gathered that is not the address this site sees. Local addresses and .local mDNS names do not count."),
+            ("Does this page upload the candidates?", "No. The browser talks to the STUN servers named on the page and to the same IP detection service as What is my IP. The result stays in the page."),
+            ("Why might WebRTC show an address when I am not using a VPN?", "With no VPN, that public address is often the same one this site sees, so the result is no leak. An extra address, including IPv6, is reported as a possible leak because it is a different public IP."),
+        ],
+    },
+    {
         "slug": "blacklist-check",
         "tab": "bl",
         "embed": "blacklist",
@@ -207,6 +221,7 @@ def footer():
                 <h4>Tools</h4>
                 <ul>
                     <li><a href="/tools/ip-lookup/">IP lookup</a></li>
+                    <li><a href="/tools/webrtc-leak-test/">WebRTC leak test</a></li>
                     <li><a href="/tools/dns-lookup/">DNS lookup</a></li>
                     <li><a href="/tools/asn-lookup/">ASN lookup</a></li>
                     <li><a href="/tools/blacklist-check/">Blacklist check</a></li>
@@ -420,11 +435,50 @@ def tool_guide_links(slug, guides):
     return "<p>%s: %s.</p>\n" % (label, joined)
 
 
+def webrtc_sections():
+    return """
+<h2>Run the test</h2>
+<div class="widget leak-tool" id="webrtc-leak">
+    <div id="leak-result" aria-live="polite">
+        <p class="leak-pending">Checking this browser…</p>
+    </div>
+    <button class="ix-btn pri" type="button" id="leak-again">Test again</button>
+</div>
+<noscript><p>This test needs JavaScript. It still does not send a result to ignixip.</p></noscript>
+<h2>What the result means</h2>
+<div class="leak-copy">
+<p>The test creates an <code>RTCPeerConnection</code> and asks <code>stun.l.google.com:19302</code> and <code>stun.cloudflare.com:3478</code> for ICE candidates. A server-reflexive candidate (<code>srflx</code>) is a public IPv4 or IPv6 address that a STUN server sees. The page compares those public addresses with the address from <a href="/my-ip.html">What is my IP</a>, which comes from <code>api.ipify.org</code>.</p>
+<ul>
+<li><strong>No leak.</strong> Every public address WebRTC showed is that same address, or WebRTC showed no public address.</li>
+<li><strong>Possible leak: WebRTC shows a different public IP.</strong> At least one public address is different. A VPN or proxy is not covering that path. An extra IPv6 address counts when this site sees only IPv4.</li>
+<li><strong>WebRTC blocked/disabled.</strong> The browser produced no candidates.</li>
+</ul>
+<p>A hostname ending in <code>.local</code> is mDNS. It stands in for a local address so the page does not learn that address. It is not a public IP, and it is not a leak. A private address such as <code>192.168.1.1</code> is on your own network and is not the public address this comparison uses.</p>
+<h2>How to stop a leak</h2>
+<p>Where the tunnel sits decides what works.</p>
+<ul>
+<li><strong>VPN application.</strong> Turn on its WebRTC or leak-protection setting if it has one. The name differs by app. A VPN that covers the whole system usually makes the reflexive address match the exit this site sees. A proxy used only for website requests often leaves STUN on UDP outside that proxy, so the reflexive address can still be the one your provider assigned.</li>
+<li><strong>Firefox.</strong> In <code>about:config</code>, set <code>media.peerconnection.enabled</code> to <code>false</code> to turn WebRTC off. This test should then report it blocked. To keep WebRTC on but stop it using a path outside a proxy you configured, set <code>media.peerconnection.ice.proxy_only</code> to <code>true</code>. Setting <code>media.peerconnection.ice.relay_only</code> to <code>true</code> drops host and reflexive addresses. A TURN server on that path still sees the public address.</li>
+<li><strong>Chrome.</strong> Settings has no WebRTC switch. The control is the <code>WebRtcIPHandling</code> policy. <code>disable_non_proxied_udp</code> sends WebRTC through a configured proxy. <code>default_public_interface_only</code> uses only the default route, which is the VPN exit when the VPN covers the whole system. An extension can set that policy. mDNS already hides LAN addresses. It does not hide a public reflexive address.</li>
+</ul>
+<p>If the address this site sees is a shared VPN exit, and a website or a mail server is refusing it, that is a listing of the exit, not a WebRTC leak. Read <a href="/guides/why-is-my-vpn-ip-blacklisted/">why a VPN IP is blacklisted</a>.</p>
+<p>Nothing from this test is sent to ignixip. The only requests the test adds are those two STUN servers and <code>api.ipify.org</code>, the same IP detection <a href="/my-ip.html">What is my IP</a> uses. Candidate addresses stay in this page.</p>
+</div>
+"""
+
+
 def tool_page(tool, guides):
     canonical = "%s/tools/%s/" % (ORIGIN, tool["slug"])
     title = "%s | ignixip" % tool["title"]
     faq_json, faq_html = faq_block(tool["faqs"])
     body_html = tool["body"] if tool.get("body_html") else esc(tool["body"])
+    if tool.get("client") == "webrtc":
+        middle = webrtc_sections()
+    else:
+        middle = "%s<h2>Use the tool</h2>\n%s" % (
+            tool_guide_links(tool["slug"], guides),
+            widget(tool["embed"], "", tool["placeholder"], tool["button"], textarea=tool.get("textarea", False), auto=False),
+        )
     body = """
 <script>
 if (/[?&]q=/.test(location.search)) {
@@ -437,11 +491,10 @@ if (/[?&]q=/.test(location.search)) {
 <h1>%s</h1>
 <p class="lead">%s</p>
 <p>%s</p>
-%s<h2>Use the tool</h2>
 %s
 <h2>Questions</h2>
 %s
-""" % (esc(tool["h1"]), esc(tool["lead"]), body_html, tool_guide_links(tool["slug"], guides), widget(tool["embed"], "", tool["placeholder"], tool["button"], textarea=tool.get("textarea", False), auto=False), faq_html)
+""" % (esc(tool["h1"]), esc(tool["lead"]), body_html, middle, faq_html)
     graph = [
         {
             "@type": "WebApplication",
@@ -454,7 +507,12 @@ if (/[?&]q=/.test(location.search)) {
         },
         {"@type": "FAQPage", "mainEntity": faq_json},
     ]
-    extra = '<script src="/watch-cta.js"></script>\n' if tool.get("embed") in ("dns", "dmarc") else ""
+    if tool.get("client") == "webrtc":
+        extra = '<script src="/webrtc-leak.js"></script>\n'
+    elif tool.get("embed") in ("dns", "dmarc"):
+        extra = '<script src="/watch-cta.js"></script>\n'
+    else:
+        extra = ""
     return page(title, tool["description"], canonical, body, {"@context": "https://schema.org", "@graph": graph}, extra)
 
 
@@ -738,6 +796,14 @@ def main():
     if "Sitemap:" not in text:
         text = text.rstrip() + "\nSitemap: https://ignixip.com/sitemap.xml\n"
     robots.write_text(text if text.endswith("\n") else text + "\n", encoding="utf-8")
+    guide_slugs = {guide["slug"] for guide in guides}
+    for href in guide_hrefs(webrtc_sections()):
+        check_guide_link(href, guide_slugs)
+    for rel in ("index.html", "watch/index.html", "privacy/index.html", "my-ip.html"):
+        text = (ROOT / rel).read_text(encoding="utf-8")
+        if 'href="/tools/webrtc-leak-test/"' not in text:
+            raise SystemExit("%s is missing the WebRTC leak test link" % rel)
+    print("internal links ok")
     print("ips", len(ips), "asns", len(asns), "tools", len(TOOLS), "guides", len(guides), "urls", len(locs))
     return 0
 

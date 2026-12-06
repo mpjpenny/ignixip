@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>WebRTC leak test | ignixip</title>
+    <meta name="description" content="See whether your browser is exposing a public IPv4 or IPv6 address through WebRTC that differs from the address this site sees. Runs in your browser.">
+    <link rel="canonical" href="https://ignixip.com/tools/webrtc-leak-test/">
+    <meta property="og:title" content="WebRTC leak test | ignixip">
+    <meta property="og:description" content="See whether your browser is exposing a public IPv4 or IPv6 address through WebRTC that differs from the address this site sees. Runs in your browser.">
+    <meta property="og:url" content="https://ignixip.com/tools/webrtc-leak-test/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary">
+    <link rel="stylesheet" href="/site.css">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "ignixip WebRTC leak test", "url": "https://ignixip.com/tools/webrtc-leak-test/", "applicationCategory": "SecurityApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "See whether your browser is exposing a public IPv4 or IPv6 address through WebRTC that differs from the address this site sees. Runs in your browser."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What counts as a WebRTC leak?", "acceptedAnswer": {"@type": "Answer", "text": "A public address the browser gathered that is not the address this site sees. Local addresses and .local mDNS names do not count."}}, {"@type": "Question", "name": "Does this page upload the candidates?", "acceptedAnswer": {"@type": "Answer", "text": "No. The browser talks to the STUN servers named on the page and to the same IP detection service as What is my IP. The result stays in the page."}}, {"@type": "Question", "name": "Why might WebRTC show an address when I am not using a VPN?", "acceptedAnswer": {"@type": "Answer", "text": "With no VPN, that public address is often the same one this site sees, so the result is no leak. An extra address, including IPv6, is reported as a possible leak because it is a different public IP."}}]}]}</script>
+</head>
+<body>
+
+<header>
+    <div class="wrap nav">
+        <a class="logo" href="/"><span class="ix">IX</span>ignixip</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-links" onclick="var open=document.body.classList.toggle('nav-open');this.setAttribute('aria-expanded',open?'true':'false')">Menu</button>
+        <nav class="links" id="site-links" onclick="document.body.classList.remove('nav-open')">
+            <a href="/">Lookup</a>
+            <a href="/tools/ip-lookup/">Tools</a>
+            <a href="/guides/">Guides</a>
+            <a href="/watch/">Watch</a>
+            <a href="/my-ip.html">What is my IP</a>
+            <a href="/#faq">FAQ</a>
+            <a href="/api.html">API</a>
+        </nav>
+        <a class="nav-cta" href="/tools/bulk-check/">Bulk check — free</a>
+    </div>
+</header>
+
+<main class="seo"><div class="wrap">
+
+<script>
+if (/[?&]q=/.test(location.search)) {
+    var shareRobots = document.createElement('meta');
+    shareRobots.name = 'robots';
+    shareRobots.content = 'noindex, follow';
+    document.head.appendChild(shareRobots);
+}
+</script>
+<h1>WebRTC leak test</h1>
+<p class="lead">Check whether WebRTC is showing a public IP that is not the address this site sees. A hostname ending in .local is not a leak.</p>
+<p>WebRTC gathers addresses a browser can be reached on. A server-reflexive address is the public IP a STUN server sees. This page compares those public addresses with the IP this site sees. A hostname ending in .local is an mDNS name, not a public address, and it is not a leak.</p>
+
+<h2>Run the test</h2>
+<div class="widget leak-tool" id="webrtc-leak">
+    <div id="leak-result" aria-live="polite">
+        <p class="leak-pending">Checking this browser…</p>
+    </div>
+    <button class="ix-btn pri" type="button" id="leak-again">Test again</button>
+</div>
+<noscript><p>This test needs JavaScript. It still does not send a result to ignixip.</p></noscript>
+<h2>What the result means</h2>
+<div class="leak-copy">
+<p>The test creates an <code>RTCPeerConnection</code> and asks <code>stun.l.google.com:19302</code> and <code>stun.cloudflare.com:3478</code> for ICE candidates. A server-reflexive candidate (<code>srflx</code>) is a public IPv4 or IPv6 address that a STUN server sees. The page compares those public addresses with the address from <a href="/my-ip.html">What is my IP</a>, which comes from <code>api.ipify.org</code>.</p>
+<ul>
+<li><strong>No leak.</strong> Every public address WebRTC showed is that same address, or WebRTC showed no public address.</li>
+<li><strong>Possible leak: WebRTC shows a different public IP.</strong> At least one public address is different. A VPN or proxy is not covering that path. An extra IPv6 address counts when this site sees only IPv4.</li>
+<li><strong>WebRTC blocked/disabled.</strong> The browser produced no candidates.</li>
+</ul>
+<p>A hostname ending in <code>.local</code> is mDNS. It stands in for a local address so the page does not learn that address. It is not a public IP, and it is not a leak. A private address such as <code>192.168.1.1</code> is on your own network and is not the public address this comparison uses.</p>
+<h2>How to stop a leak</h2>
+<p>Where the tunnel sits decides what works.</p>
+<ul>
+<li><strong>VPN application.</strong> Turn on its WebRTC or leak-protection setting if it has one. The name differs by app. A VPN that covers the whole system usually makes the reflexive address match the exit this site sees. A proxy used only for website requests often leaves STUN on UDP outside that proxy, so the reflexive address can still be the one your provider assigned.</li>
+<li><strong>Firefox.</strong> In <code>about:config</code>, set <code>media.peerconnection.enabled</code> to <code>false</code> to turn WebRTC off. This test should then report it blocked. To keep WebRTC on but stop it using a path outside a proxy you configured, set <code>media.peerconnection.ice.proxy_only</code> to <code>true</code>. Setting <code>media.peerconnection.ice.relay_only</code> to <code>true</code> drops host and reflexive addresses. A TURN server on that path still sees the public address.</li>
+<li><strong>Chrome.</strong> Settings has no WebRTC switch. The control is the <code>WebRtcIPHandling</code> policy. <code>disable_non_proxied_udp</code> sends WebRTC through a configured proxy. <code>default_public_interface_only</code> uses only the default route, which is the VPN exit when the VPN covers the whole system. An extension can set that policy. mDNS already hides LAN addresses. It does not hide a public reflexive address.</li>
+</ul>
+<p>If the address this site sees is a shared VPN exit, and a website or a mail server is refusing it, that is a listing of the exit, not a WebRTC leak. Read <a href="/guides/why-is-my-vpn-ip-blacklisted/">why a VPN IP is blacklisted</a>.</p>
+<p>Nothing from this test is sent to ignixip. The only requests the test adds are those two STUN servers and <code>api.ipify.org</code>, the same IP detection <a href="/my-ip.html">What is my IP</a> uses. Candidate addresses stay in this page.</p>
+</div>
+
+<h2>Questions</h2>
+<details><summary>What counts as a WebRTC leak?</summary><p>A public address the browser gathered that is not the address this site sees. Local addresses and .local mDNS names do not count.</p></details>
+<details><summary>Does this page upload the candidates?</summary><p>No. The browser talks to the STUN servers named on the page and to the same IP detection service as What is my IP. The result stays in the page.</p></details>
+<details><summary>Why might WebRTC show an address when I am not using a VPN?</summary><p>With no VPN, that public address is often the same one this site sees, so the result is no leak. An extra address, including IPv6, is reported as a possible leak because it is a different public IP.</p></details>
+
+</div></main>
+
+<footer>
+    <div class="wrap">
+        <div class="fgrid">
+            <div>
+                <a class="logo" href="/"><span class="ix">IX</span>ignixip</a>
+                <p class="footer-blurb">Free IP, DNS and blacklist intelligence. A community tool by Ignix.</p>
+            </div>
+            <div>
+                <h4>Tools</h4>
+                <ul>
+                    <li><a href="/tools/ip-lookup/">IP lookup</a></li>
+                    <li><a href="/tools/webrtc-leak-test/">WebRTC leak test</a></li>
+                    <li><a href="/tools/dns-lookup/">DNS lookup</a></li>
+                    <li><a href="/tools/asn-lookup/">ASN lookup</a></li>
+                    <li><a href="/tools/blacklist-check/">Blacklist check</a></li>
+                    <li><a href="/tools/dmarc-check/">DMARC check</a></li>
+                    <li><a href="/tools/header-analyzer/">Header analyser</a></li>
+                    <li><a href="/tools/bulk-check/">Bulk check</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Network</h4>
+                <ul>
+                    <li><a href="/ip/8.8.8.8/">8.8.8.8</a></li>
+                    <li><a href="/ip/1.1.1.1/">1.1.1.1</a></li>
+                    <li><a href="/asn/AS15169/">AS15169 Google</a></li>
+                    <li><a href="/asn/AS13335/">AS13335 Cloudflare</a></li>
+                    <li><a href="/my-ip.html">What is my IP</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>More</h4>
+                <ul>
+                    <li><a href="/watch/">Watch</a></li>
+                    <li><a href="/privacy/">Privacy</a></li>
+                    <li><a href="https://ignix.co.uk">Ignix</a></li>
+                    <li><a href="/api.html">API</a></li>
+                    <li><a href="/guides/">Guides</a></li>
+                    <li><a href="/guide.html">Blacklist guide</a></li>
+                    <li><a href="/dmarc.html">DMARC reports</a></li>
+                    <li><a href="/">Home</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="legal"><span>© 2026 Ignix. All rights reserved.</span><span>Data sources: public DNS, RDAP, AbuseIPDB</span></div>
+    </div>
+</footer>
+
+<script src="/webrtc-leak.js"></script>
+<script src="/indexed.js"></script>
+<script src="/share.js"></script>
+<script src="/embed.js"></script>
+</body>
+</html>
