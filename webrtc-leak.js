@@ -419,7 +419,8 @@
         sameAddress: sameAddress,
         displayAddress: displayAddress,
         renderResult: renderResult,
-        classifyAddress: classifyAddress
+        classifyAddress: classifyAddress,
+        run: run
     };
 
     if (typeof module === 'object' && module.exports) module.exports = api;

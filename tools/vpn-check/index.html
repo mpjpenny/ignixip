@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>VPN check | ignixip</title>
+    <meta name="description" content="See how a VPN, proxy, or Tor connection looks from the internet: the public address, DNS resolvers, and whether WebRTC reveals a different IP.">
+    <link rel="canonical" href="https://ignixip.com/tools/vpn-check/">
+    <meta property="og:title" content="VPN check | ignixip">
+    <meta property="og:description" content="See how a VPN, proxy, or Tor connection looks from the internet: the public address, DNS resolvers, and whether WebRTC reveals a different IP.">
+    <meta property="og:url" content="https://ignixip.com/tools/vpn-check/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary">
+    <link rel="stylesheet" href="/site.css">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "ignixip VPN check", "url": "https://ignixip.com/tools/vpn-check/", "applicationCategory": "SecurityApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "See how a VPN, proxy, or Tor connection looks from the internet: the public address, DNS resolvers, and whether WebRTC reveals a different IP."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does Looks private mean?", "acceptedAnswer": {"@type": "Answer", "text": "The public address is a known VPN or a Tor exit, the DNS resolvers match that network or a chosen DNS provider such as Cloudflare, Google, or Quad9, and WebRTC did not reveal a different public IP."}}, {"@type": "Question", "name": "What is a DNS leak?", "acceptedAnswer": {"@type": "Answer", "text": "A DNS leak is when the public address is a VPN, datacentre, or Tor exit, but a resolver on a different network, often a home ISP, still answers the lookup. A resolver that matches the VPN, or a chosen provider such as Cloudflare, Google, or Quad9, is not a leak."}}, {"@type": "Question", "name": "What does this page send, and is it stored?", "acceptedAnswer": {"@type": "Answer", "text": "The WebRTC test talks to stun.l.google.com, stun.cloudflare.com, and api.ipify.org. The address and DNS checks talk to tools.ignixip.com. The DNS test also asks your resolver to look up a random name under dl.ignixip.com. That name is kept for about 10 minutes and then dropped. This page adds no tracker."}}, {"@type": "Question", "name": "Why does a card say it is temporarily unavailable?", "acceptedAnswer": {"@type": "Answer", "text": "The address and DNS checks need tools.ignixip.com. If that service does not answer, that card says so and the other checks still run."}}]}]}</script>
+</head>
+<body>
+
+<header>
+    <div class="wrap nav">
+        <a class="logo" href="/"><span class="ix">IX</span>ignixip</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-links" onclick="var open=document.body.classList.toggle('nav-open');this.setAttribute('aria-expanded',open?'true':'false')">Menu</button>
+        <nav class="links" id="site-links" onclick="document.body.classList.remove('nav-open')">
+            <a href="/">Lookup</a>
+            <a href="/tools/ip-lookup/">Tools</a>
+            <a href="/guides/">Guides</a>
+            <a href="/watch/">Watch</a>
+            <a href="/my-ip.html">What is my IP</a>
+            <a href="/#faq">FAQ</a>
+            <a href="/api.html">API</a>
+        </nav>
+        <a class="nav-cta" href="/tools/bulk-check/">Bulk check — free</a>
+    </div>
+</header>
+
+<main class="seo"><div class="wrap">
+
+<script>
+if (/[?&]q=/.test(location.search)) {
+    var shareRobots = document.createElement('meta');
+    shareRobots.name = 'robots';
+    shareRobots.content = 'noindex, follow';
+    document.head.appendChild(shareRobots);
+}
+</script>
+<h1>VPN check</h1>
+<p class="lead">One summary, then the public address, the DNS resolvers, and the WebRTC leak test.</p>
+<p>Use this while a VPN, proxy, or Tor is connected. It shows the address sites see, the resolvers that looked up a name for this browser, and whether WebRTC gathered a different public address. The WebRTC part is the same test as the WebRTC leak test.</p>
+
+<div id="vpn-check" class="vpn-check" aria-busy="true">
+    <div id="vpn-summary" class="vpn-summary pending" data-summary="pending" role="status">
+        <p class="vpn-summary-title">Checking this connection…</p>
+    </div>
+    <div class="vpn-cards">
+        <section class="vpn-card" id="vpn-ip" aria-labelledby="vpn-ip-title">
+            <h2 id="vpn-ip-title">Public IP</h2>
+            <div id="vpn-ip-body"><p class="vpn-pending">Checking the address this connection uses…</p></div>
+        </section>
+        <section class="vpn-card" id="vpn-dns" aria-labelledby="vpn-dns-title">
+            <h2 id="vpn-dns-title">DNS</h2>
+            <div id="vpn-dns-body"><p class="vpn-pending">Checking which resolvers answered…</p></div>
+        </section>
+        <section class="vpn-card vpn-card-webrtc" id="vpn-webrtc" aria-labelledby="vpn-webrtc-title">
+            <h2 id="vpn-webrtc-title">WebRTC</h2>
+            <p class="vpn-card-lead">This card is the <a href="/tools/webrtc-leak-test/">WebRTC leak test</a>. A hostname ending in .local is not a leak.</p>
+            <div class="widget leak-tool" id="webrtc-leak">
+                <div id="leak-result" aria-live="polite">
+                    <p class="leak-pending">Checking this browser…</p>
+                </div>
+                <button class="ix-btn pri" type="button" id="leak-again">Test again</button>
+            </div>
+        </section>
+    </div>
+    <button class="ix-btn pri" type="button" id="vpn-again">Check again</button>
+</div>
+<noscript><p>This check needs JavaScript. It still does not add a tracker.</p></noscript>
+<h2>What the result means</h2>
+<div class="leak-copy">
+<p><strong>Public IP.</strong> The card names the address, the ISP or organisation, and the country returned for this connection. It then says what sites will likely think: a home connection, a VPN, a datacentre, or Tor. The lookup link opens the full report for that address.</p>
+<p><strong>DNS.</strong> The browser looks up six random names. The resolvers that ask about those names are listed. If a resolver belongs to your ISP while the public address is a VPN, a datacentre, or Tor, that is a DNS leak. A resolver that matches the public address network, or a chosen DNS provider such as Cloudflare, Google, or Quad9, is not a leak. Compare the resolver organisation and ASN with the public-address card.</p>
+<p><strong>WebRTC.</strong> The card above is the same test as the <a href="/tools/webrtc-leak-test/">WebRTC leak test</a>, including the same script. A public address that differs from the one <code>api.ipify.org</code> reports is a possible leak. A name ending in <code>.local</code> is not.</p>
+<h2>What this page sends</h2>
+<p>The WebRTC test creates an <code>RTCPeerConnection</code> and asks <code>stun.l.google.com:19302</code> and <code>stun.cloudflare.com:3478</code> for ICE candidates. It also asks <code>api.ipify.org</code> for the address this page sees, the same service as <a href="/my-ip.html">What is my IP</a>. Candidate addresses stay in the page.</p>
+<p>The public-address check requests <code>https://tools.ignixip.com/api/vpncheck</code>. That server sees the IP this browser uses to reach it. The DNS check picks a random 16-character name and loads <code>https://&lt;token&gt;-1.dl.ignixip.com/</code> through <code>-6</code>. Those loads are expected to fail. It then asks <code>https://tools.ignixip.com/api/dnsleak/&lt;token&gt;</code> which resolvers queried the name. The token is kept for about 10 minutes so the result can be read, then dropped. This page does not add a tracker.</p>
+<p>If the public address is a VPN or a datacentre, sites and mail servers may refuse it because the exit is shared. Read <a href="/guides/why-is-my-vpn-ip-blacklisted/">why a VPN IP is blacklisted</a>.</p>
+</div>
+
+<h2>Questions</h2>
+<details><summary>What does Looks private mean?</summary><p>The public address is a known VPN or a Tor exit, the DNS resolvers match that network or a chosen DNS provider such as Cloudflare, Google, or Quad9, and WebRTC did not reveal a different public IP.</p></details>
+<details><summary>What is a DNS leak?</summary><p>A DNS leak is when the public address is a VPN, datacentre, or Tor exit, but a resolver on a different network, often a home ISP, still answers the lookup. A resolver that matches the VPN, or a chosen provider such as Cloudflare, Google, or Quad9, is not a leak.</p></details>
+<details><summary>What does this page send, and is it stored?</summary><p>The WebRTC test talks to stun.l.google.com, stun.cloudflare.com, and api.ipify.org. The address and DNS checks talk to tools.ignixip.com. The DNS test also asks your resolver to look up a random name under dl.ignixip.com. That name is kept for about 10 minutes and then dropped. This page adds no tracker.</p></details>
+<details><summary>Why does a card say it is temporarily unavailable?</summary><p>The address and DNS checks need tools.ignixip.com. If that service does not answer, that card says so and the other checks still run.</p></details>
+
+</div></main>
+
+<footer>
+    <div class="wrap">
+        <div class="fgrid">
+            <div>
+                <a class="logo" href="/"><span class="ix">IX</span>ignixip</a>
+                <p class="footer-blurb">Free IP, DNS and blacklist intelligence. A community tool by Ignix.</p>
+            </div>
+            <div>
+                <h4>Tools</h4>
+                <ul>
+                    <li><a href="/tools/ip-lookup/">IP lookup</a></li>
+                    <li><a href="/tools/webrtc-leak-test/">WebRTC leak test</a></li>
+                    <li><a href="/tools/vpn-check/">VPN check</a></li>
+                    <li><a href="/tools/dns-lookup/">DNS lookup</a></li>
+                    <li><a href="/tools/asn-lookup/">ASN lookup</a></li>
+                    <li><a href="/tools/blacklist-check/">Blacklist check</a></li>
+                    <li><a href="/tools/dmarc-check/">DMARC check</a></li>
+                    <li><a href="/tools/header-analyzer/">Header analyser</a></li>
+                    <li><a href="/tools/bulk-check/">Bulk check</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Network</h4>
+                <ul>
+                    <li><a href="/ip/8.8.8.8/">8.8.8.8</a></li>
+                    <li><a href="/ip/1.1.1.1/">1.1.1.1</a></li>
+                    <li><a href="/asn/AS15169/">AS15169 Google</a></li>
+                    <li><a href="/asn/AS13335/">AS13335 Cloudflare</a></li>
+                    <li><a href="/my-ip.html">What is my IP</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>More</h4>
+                <ul>
+                    <li><a href="/watch/">Watch</a></li>
+                    <li><a href="/privacy/">Privacy</a></li>
+                    <li><a href="https://ignix.co.uk">Ignix</a></li>
+                    <li><a href="/api.html">API</a></li>
+                    <li><a href="/guides/">Guides</a></li>
+                    <li><a href="/guide.html">Blacklist guide</a></li>
+                    <li><a href="/dmarc.html">DMARC reports</a></li>
+                    <li><a href="/">Home</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="legal"><span>© 2026 Ignix. All rights reserved.</span><span>Data sources: public DNS, RDAP, AbuseIPDB</span></div>
+    </div>
+</footer>
+
+<script src="/webrtc-leak.js"></script>
+<script src="/vpn-check.js"></script>
+<script src="/indexed.js"></script>
+<script src="/share.js"></script>
+<script src="/embed.js"></script>
+</body>
+</html>
