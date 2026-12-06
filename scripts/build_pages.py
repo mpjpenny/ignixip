@@ -60,8 +60,8 @@ TOOLS = [
         "lead": "Check whether WebRTC is showing a public IP that is not the address this site sees. A hostname ending in .local is not a leak.",
         "body": "WebRTC gathers addresses a browser can be reached on. A server-reflexive address is the public IP a STUN server sees. This page compares those public addresses with the IP this site sees. A hostname ending in .local is an mDNS name, not a public address, and it is not a leak.",
         "faqs": [
-            ("What counts as a WebRTC leak?", "A public address the browser gathered that is not the address this site sees. Local addresses and .local mDNS names do not count."),
-            ("Does this page upload the candidates?", "No. The browser talks to the STUN servers named on the page and to the same IP detection service as What is my IP. The result stays in the page."),
+            ("What counts as a WebRTC leak?", "A public address your browser gathered that is not the address this site sees. Local addresses and .local mDNS names do not count."),
+            ("Does this page upload the candidates?", "No. Your browser talks to the STUN servers named on the page and to the same IP detection service as What is my IP. The result stays in the page."),
             ("Why might WebRTC show an address when I am not using a VPN?", "With no VPN, that public address is often the same one this site sees, so the result is no leak. An extra address, including IPv6, is reported as a possible leak because it is a different public IP."),
         ],
     },
@@ -467,7 +467,7 @@ def webrtc_sections():
 <ul>
 <li><strong>No leak.</strong> Every public address WebRTC showed is that same address, or WebRTC showed no public address.</li>
 <li><strong>Possible leak: WebRTC shows a different public IP.</strong> At least one public address is different. A VPN or proxy is not covering that path. An extra IPv6 address counts when this site sees only IPv4.</li>
-<li><strong>WebRTC blocked/disabled.</strong> The browser produced no candidates.</li>
+<li><strong>WebRTC blocked/disabled.</strong> Your browser produced no candidates.</li>
 </ul>
 <p>A hostname ending in <code>.local</code> is mDNS. It stands in for a local address so the page does not learn that address. It is not a public IP, and it is not a leak. A private address such as <code>192.168.1.1</code> is on your own network and is not the public address this comparison uses.</p>
 <h2>How to stop a leak</h2>
@@ -516,7 +516,7 @@ def vpncheck_sections():
 <h2>What the result means</h2>
 <div class="leak-copy">
 <p><strong>Public IP.</strong> The card names the address, the ISP or organisation, and the country returned for this connection. It then says what sites will likely think: a home connection, a VPN, a datacentre, or Tor. The lookup link opens the full report for that address.</p>
-<p><strong>DNS.</strong> The browser looks up six random names. The resolvers that ask about those names are listed. If a resolver belongs to your ISP while the public address is a VPN, a datacentre, or Tor, that is a DNS leak. A resolver that matches the public address network, or a chosen DNS provider such as Cloudflare, Google, or Quad9, is not a leak. Compare the resolver organisation and ASN with the public-address card.</p>
+<p><strong>DNS.</strong> Your browser looks up six random names. The resolvers that ask about those names are listed. If a resolver belongs to your ISP while the public address is a VPN, a datacentre, or Tor, that is a DNS leak. A resolver that matches the public address network, or a chosen DNS provider such as Cloudflare, Google, or Quad9, is not a leak. Compare the resolver organisation and ASN with the public-address card.</p>
 <p><strong>WebRTC.</strong> The card above is the same test as the <a href="/tools/webrtc-leak-test/">WebRTC leak test</a>, including the same script. A public address that differs from the one <code>api.ipify.org</code> reports is a possible leak. A name ending in <code>.local</code> is not.</p>
 <h2>What this page sends</h2>
 <p>The WebRTC test creates an <code>RTCPeerConnection</code> and asks <code>stun.l.google.com:19302</code> and <code>stun.cloudflare.com:3478</code> for ICE candidates. It also asks <code>api.ipify.org</code> for the address this page sees, the same service as <a href="/my-ip.html">What is my IP</a>. Candidate addresses stay in the page.</p>

@@ -12,7 +12,7 @@
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary">
     <link rel="stylesheet" href="/site.css">
-    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "ignixip WebRTC leak test", "url": "https://ignixip.com/tools/webrtc-leak-test/", "applicationCategory": "SecurityApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "See whether your browser is exposing a public IPv4 or IPv6 address through WebRTC that differs from the address this site sees. Runs in your browser."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What counts as a WebRTC leak?", "acceptedAnswer": {"@type": "Answer", "text": "A public address the browser gathered that is not the address this site sees. Local addresses and .local mDNS names do not count."}}, {"@type": "Question", "name": "Does this page upload the candidates?", "acceptedAnswer": {"@type": "Answer", "text": "No. The browser talks to the STUN servers named on the page and to the same IP detection service as What is my IP. The result stays in the page."}}, {"@type": "Question", "name": "Why might WebRTC show an address when I am not using a VPN?", "acceptedAnswer": {"@type": "Answer", "text": "With no VPN, that public address is often the same one this site sees, so the result is no leak. An extra address, including IPv6, is reported as a possible leak because it is a different public IP."}}]}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "ignixip WebRTC leak test", "url": "https://ignixip.com/tools/webrtc-leak-test/", "applicationCategory": "SecurityApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "See whether your browser is exposing a public IPv4 or IPv6 address through WebRTC that differs from the address this site sees. Runs in your browser."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What counts as a WebRTC leak?", "acceptedAnswer": {"@type": "Answer", "text": "A public address your browser gathered that is not the address this site sees. Local addresses and .local mDNS names do not count."}}, {"@type": "Question", "name": "Does this page upload the candidates?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your browser talks to the STUN servers named on the page and to the same IP detection service as What is my IP. The result stays in the page."}}, {"@type": "Question", "name": "Why might WebRTC show an address when I am not using a VPN?", "acceptedAnswer": {"@type": "Answer", "text": "With no VPN, that public address is often the same one this site sees, so the result is no leak. An extra address, including IPv6, is reported as a possible leak because it is a different public IP."}}]}]}</script>
 </head>
 <body>
 
@@ -61,7 +61,7 @@ if (/[?&]q=/.test(location.search)) {
 <ul>
 <li><strong>No leak.</strong> Every public address WebRTC showed is that same address, or WebRTC showed no public address.</li>
 <li><strong>Possible leak: WebRTC shows a different public IP.</strong> At least one public address is different. A VPN or proxy is not covering that path. An extra IPv6 address counts when this site sees only IPv4.</li>
-<li><strong>WebRTC blocked/disabled.</strong> The browser produced no candidates.</li>
+<li><strong>WebRTC blocked/disabled.</strong> Your browser produced no candidates.</li>
 </ul>
 <p>A hostname ending in <code>.local</code> is mDNS. It stands in for a local address so the page does not learn that address. It is not a public IP, and it is not a leak. A private address such as <code>192.168.1.1</code> is on your own network and is not the public address this comparison uses.</p>
 <h2>How to stop a leak</h2>
@@ -77,8 +77,8 @@ if (/[?&]q=/.test(location.search)) {
 </div>
 
 <h2>Questions</h2>
-<details><summary>What counts as a WebRTC leak?</summary><p>A public address the browser gathered that is not the address this site sees. Local addresses and .local mDNS names do not count.</p></details>
-<details><summary>Does this page upload the candidates?</summary><p>No. The browser talks to the STUN servers named on the page and to the same IP detection service as What is my IP. The result stays in the page.</p></details>
+<details><summary>What counts as a WebRTC leak?</summary><p>A public address your browser gathered that is not the address this site sees. Local addresses and .local mDNS names do not count.</p></details>
+<details><summary>Does this page upload the candidates?</summary><p>No. Your browser talks to the STUN servers named on the page and to the same IP detection service as What is my IP. The result stays in the page.</p></details>
 <details><summary>Why might WebRTC show an address when I am not using a VPN?</summary><p>With no VPN, that public address is often the same one this site sees, so the result is no leak. An extra address, including IPv6, is reported as a possible leak because it is a different public IP.</p></details>
 
 </div></main>
