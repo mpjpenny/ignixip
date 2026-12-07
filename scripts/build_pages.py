@@ -282,6 +282,7 @@ def footer():
 
 def header(current=""):
     guides_attrs = ' class="on"' if current == "guides" else ""
+    maps_attrs = ' class="on"' if current == "maps" else ""
     return """
 <header>
     <div class="wrap nav">
@@ -291,6 +292,7 @@ def header(current=""):
             <a href="/">Lookup</a>
             <a href="/tools/ip-lookup/">Tools</a>
             <a href="/guides/"%s>Guides</a>
+            <a href="/resources/live-threat-maps/"%s>Threat maps</a>
             <a href="/watch/">Watch</a>
             <a href="/my-ip.html">What is my IP</a>
             <a href="/#faq">FAQ</a>
@@ -299,7 +301,7 @@ def header(current=""):
         <a class="nav-cta" href="/tools/bulk-check/">Bulk check — free</a>
     </div>
 </header>
-""" % guides_attrs
+""" % (guides_attrs, maps_attrs)
 
 
 def json_ld(obj):
@@ -896,7 +898,7 @@ def write_resources():
     }
     write(
         ROOT / "resources" / "live-threat-maps" / "index.html",
-        page(title, description, canonical, body, graph, og_type="website", include_embed=False),
+        page(title, description, canonical, body, graph, og_type="website", current="maps", include_embed=False),
     )
     print("resource", "live-threat-maps", "maps", len(THREAT_MAPS))
     return [canonical]
