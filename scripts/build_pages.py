@@ -15,6 +15,9 @@ Add a guide:
     2. Add the article body as data/guides/<slug>.html. Aim for 700–1200 words in the rendered article.
     3. Run this script. It writes guides/<slug>/index.html, guides/index.html, and sitemap.xml.
     4. Commit the data files and the generated HTML. The pages workflow reruns this script.
+
+The live threat maps page is generated from THREAT_MAPS below. It writes
+resources/live-threat-maps/index.html and adds that URL to sitemap.xml.
 """
 
 import argparse
@@ -264,6 +267,7 @@ def footer():
                     <li><a href="https://ignix.co.uk">Ignix</a></li>
                     <li><a href="/api.html">API</a></li>
                     <li><a href="/guides/">Guides</a></li>
+                    <li><a href="/resources/live-threat-maps/">Live threat maps</a></li>
                     <li><a href="/guide.html">Blacklist guide</a></li>
                     <li><a href="/dmarc.html">DMARC reports</a></li>
                     <li><a href="/">Home</a></li>
@@ -622,7 +626,53 @@ EXTERNAL_HOSTS = {
     "knowledge.workspace.google.com",
     "learn.microsoft.com",
     "support.microsoft.com",
+    "livethreatmap.radware.com",
+    "threatmap.checkpoint.com",
+    "cybermap.kaspersky.com",
+    "fortiguard.fortinet.com",
+    "threatmap.bitdefender.com",
 }
+
+
+# Free public maps. Order is the order on the page. Descriptions are taken
+# from each map's own page (title, meta description, or on-page labels).
+THREAT_MAPS = [
+    {
+        "name": "Radware Live Threat Map",
+        "who": "Radware",
+        "text": "It presents near real-time information about cyberattacks as they occur, from Radware's global threat deception network and from cloud systems. The deception network is scattered honeypots, and the cloud systems send anonymised, sampled network and application attacks to Radware's Threat Research Center.",
+        "href": "https://livethreatmap.radware.com/",
+        "link": "Open the Radware map",
+    },
+    {
+        "name": "Live Cyber Threat Map",
+        "who": "Check Point",
+        "text": "It shows a live feed of attacks, with a legend for malware, phishing and exploit. It also lists the countries and industries with the highest rate of attacks per organisation in the last day, and the malware types with the highest global impact.",
+        "href": "https://threatmap.checkpoint.com/",
+        "link": "Open the Check Point map",
+    },
+    {
+        "name": "Kaspersky Cyberthreat live map",
+        "who": "Kaspersky",
+        "text": "It shows detections since 00:00 GMT, based on data from Kaspersky. The categories cover on-access and on-demand malware scans, mail and web antivirus, network attacks, vulnerability scans, anti-spam and ransomware.",
+        "href": "https://cybermap.kaspersky.com/",
+        "link": "Open the Kaspersky map",
+    },
+    {
+        "name": "Outbreak Threat Map",
+        "who": "FortiGuard Labs",
+        "text": "It is a live view of global threat activity detected by FortiGuard sensors.",
+        "href": "https://fortiguard.fortinet.com/threat-map",
+        "link": "Open the FortiGuard map",
+    },
+    {
+        "name": "Bitdefender Threat Map",
+        "who": "Bitdefender",
+        "text": "It lists live attacks, with a legend for attacks, infections and spam. Each row shows the time, the attack, the attack type, the attack country and the target country.",
+        "href": "https://threatmap.bitdefender.com/",
+        "link": "Open the Bitdefender map",
+    },
+]
 
 
 def visible_words(fragment):
@@ -802,6 +852,56 @@ def write_guides(guides):
     return [index_canonical] + urls
 
 
+def threat_map_card(item):
+    return """<article class="resource-card">
+<h2>%s</h2>
+<p class="resource-who">Run by %s</p>
+<p>%s</p>
+<p><a href="%s" target="_blank" rel="noopener">%s</a></p>
+</article>""" % (esc(item["name"]), esc(item["who"]), esc(item["text"]), esc(item["href"]), esc(item["link"]))
+
+
+def write_resources():
+    for item in THREAT_MAPS:
+        check_guide_link(item["href"], set())
+    for href in ("/tools/ip-lookup/", "/tools/blacklist-check/", "/tools/vpn-check/"):
+        check_guide_link(href, set())
+    canonical = ORIGIN + "/resources/live-threat-maps/"
+    title = "Live threat maps | ignixip"
+    description = "Free public live cyber threat maps from Radware, Check Point, Kaspersky, FortiGuard Labs and Bitdefender. Each shows that company's own sample, not attacks on you."
+    cards = "\n".join(threat_map_card(item) for item in THREAT_MAPS)
+    body = """
+<h1>Live threat maps</h1>
+<p class="lead">These maps show sampled attack data from each company's own sensors and honeypots. They illustrate trends in what that company sees, rather than attacks on you. One map can look busy while another is quiet, because they do not watch the same networks.</p>
+<div class="resource-cards">
+%s
+</div>
+<p>To check your own address, use the <a href="/tools/ip-lookup/">IP lookup</a>, the <a href="/tools/blacklist-check/">blacklist check</a> and the <a href="/tools/vpn-check/">VPN check</a>.</p>
+""" % cards
+    graph = {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "@id": canonical,
+        "url": canonical,
+        "name": title,
+        "description": description,
+        "inLanguage": "en-GB",
+        "mainEntity": {
+            "@type": "ItemList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": index + 1, "name": item["name"], "url": item["href"]}
+                for index, item in enumerate(THREAT_MAPS)
+            ],
+        },
+    }
+    write(
+        ROOT / "resources" / "live-threat-maps" / "index.html",
+        page(title, description, canonical, body, graph, og_type="website", include_embed=False),
+    )
+    print("resource", "live-threat-maps", "maps", len(THREAT_MAPS))
+    return [canonical]
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--refresh", action="store_true", help="Update ASN names from RDAP")
@@ -829,6 +929,7 @@ def main():
         write(ROOT / "tools" / tool["slug"] / "index.html", tool_page(tool, guides))
         tool_urls.append(ORIGIN + "/tools/%s/" % tool["slug"])
     guide_urls = write_guides(guides)
+    resource_urls = write_resources()
     index = {
         "ips": {row["ip"]: True for row in ips},
         "asns": {"AS" + row["asn"]: True for row in asns},
@@ -848,7 +949,7 @@ def main():
         ORIGIN + "/search.html",
         ORIGIN + "/api.html",
     ]
-    locs = static + guide_urls + tool_urls + ip_urls + asn_urls
+    locs = static + guide_urls + resource_urls + tool_urls + ip_urls + asn_urls
     urlset = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for loc in locs:
         urlset.append("  <url><loc>%s</loc><lastmod>%s</lastmod></url>" % (esc(loc), TODAY))
@@ -873,7 +974,7 @@ def main():
             if href not in text:
                 raise SystemExit("%s is missing %s" % (rel, href))
     print("internal links ok")
-    print("ips", len(ips), "asns", len(asns), "tools", len(TOOLS), "guides", len(guides), "urls", len(locs))
+    print("ips", len(ips), "asns", len(asns), "tools", len(TOOLS), "guides", len(guides), "resources", len(resource_urls), "urls", len(locs))
     return 0
 
 
