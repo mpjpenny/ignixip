@@ -16,85 +16,85 @@ asn	name	country	about
 3356	Lumen	United States	Lumen global backbone, formerly Level 3.
 1299	Arelion	Sweden	Arelion global transit, formerly Telia Carrier.
 174	Cogent	United States	Cogent Communications transit network.
-6939	Hurricane Electric	United States	Hurricane Electric global backbone.
+6939	HURRICANE	United States	HURRICANE operates AS6939. Registry name: HURRICANE.
 3257	GTT	United States	GTT Communications backbone.
-2914	NTT	United States	NTT global IP network.
+2914	NTT-DATA-2914	United States	NTT-DATA-2914 operates AS2914. Registry name: NTT-DATA-2914.
 6453	Tata Communications	India	Tata Communications international network.
 6762	Telecom Italia Sparkle	Italy	Sparkle international backbone.
 5511	Orange	France	Orange international carrier.
-3320	Deutsche Telekom	Germany	Deutsche Telekom national network.
+3320	DTAG	Germany	DTAG operates AS3320. Registry name: DTAG.
 3215	Orange	France	Orange France access network.
 12322	Free	France	Free / Iliad broadband in France.
-2856	BT	United Kingdom	BT consumer and business network.
+2856	BT-UK-AS	United Kingdom	BT-UK-AS operates AS2856. Registry name: BT-UK-AS.
 5089	Virgin Media	United Kingdom	Virgin Media cable network.
 5607	Sky	United Kingdom	Sky Broadband in the UK.
 20712	Andrews & Arnold	United Kingdom	Andrews & Arnold technical ISP.
 1273	Vodafone	United Kingdom	Vodafone UK and international network.
 8220	COLT	United Kingdom	COLT business network.
-5400	BT	United Kingdom	BT international and Ireland network.
+5400	BT	United Kingdom	BT operates AS5400. Registry name: BT.
 6871	Plusnet	United Kingdom	Plusnet, part of BT.
 12576	EE	United Kingdom	EE mobile network.
-13285	TalkTalk	United Kingdom	TalkTalk broadband.
-13037	Zen Internet	United Kingdom	Zen Internet UK ISP.
-1257	Tele2	Sweden	Tele2 European access network.
-3303	Swisscom	Switzerland	Swisscom national network.
-6830	Liberty Global	Netherlands	Liberty Global European cable.
-3209	Vodafone	Germany	Vodafone Germany fixed network.
-8881	1&1 Versatel	Germany	Versatel business network in Germany.
-6805	Telefonica	Germany	Telefonica Germany / O2.
-5432	Proximus	Belgium	Proximus national network.
-8422	NetCologne	Germany	NetCologne regional network.
-8767	M-net	Germany	M-net fibre in Bavaria.
-31334	Vodafone	Germany	Vodafone Kabel Deutschland.
-1221	Telstra	Australia	Telstra Australian network.
-4637	Telstra	Australia	Telstra international network.
-7545	TPG	Australia	TPG Telecom Australia.
+13285	OPALTELECOM-AS	United Kingdom	OPALTELECOM-AS operates AS13285. Registry name: OPALTELECOM-AS.
+13037	ZEN-AS	United Kingdom	ZEN-AS operates AS13037. Registry name: ZEN-AS.
+1257	SWIPNET	Sweden	SWIPNET operates AS1257. Registry name: SWIPNET.
+3303	SWISSCOM	Switzerland	SWISSCOM operates AS3303. Registry name: SWISSCOM.
+6830	LibertyGlobal	Netherlands	LibertyGlobal operates AS6830. Registry name: LibertyGlobal.
+3209	VODANET	Germany	VODANET operates AS3209. Registry name: VODANET.
+8881	VERSATEL	Germany	VERSATEL operates AS8881. Registry name: VERSATEL.
+6805	TDDE-ASN1	Germany	TDDE-ASN1 operates AS6805. Registry name: TDDE-ASN1.
+5432	PROXIMUS-ISP-AS	Belgium	PROXIMUS-ISP-AS operates AS5432. Registry name: PROXIMUS-ISP-AS.
+8422	NETCOLOGNE	Germany	NETCOLOGNE operates AS8422. Registry name: NETCOLOGNE.
+8767	MNET-AS	Germany	MNET-AS operates AS8767. Registry name: MNET-AS.
+31334	KABELDEUTSCHLAND-AS	Germany	KABELDEUTSCHLAND-AS operates AS31334. Registry name: KABELDEUTSCHLAND-AS.
+1221	ASN-TELSTRA	Australia	ASN-TELSTRA operates AS1221. Registry name: ASN-TELSTRA.
+4637	ASN-TELSTRA-GLOBAL	Australia	ASN-TELSTRA-GLOBAL operates AS4637. Registry name: ASN-TELSTRA-GLOBAL.
+7545	TPG-INTERNET-AP	Australia	TPG-INTERNET-AP operates AS7545. Registry name: TPG-INTERNET-AP.
 4764	Aussie Broadband	Australia	Aussie Broadband.
 4826	Vocus	Australia	Vocus communications.
-4739	Internode	Australia	Internode, part of TPG.
+4739	INTERNODE-AS	Australia	INTERNODE-AS operates AS4739. Registry name: INTERNODE-AS.
 7575	AARNet	Australia	Australian academic and research network.
 7473	Singtel	Singapore	Singtel network.
 9506	Singtel	Singapore	Singtel mobile network.
-3758	SingNet	Singapore	SingNet consumer network.
+3758	SINGNET	Singapore	SINGNET operates AS3758. Registry name: SINGNET.
 4657	StarHub	Singapore	StarHub.
-4773	M1	Singapore	M1 Singapore.
-4766	KT	South Korea	KT national network.
+4773	MOBILEONELTD-AS-AP	Singapore	MOBILEONELTD-AS-AP operates AS4773. Registry name: MOBILEONELTD-AS-AP.
+4766	KIXS-AS-KR-KR	South Korea	KIXS-AS-KR-KR operates AS4766. Registry name: KIXS-AS-KR-KR.
 3786	LG Uplus	South Korea	LG Uplus.
-9318	SK Broadband	South Korea	SK Broadband.
+9318	SKB-AS-KR	South Korea	SKB-AS-KR operates AS9318. Registry name: SKB-AS-KR.
 2516	KDDI	Japan	KDDI network.
 4713	NTT	Japan	NTT communications network in Japan.
 17676	SoftBank	Japan	SoftBank network.
-4134	China Telecom	China	China Telecom backbone.
+4134	CHINANET-BACKBONE	China	CHINANET-BACKBONE operates AS4134. Registry name: CHINANET-BACKBONE.
 4809	China Telecom	China	China Telecom CN2 backbone.
 4837	China Unicom	China	China Unicom backbone.
-4808	China Unicom	China	China Unicom 169 backbone.
+4808	CHINA169-BJ	China	CHINA169-BJ operates AS4808. Registry name: CHINA169-BJ.
 9808	China Mobile	China	China Mobile IP network.
 58453	China Mobile	China	China Mobile International.
-45090	Tencent	China	Tencent cloud and content network.
-37963	Alibaba	China	Alibaba Cloud.
-45102	Alibaba	China	Alibaba international network.
-13238	Yandex	Russia	Yandex network and public DNS.
-9498	Bharti Airtel	India	Airtel network in India.
-55836	Reliance Jio	India	Reliance Jio.
-4755	Tata Communications	India	Tata Communications India.
-9299	PLDT	Philippines	PLDT network.
-4775	Globe Telecom	Philippines	Globe Telecom.
-17639	Converge ICT	Philippines	Converge fibre network.
-4788	TM	Malaysia	Telekom Malaysia TM Net.
-9930	Turk Telekom	Turkey	Turk Telekom TTNET.
+45090	TENCENT-NET-AP	China	TENCENT-NET-AP operates AS45090. Registry name: TENCENT-NET-AP.
+37963	ALIBABA-CN-NET	China	ALIBABA-CN-NET operates AS37963. Registry name: ALIBABA-CN-NET.
+45102	ALIBABA-CN-NET	China	ALIBABA-CN-NET operates AS45102. Registry name: ALIBABA-CN-NET.
+13238	YANDEX	Russia	YANDEX operates AS13238. Registry name: YANDEX.
+9498	BBIL-AP	India	BBIL-AP operates AS9498. Registry name: BBIL-AP.
+55836	RELIANCEJIO-IN	India	RELIANCEJIO-IN operates AS55836. Registry name: RELIANCEJIO-IN.
+4755	TATACOMM-AS	India	TATACOMM-AS operates AS4755. Registry name: TATACOMM-AS.
+9299	IPG-AS-AP	Philippines	IPG-AS-AP operates AS9299. Registry name: IPG-AS-AP.
+4775	GLOBE-TELECOM-AS	Philippines	GLOBE-TELECOM-AS operates AS4775. Registry name: GLOBE-TELECOM-AS.
+17639	CONVERGE-AS	Philippines	CONVERGE-AS operates AS17639. Registry name: CONVERGE-AS.
+4788	TTSSB-MY	Malaysia	TTSSB-MY operates AS4788. Registry name: TTSSB-MY.
+9930	TTNET-MY	Turkey	TTNET-MY operates AS9930. Registry name: TTNET-MY.
 7470	True Internet	Thailand	True Internet.
 7552	Viettel	Vietnam	Viettel.
-45899	VNPT	Vietnam	VNPT.
+45899	VNPT-AS-VN	Vietnam	VNPT-AS-VN operates AS45899. Registry name: VNPT-AS-VN.
 18403	FPT Telecom	Vietnam	FPT Telecom.
 7713	Telkom Indonesia	Indonesia	Telkom Indonesia.
-4761	Indosat	Indonesia	Indosat.
-24203	XL Axiata	Indonesia	XL Axiata.
+4761	INDOSAT-INP-AP	Indonesia	INDOSAT-INP-AP operates AS4761. Registry name: INDOSAT-INP-AP.
+24203	NAPXLNET-AS-ID	Indonesia	NAPXLNET-AS-ID operates AS24203. Registry name: NAPXLNET-AS-ID.
 4760	HKT	Hong Kong	HKT local network.
 9269	HKBN	Hong Kong	Hong Kong Broadband Network.
-9304	HGC	Hong Kong	HGC Global Communications.
+9304	HUTCHISON-AS-AP	Hong Kong	HUTCHISON-AS-AP operates AS9304. Registry name: HUTCHISON-AS-AP.
 3491	PCCW Global	Hong Kong	PCCW Global transit.
-701	Verizon	United States	Verizon Business, formerly UUNET.
-7018	AT&T	United States	AT&T US backbone.
+701	UUNET	United States	UUNET operates AS701. Registry name: UUNET.
+7018	ATT-INTERNET4	United States	ATT-INTERNET4 operates AS7018. Registry name: ATT-INTERNET4.
 7922	Comcast	United States	Comcast residential network.
 20001	Charter	United States	Charter Spectrum.
 20115	Charter	United States	Charter Communications.
@@ -102,66 +102,66 @@ asn	name	country	about
 6128	Altice	United States	Optimum, formerly Cablevision.
 11426	Charter	United States	Spectrum, formerly Time Warner Cable.
 7029	Windstream	United States	Windstream.
-5650	Frontier	United States	Frontier Communications.
+5650	FRONTIER-FRTR	United States	FRONTIER-FRTR operates AS5650. Registry name: FRONTIER-FRTR.
 30036	Mediacom	United States	Mediacom.
 19108	Altice	United States	Suddenlink, part of Altice.
-6079	Astound	United States	RCN, part of Astound.
-21928	T-Mobile	United States	T-Mobile USA.
-6167	Verizon	United States	Verizon Wireless.
-6327	Shaw	Canada	Shaw Communications.
-577	Bell	Canada	Bell Canada.
-812	Rogers	Canada	Rogers Communications.
-852	TELUS	Canada	TELUS.
-5769	Videotron	Canada	Videotron.
-7992	Cogeco	Canada	Cogeco Connexion.
-5645	TekSavvy	Canada	TekSavvy.
-855	Bell	Canada	Bell Aliant.
-8607	Telecom Italia	Italy	Telecom Italia domestic network.
-3269	Telecom Italia	Italy	Telecom Italia international network.
-12874	Fastweb	Italy	Fastweb fibre network.
-1267	WINDTRE	Italy	WINDTRE network.
-30722	Vodafone	Italy	Vodafone Italy.
+6079	RCN-AS	United States	RCN-AS operates AS6079. Registry name: RCN-AS.
+21928	T-MOBILE-AS21928	United States	T-MOBILE-AS21928 operates AS21928. Registry name: T-MOBILE-AS21928.
+6167	CELLCO-PART	United States	CELLCO-PART operates AS6167. Registry name: CELLCO-PART.
+6327	SHAW	Canada	SHAW operates AS6327. Registry name: SHAW.
+577	BACOM	Canada	BACOM operates AS577. Registry name: BACOM.
+812	ROGERS-COMMUNICATIONS	Canada	ROGERS-COMMUNICATIONS operates AS812. Registry name: ROGERS-COMMUNICATIONS.
+852	ASN852	Canada	ASN852 operates AS852. Registry name: ASN852.
+5769	VIDEOTRON	Canada	VIDEOTRON operates AS5769. Registry name: VIDEOTRON.
+7992	COGECOWAVE	Canada	COGECOWAVE operates AS7992. Registry name: COGECOWAVE.
+5645	TEKSAVVY	Canada	TEKSAVVY operates AS5645. Registry name: TEKSAVVY.
+855	CANET-ASN-4	Canada	CANET-ASN-4 operates AS855. Registry name: CANET-ASN-4.
+8607	TIMICO	Italy	TIMICO operates AS8607. Registry name: TIMICO.
+3269	ASN-IBSNAZ	Italy	ASN-IBSNAZ operates AS3269. Registry name: ASN-IBSNAZ.
+12874	FASTWEB	Italy	FASTWEB operates AS12874. Registry name: FASTWEB.
+1267	ASN-WINDTRE	Italy	ASN-WINDTRE operates AS1267. Registry name: ASN-WINDTRE.
+30722	VODAFONE-IT-ASN	Italy	VODAFONE-IT-ASN operates AS30722. Registry name: VODAFONE-IT-ASN.
 2119	Telenor	Norway	Telenor Norway.
-9105	Tiscali	United Kingdom	Tiscali UK, now part of TalkTalk.
+9105	TISCALI-UK	United Kingdom	TISCALI-UK operates AS9105. Registry name: TISCALI-UK.
 29695	Altibox	Norway	Altibox fibre.
 3308	Telia	Sweden	Telia Company network.
 3301	Telia	Sweden	Telia Company.
-29518	Bredband2	Sweden	Bredband2.
+29518	BREDBAND2	Sweden	BREDBAND2 operates AS29518. Registry name: BREDBAND2.
 8473	Bahnhof	Sweden	Bahnhof.
 16086	DNA	Finland	DNA Finland.
-3292	TDC	Denmark	TDC national network.
-719	Elisa	Finland	Elisa.
-1759	Telia	Finland	Telia Finland.
-16302	Suomi Communications	Finland	Suomi Communications network in Finland.
+3292	TDC	Denmark	TDC operates AS3292. Registry name: TDC.
+719	ELISA-AS	Finland	ELISA-AS operates AS719. Registry name: ELISA-AS.
+1759	TSF-IP-Core	Finland	TSF-IP-Core operates AS1759. Registry name: TSF-IP-Core.
+16302	SUOMICOMMUNICATIONS	Finland	SUOMICOMMUNICATIONS operates AS16302. Registry name: SUOMICOMMUNICATIONS.
 5466	Eir	Ireland	Eir.
-13280	Hutchison	Ireland	Three Ireland.
+13280	H3GIE	Ireland	H3GIE operates AS13280. Registry name: H3GIE.
 1136	KPN	Netherlands	KPN.
 33915	Ziggo	Netherlands	Vodafone Ziggo.
 9143	Ziggo	Netherlands	Ziggo cable network.
-49544	i3D.net	Netherlands	i3D.net hosting and game network.
-60068	Datacamp	United Kingdom	Datacamp, operator of CDN77.
-212238	Datacamp	United Kingdom	Datacamp CDN network.
-16276	OVH	France	OVHcloud.
-24940	Hetzner	Germany	Hetzner Online.
-14061	DigitalOcean	United States	DigitalOcean cloud.
-20473	The Constant Company	United States	Vultr cloud, The Constant Company.
-63949	Akamai	United States	Linode, an Akamai cloud.
-12876	Scaleway	France	Scaleway cloud, formerly Online.net.
-51167	Contabo	Germany	Contabo hosting.
-197540	netcup	Germany	netcup hosting.
-9009	M247	United Kingdom	M247 hosting network.
-16265	Leaseweb	Netherlands	Leaseweb.
-8560	IONOS	Germany	IONOS hosting, formerly 1&1.
-36351	IBM	United States	IBM Cloud, formerly SoftLayer.
-26496	GoDaddy	United States	GoDaddy hosting and DNS.
+49544	i3Dnet	Netherlands	i3Dnet operates AS49544. Registry name: i3Dnet.
+60068	CDN77	United Kingdom	CDN77 operates AS60068. Registry name: CDN77.
+212238	CDNEXT	United Kingdom	CDNEXT operates AS212238. Registry name: CDNEXT.
+16276	OVH	France	OVH operates AS16276. Registry name: OVH.
+24940	HETZNER-AS	Germany	HETZNER-AS operates AS24940. Registry name: HETZNER-AS.
+14061	DIGITALOCEAN-ASN	United States	DIGITALOCEAN-ASN operates AS14061. Registry name: DIGITALOCEAN-ASN.
+20473	AS-VULTR	United States	AS-VULTR operates AS20473. Registry name: AS-VULTR.
+63949	AKAMAI-LINODE-AP	United States	AKAMAI-LINODE-AP operates AS63949. Registry name: AKAMAI-LINODE-AP.
+12876	AS12876	France	AS12876 operates AS12876. Registry name: AS12876.
+51167	CONTABO	Germany	CONTABO operates AS51167. Registry name: CONTABO.
+197540	netcup-AS	Germany	netcup-AS operates AS197540. Registry name: netcup-AS.
+9009	M247	United Kingdom	M247 operates AS9009. Registry name: M247.
+16265	LEASEWEB-NETWORK	Netherlands	LEASEWEB-NETWORK operates AS16265. Registry name: LEASEWEB-NETWORK.
+8560	IONOS-AS	Germany	IONOS-AS operates AS8560. Registry name: IONOS-AS.
+36351	SOFTLAYER	United States	SOFTLAYER operates AS36351. Registry name: SOFTLAYER.
+26496	AS-26496-GO-DADDY-COM-LLC	United States	AS-26496-GO-DADDY-COM-LLC operates AS26496. Registry name: AS-26496-GO-DADDY-COM-LLC.
 46606	Unified Layer	United States	Bluehost, Unified Layer.
 22611	InMotion	United States	InMotion Hosting.
 50673	Serverius	Netherlands	Serverius hosting.
-43350	NForce	Netherlands	NForce Entertainment hosting.
+43350	NFORCE	Netherlands	NFORCE operates AS43350. Registry name: NFORCE.
 14593	SpaceX	United States	Starlink, operated by SpaceX.
-54825	Equinix	United States	Equinix Metal, formerly Packet.
+54825	PACKET	United States	PACKET operates AS54825. Registry name: PACKET.
 13414	X	United States	X, formerly Twitter.
-32787	Akamai	United States	Prolexic DDoS protection, part of Akamai.
+32787	PROLEXIC-TECHNOLOGIES-DDOS-MITIGATION-NETWORK	United States	PROLEXIC-TECHNOLOGIES-DDOS-MITIGATION-NETWORK operates AS32787. Registry name: PROLEXIC-TECHNOLOGIES-DDOS-MITIGATION-NETWORK.
 22822	Edgio	United States	Edgio, formerly Limelight.
 15133	Edgio	United States	Edgio, formerly EdgeCast.
 30081	CacheFly	United States	CacheFly CDN.
@@ -174,33 +174,33 @@ asn	name	country	about
 25	University of California	United States	University of California.
 52	UCLA	United States	University of California, Los Angeles.
 55	University of Pennsylvania	United States	University of Pennsylvania.
-27	University of Maryland	United States	University of Maryland.
-59	University of Wisconsin	United States	University of Wisconsin.
-160	University of Chicago	United States	University of Chicago.
-2152	University of Michigan	United States	University of Michigan.
-8	Rice University	United States	Rice University.
-9	Carnegie Mellon	United States	Carnegie Mellon University.
-12	New York University	United States	New York University.
-4	USC	United States	University of Southern California.
-88	Princeton	United States	Princeton University.
-1742	Harvard	United States	Harvard University.
-237	Merit	United States	Merit Network research backbone.
-73	University of Washington	United States	University of Washington.
-42	WoodyNet	United States	WoodyNet, home of Packet Clearing House.
-3856	Packet Clearing House	United States	Packet Clearing House.
-396982	Google	United States	Google Cloud Platform.
-19527	Google	United States	Google access and fibre network.
+27	UMDNET	United States	UMDNET operates AS27. Registry name: UMDNET.
+59	WISC-MADISON-AS	United States	WISC-MADISON-AS operates AS59. Registry name: WISC-MADISON-AS.
+160	U-CHICAGO-AS	United States	U-CHICAGO-AS operates AS160. Registry name: U-CHICAGO-AS.
+2152	CENIC-2152	United States	CENIC-2152 operates AS2152. Registry name: CENIC-2152.
+8	RICE-AS	United States	RICE-AS operates AS8. Registry name: RICE-AS.
+9	CMU-ROUTER	United States	CMU-ROUTER operates AS9. Registry name: CMU-ROUTER.
+12	NYU-DOMAIN	United States	NYU-DOMAIN operates AS12. Registry name: NYU-DOMAIN.
+4	ISI-AS	United States	ISI-AS operates AS4. Registry name: ISI-AS.
+88	PRINCETON-AS	United States	PRINCETON-AS operates AS88. Registry name: PRINCETON-AS.
+1742	HARVARD-UNIV	United States	HARVARD-UNIV operates AS1742. Registry name: HARVARD-UNIV.
+237	MERIT-AS-14	United States	MERIT-AS-14 operates AS237. Registry name: MERIT-AS-14.
+73	WASHINGTON-AS	United States	WASHINGTON-AS operates AS73. Registry name: WASHINGTON-AS.
+42	WOODYNET-1	United States	WOODYNET-1 operates AS42. Registry name: WOODYNET-1.
+3856	PCH-AS	United States	PCH-AS operates AS3856. Registry name: PCH-AS.
+396982	GOOGLE-CLOUD-PLATFORM	United States	GOOGLE-CLOUD-PLATFORM operates AS396982. Registry name: GOOGLE-CLOUD-PLATFORM.
+19527	GOOGLE-2	United States	GOOGLE-2 operates AS19527. Registry name: GOOGLE-2.
 36492	Google	United States	Google corporate network.
 209242	Cloudflare	United Kingdom	Cloudflare Spectrum network.
-11427	Charter	United States	Spectrum regional network, formerly Time Warner Cable.
-11351	Charter	United States	Charter regional broadband.
+11427	TWC-11427-TEXAS	United States	TWC-11427-TEXAS operates AS11427. Registry name: TWC-11427-TEXAS.
+11351	TWC-11351-NORTHEAST	United States	TWC-11351-NORTHEAST operates AS11351. Registry name: TWC-11351-NORTHEAST.
 10796	Charter	United States	Charter legacy Time Warner network.
-33363	Bright House	United States	Bright House Networks, now part of Charter.
-209	Lumen	United States	Lumen regional network, formerly CenturyLink.
-22394	Verizon	United States	Verizon Wireless, Cellco Partnership.
+33363	BHN-33363	United States	BHN-33363 operates AS33363. Registry name: BHN-33363.
+209	CENTURYLINK-US-LEGACY-QWEST	United States	CENTURYLINK-US-LEGACY-QWEST operates AS209. Registry name: CENTURYLINK-US-LEGACY-QWEST.
+22394	CELLCO	United States	CELLCO operates AS22394. Registry name: CELLCO.
 20057	AT&T	United States	AT&T Mobility.
-15290	Zayo	Canada	Zayo Canada, formerly Allstream.
-7794	Execulink	Canada	Execulink Telecom.
+15290	ZAYO-CAN-15290	Canada	ZAYO-CAN-15290 operates AS15290. Registry name: ZAYO-CAN-15290.
+7794	EXECULINK	Canada	EXECULINK operates AS7794. Registry name: EXECULINK.
 11260	Eastlink	Canada	Eastlink cable network.
 5761	Microsoft	United States	Microsoft network, registered as MSN AS Saturn.
 7122	Bell MTS	Canada	Bell MTS.
@@ -210,5 +210,5 @@ asn	name	country	about
 109	Cisco	United States	Cisco Systems.
 2686	AT&T	United States	AT&T Global Network Services.
 2828	Verizon	United States	XO Communications, now part of Verizon.
-6461	Zayo	United States	Zayo Group bandwidth.
-46887	Zayo	United States	Zayo fibre network, formerly Crown Castle fibre.
+6461	ZAYO-6461	United States	ZAYO-6461 operates AS6461. Registry name: ZAYO-6461.
+46887	ZAYO-CCF-AS46887	United States	ZAYO-CCF-AS46887 operates AS46887. Registry name: ZAYO-CCF-AS46887.
