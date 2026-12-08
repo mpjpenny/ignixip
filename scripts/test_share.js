@@ -75,7 +75,17 @@ assert.strictEqual(share.embedQuery('blacklist', '127.0.0.2', '/tools/blacklist-
 assert.strictEqual(share.embedQuery('dns', 'example.com', '/tools/dns-lookup/'), '/tools/dns-lookup/?q=example.com');
 assert.strictEqual(share.embedQuery('asn', 'AS15169', '/asn/AS15169/'), '/asn/AS15169/');
 assert.strictEqual(share.embedQuery('headers', 'Received: from x', '/tools/header-analyzer/'), '');
-assert.strictEqual(share.embedQuery('bulk', '8.8.8.8', '/tools/bulk-check/'), '');
+assert.strictEqual(share.embedQuery('bulk', '8.8.8.8', '/tools/bulk-check/'), '/tools/bulk-check/?q=8.8.8.8');
+assert.strictEqual(share.embedQuery('bulk', '8.8.8.8, 1.1.1.1', '/tools/bulk-check/'), '/tools/bulk-check/?q=8.8.8.8%2C1.1.1.1');
+assert.strictEqual(share.embedQuery('bulk', '8.8.8.8\n<script>alert(1)</script>\n1.1.1.1', '/tools/bulk-check/'), '/tools/bulk-check/?q=8.8.8.8%2C1.1.1.1');
+assert.strictEqual(share.embedQuery('bulk', '<script>', '/tools/bulk-check/'), '');
+assert.strictEqual(share.normalizeBulk('8.8.8.8,8.8.8.8,1.1.1.1,9.9.9.9,8.8.4.4,1.0.0.1,4.2.2.1'), '8.8.8.8,1.1.1.1,9.9.9.9,8.8.4.4,1.0.0.1');
+
+assert.strictEqual(share.readEmbedValue('ip', new URLSearchParams('ip=8.8.8.8')), '8.8.8.8');
+assert.strictEqual(share.readEmbedValue('blacklist', new URLSearchParams('q=1.1.1.1&ip=8.8.8.8')), '1.1.1.1');
+assert.strictEqual(share.readEmbedValue('asn', new URLSearchParams('asn=AS15169')), 'AS15169');
+assert.strictEqual(share.readEmbedValue('dns', new URLSearchParams('domain=example.com')), 'example.com');
+assert.strictEqual(share.readEmbedValue('dmarc', new URLSearchParams('domain=example.com')), 'example.com');
 
 assert.strictEqual(share.mailAuthHash('Example.com', 'selector1', true), '#domain=example.com&selector=selector1&authoritative=1');
 assert.strictEqual(share.mailAuthHash('example.com', '<script>', false), '');
@@ -85,11 +95,62 @@ assert.deepStrictEqual(share.readMailAuthHash('#domain=example.com&selector=sele
     authoritative: true
 });
 assert.strictEqual(share.readMailAuthHash('#domain=%3Cscript%3E'), null);
+assert.strictEqual(share.mailAuthQuery('Example.com', 'selector1', true), '?q=example.com&selector=selector1&authoritative=1');
+assert.strictEqual(share.mailAuthQuery('example.com', '<script>', false), '');
+assert.deepStrictEqual(share.readMailAuthSearch('?q=example.com&selector=selector1&authoritative=1'), {
+    domain: 'example.com',
+    selector: 'selector1',
+    authoritative: true
+});
+assert.deepStrictEqual(share.readMailAuthSearch('?domain=example.com'), {
+    domain: 'example.com',
+    selector: '',
+    authoritative: false
+});
+assert.strictEqual(share.readMailAuthSearch('?q=%3Cscript%3E'), null);
+
+var md = share.markdownSummary('IP lookup: 8.8.8.8', [
+    { label: 'IP', value: '8.8.8.8' },
+    { label: 'rDNS', value: 'dns.google' },
+    { label: 'ASN', value: 'AS15169' },
+    { label: 'Organisation', value: 'Google LLC' },
+    { label: 'Country', value: 'US' },
+    { label: 'Spamhaus', value: 'Not checked' }
+], 'https://ignixip.com/tools/ip-lookup/?q=8.8.8.8');
+assert.ok(md.indexOf('## IP lookup: 8.8.8.8') === 0);
+assert.ok(md.indexOf('- **rDNS:** dns.google') !== -1);
+assert.ok(md.indexOf('- **Spamhaus:** Not checked') !== -1);
+assert.ok(md.indexOf('https://ignixip.com/tools/ip-lookup/?q=8.8.8.8') !== -1);
+assert.ok(md.indexOf('\nSource: ignixip.com') === md.length - '\nSource: ignixip.com'.length);
+
+var blRows = share.blacklistFindings('127.0.0.2', [
+    { name: 'Spamhaus ZEN', skipped: true },
+    { name: 'SpamCop', listed: true, zone: 'bl.spamcop.net' },
+    { name: 'Barracuda', listed: false, status: 'clean' }
+]);
+var blMd = share.markdownSummary('Blacklist check: 127.0.0.2', blRows, 'https://ignixip.com/tools/blacklist-check/?q=127.0.0.2');
+assert.ok(blMd.indexOf('**Spamhaus ZEN:** Not checked') !== -1);
+assert.ok(blMd.indexOf('**Listed:** 1') !== -1);
+assert.ok(blMd.indexOf('**Clean:** 1') !== -1);
+assert.ok(blMd.indexOf('**Listed on:** SpamCop (bl.spamcop.net)') !== -1);
+assert.ok(blMd.indexOf('Source: ignixip.com') !== -1);
+
+var nasty = share.markdownSummary('IP', [{ label: 'Org', value: '<script>alert(1)</script>' }], 'https://ignixip.com/tools/ip-lookup/?q=8.8.8.8');
+var summaryBar = share.barHtml('https://ignixip.com/tools/ip-lookup/?q=8.8.8.8', nasty);
+assert.ok(summaryBar.indexOf('Copy link') !== -1);
+assert.ok(summaryBar.indexOf('Copy summary') !== -1);
+assert.ok(summaryBar.indexOf('<script') === -1);
+assert.ok(summaryBar.indexOf('alert(1)') === -1);
+var summaryId = summaryBar.match(/data-summary-id="(s\d+)"/);
+assert.ok(summaryId);
+assert.strictEqual(share.summaryFor(summaryId[1]), nasty);
+
 assert.ok(share.barHtml('https://ignixip.com/?tab=ip&ip=8.8.8.8&full=1').indexOf('Copy link') !== -1);
+assert.ok(share.barHtml('https://ignixip.com/?tab=ip&ip=8.8.8.8&full=1').indexOf('Copy summary') === -1);
 assert.ok(share.barHtml('https://ignixip.com/?tab=ip&ip=8.8.8.8&full=1').indexOf('<script') === -1);
 assert.strictEqual(share.barHtml(''), '');
 assert.ok(share.unavailableNote('headers').length > 40);
-assert.ok(share.unavailableNote('bulk').length > 40);
+assert.strictEqual(share.unavailableNote('bulk'), '');
 assert.strictEqual(share.unavailableNote('ip'), '');
 
 var buttons = share.actionButtons('https://ignixip.com/?tab=bl&ip=127.0.0.2');

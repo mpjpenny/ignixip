@@ -13,11 +13,16 @@
     };
 
     var NOTES = {
-        headers: 'There isn\u2019t a share link for pasted headers. The header block can contain private addresses, and putting it in a URL would publish it. Look up one address from the result if you want a link to send.',
-        bulk: 'There isn\u2019t a share link for a list of addresses. A link would have to include the whole list. Open one address and share that result.'
+        headers: 'There isn\u2019t a share link for pasted headers. The header block can contain private addresses, and putting it in the URL would publish it. Look up one address from the result if you want a link to send.'
     };
 
+    var SPAMHAUS_STATUS = 'Not checked';
+    var BULK_LIMIT = 5;
+    var summaries = {};
+    var summarySeq = 0;
+
     var LINK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>';
+    var COPY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>';
 
     function esc(value) {
         return String(value == null ? '' : value)
@@ -202,7 +207,30 @@
         return path;
     }
 
+    function normalizeBulk(raw) {
+        var text = String(raw == null ? '' : raw);
+        if (text.length > 2000) text = text.slice(0, 2000);
+        var parts = text.split(/[\s,;]+/);
+        var ips = [];
+        var seen = {};
+        for (var i = 0; i < parts.length; i++) {
+            if (!parts[i]) continue;
+            var ip = normalizeIP(parts[i]);
+            if (!ip || seen[ip]) continue;
+            seen[ip] = true;
+            ips.push(ip);
+            if (ips.length === BULK_LIMIT) break;
+        }
+        return ips.join(',');
+    }
+
     function embedQuery(kind, raw, pathname) {
+        if (kind === 'headers') return '';
+        if (kind === 'bulk') {
+            var list = normalizeBulk(raw);
+            if (!list) return '';
+            return '/tools/bulk-check/?q=' + encodeURIComponent(list);
+        }
         var value = normalizeEmbed(kind, raw);
         var slug = SLUGS[kind];
         if (!value || !slug) return '';
@@ -210,6 +238,75 @@
         if (kind === 'ip' && path === '/ip/' + value + '/') return path;
         if (kind === 'asn' && path.toLowerCase() === '/asn/' + value.toLowerCase() + '/') return '/asn/' + value + '/';
         return '/tools/' + slug + '/?q=' + encodeURIComponent(value);
+    }
+
+    function readEmbedValue(kind, params) {
+        if (!params || !kind) return '';
+        var keys = ['q'];
+        if (kind === 'ip' || kind === 'blacklist') keys.push('ip');
+        else if (kind === 'asn') keys.push('asn');
+        else if (kind === 'dns' || kind === 'dmarc') keys.push('domain');
+        for (var i = 0; i < keys.length; i++) {
+            var raw = params.get(keys[i]);
+            if (raw) return raw;
+        }
+        return '';
+    }
+
+    function plain(value) {
+        return String(value == null ? '' : value)
+            .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '')
+            .replace(/\s+/g, ' ')
+            .trim();
+    }
+
+    function markdownSummary(title, rows, url) {
+        var lines = [];
+        var heading = plain(title);
+        if (heading) {
+            lines.push('## ' + heading);
+            lines.push('');
+        }
+        var list = rows || [];
+        for (var i = 0; i < list.length; i++) {
+            var row = list[i];
+            if (!row) continue;
+            var label = plain(row.label);
+            var value = plain(row.value);
+            if (!label || !value) continue;
+            if (value.length > 400) value = value.slice(0, 397) + '...';
+            lines.push('- **' + label + ':** ' + value);
+        }
+        var link = plain(url);
+        if (link) {
+            lines.push('');
+            lines.push(link);
+        }
+        lines.push('');
+        lines.push('Source: ignixip.com');
+        return lines.join('\n');
+    }
+
+    function blacklistFindings(ip, results) {
+        var listed = [];
+        var clean = 0;
+        var notes = [];
+        (results || []).forEach(function (r) {
+            if (!r || !r.name) return;
+            var unchecked = r.skipped || r.unavailable || r.status === 'error' || r.status === 'skipped' || /^Spamhaus/i.test(r.name);
+            if (unchecked) {
+                notes.push({ label: r.name, value: SPAMHAUS_STATUS });
+                return;
+            }
+            if (r.listed) listed.push(r.zone ? (r.name + ' (' + r.zone + ')') : r.name);
+            else clean++;
+        });
+        var rows = [];
+        if (ip) rows.push({ label: 'IP', value: ip });
+        rows.push({ label: 'Listed', value: String(listed.length) });
+        rows.push({ label: 'Clean', value: String(clean) });
+        if (listed.length) rows.push({ label: 'Listed on', value: listed.join(', ') });
+        return rows.concat(notes);
     }
 
     function readTabValue(params, tab) {
@@ -249,17 +346,35 @@
         return typeof navigator !== 'undefined' && typeof navigator.share === 'function';
     }
 
-    function actionButtons(url) {
-        if (!url) return '';
-        var safe = esc(url);
-        var share = canWebShare()
-            ? '<button type="button" class="action-btn" data-web-share="' + safe + '">Share</button>'
-            : '';
-        return '<button type="button" class="action-btn" data-share="' + safe + '">' + LINK_SVG + '<span data-share-label>Copy link</span></button>' + share;
+    function summaryButton(markdown) {
+        var text = String(markdown || '');
+        if (!text) return '';
+        summarySeq += 1;
+        var id = 's' + summarySeq;
+        summaries[id] = text;
+        return '<button type="button" class="action-btn" data-summary-id="' + id + '">' + COPY_SVG + '<span data-share-label>Copy summary</span></button>';
     }
 
-    function barHtml(url) {
-        var buttons = actionButtons(url);
+    function summaryFor(id) {
+        return summaries[id] || '';
+    }
+
+    function actionButtons(url, summary) {
+        if (!url && !summary) return '';
+        var html = '';
+        if (url) {
+            var safe = esc(url);
+            html += '<button type="button" class="action-btn" data-share="' + safe + '">' + LINK_SVG + '<span data-share-label>Copy link</span></button>';
+        }
+        html += summaryButton(summary);
+        if (url && canWebShare()) {
+            html += '<button type="button" class="action-btn" data-web-share="' + esc(url) + '">Share</button>';
+        }
+        return html;
+    }
+
+    function barHtml(url, summary) {
+        var buttons = actionButtons(url, summary);
         if (!buttons) return '';
         return '<div class="action-bar share-bar fade-in">' + buttons + '</div>';
     }
@@ -285,6 +400,33 @@
         var params;
         try { params = new URLSearchParams(raw); } catch (e) { return null; }
         var domain = normalizeDomain(params.get('domain') || '');
+        if (!domain) return null;
+        var selRaw = params.get('selector') || '';
+        var selector = selRaw ? normalizeSelector(selRaw) : '';
+        if (selRaw && !selector) return null;
+        return { domain: domain, selector: selector, authoritative: params.get('authoritative') === '1' };
+    }
+
+    function mailAuthQuery(domain, selector, authoritative) {
+        var host = normalizeDomain(domain);
+        if (!host) return '';
+        if (selector && !normalizeSelector(selector)) return '';
+        var params = new URLSearchParams();
+        params.set('q', host);
+        var sel = normalizeSelector(selector);
+        if (sel) params.set('selector', sel);
+        if (authoritative) params.set('authoritative', '1');
+        return '?' + params.toString();
+    }
+
+    function readMailAuthSearch(search) {
+        var params;
+        try {
+            params = (search && typeof search.get === 'function') ? search : new URLSearchParams(String(search || '').replace(/^\?/, ''));
+        } catch (e) { return null; }
+        var rawDomain = params.get('q') || params.get('domain') || '';
+        if (!rawDomain) return null;
+        var domain = normalizeDomain(rawDomain);
         if (!domain) return null;
         var selRaw = params.get('selector') || '';
         var selector = selRaw ? normalizeSelector(selRaw) : '';
@@ -358,17 +500,21 @@
         document.body.removeChild(ta);
     }
 
-    function copyUrl(url, btn) {
-        if (!url) return;
+    function copyText(text, btn, toast) {
+        if (!text) return;
         var done = function () {
             flash(btn, 'Copied');
-            if (typeof root.showToast === 'function') root.showToast('Link copied');
+            if (toast && typeof root.showToast === 'function') root.showToast(toast);
         };
         if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(url).then(done).catch(function () { fallbackCopy(url, done); });
+            navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text, done); });
             return;
         }
-        fallbackCopy(url, done);
+        fallbackCopy(text, done);
+    }
+
+    function copyUrl(url, btn) {
+        copyText(url, btn, 'Link copied');
     }
 
     function webShare(url, btn) {
@@ -390,38 +536,49 @@
         if (!documentRef || documentRef.__ignixShareBound) return;
         documentRef.__ignixShareBound = true;
         documentRef.addEventListener('click', function (event) {
-            var target = event.target && event.target.closest ? event.target.closest('[data-share], [data-web-share]') : null;
+            var target = event.target && event.target.closest ? event.target.closest('[data-share], [data-web-share], [data-summary-id]') : null;
             if (!target) return;
             event.preventDefault();
-            if (target.hasAttribute('data-web-share')) webShare(target.getAttribute('data-web-share'), target);
+            if (target.hasAttribute('data-summary-id')) copyText(summaries[target.getAttribute('data-summary-id')], target, 'Summary copied');
+            else if (target.hasAttribute('data-web-share')) webShare(target.getAttribute('data-web-share'), target);
             else copyUrl(target.getAttribute('data-share'), target);
         });
     }
 
     var api = {
         NOTES: NOTES,
+        SPAMHAUS_STATUS: SPAMHAUS_STATUS,
         isIPv4: isIPv4,
         isIPv6: isIPv6,
         normalize: normalize,
         normalizeEmbed: normalizeEmbed,
+        normalizeBulk: normalizeBulk,
         normalizeHero: normalizeHero,
         normalizeDomain: normalizeDomain,
         normalizeSelector: normalizeSelector,
         homepageQuery: homepageQuery,
         embedQuery: embedQuery,
         readTabValue: readTabValue,
+        readEmbedValue: readEmbedValue,
         canonicalFor: canonicalFor,
         embedCanonical: embedCanonical,
         absolute: absolute,
+        markdownSummary: markdownSummary,
+        blacklistFindings: blacklistFindings,
+        summaryButton: summaryButton,
+        summaryFor: summaryFor,
         actionButtons: actionButtons,
         barHtml: barHtml,
         unavailableNote: unavailableNote,
         mailAuthHash: mailAuthHash,
         readMailAuthHash: readMailAuthHash,
+        mailAuthQuery: mailAuthQuery,
+        readMailAuthSearch: readMailAuthSearch,
         ensureNoindex: ensureNoindex,
         clearNoindex: clearNoindex,
         applyMeta: applyMeta,
         copyUrl: copyUrl,
+        copyText: copyText,
         bindClicks: bindClicks
     };
 
