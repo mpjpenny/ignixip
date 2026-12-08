@@ -197,6 +197,8 @@
 
 <script src="/watch-cta.js"></script>
 <script>
+// Reports stay in the page. A query string or hash would publish the file, so drop it.
+if (location.search || (location.hash && location.hash.length > 1)) history.replaceState({}, '', location.pathname);
 // ── Known mail providers dictionary ─────────────────────────────────────────
 // Maps WHOIS org / netname fragments (lowercased) to friendly labels.
 // Order matters — more specific matches should come first.

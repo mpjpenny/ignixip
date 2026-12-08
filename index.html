@@ -1126,6 +1126,14 @@ function isSpamhausList(name) {
     return String(name || '').indexOf('Spamhaus') === 0;
 }
 
+function dnsblZone(name) {
+    var lists = DNSBL_LISTS.concat(DNSBL_LISTS_V6);
+    for (var i = 0; i < lists.length; i++) {
+        if (lists[i].name === name) return lists[i].host;
+    }
+    return '';
+}
+
 function spamhausSkipped(list) {
     return { name: list.name, listed: false, error: false, skipped: true, unavailable: true, code: '', weight: 'none', status: 'skipped' };
 }
@@ -1671,7 +1679,28 @@ function renderIPResults(d, vpnData, rdapData, abuseData, dnsblResults, ptrData,
     html += '<button class="action-btn" onclick="copyReport()"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Copy Report</button>';
     html += '<button class="action-btn" onclick="exportJSON()"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Export JSON</button>';
     html += '<button class="action-btn" onclick="generateAbuseReport()"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Report Abuse</button>';
+    var ptrText = (ptrData && ptrData.ptr) ? (ptrData.ptr + (ptrData.confirmed ? ' (forward-confirmed)' : ' (no forward match)')) : 'No PTR record';
+    var ipRows = [
+        { label: 'IP', value: ip },
+        { label: 'rDNS', value: ptrText },
+        { label: 'ASN', value: asn },
+        { label: 'Organisation', value: (orgName && orgName !== '—') ? orgName : org },
+        { label: 'Country', value: (countryLabel && countryLabel !== '—') ? countryLabel : '' }
+    ];
+    if (dnsblResults) {
+        var cleanCount = scoredLists.filter(function(r) { return !r.listed && r.status !== 'error' && !r.unavailable; }).length;
+        ipRows.push({ label: 'Blacklists', value: listedCount + ' listed, ' + cleanCount + ' clean' });
+        if (listedNames.length) {
+            ipRows.push({ label: 'Listed on', value: listedNames.map(function(n) {
+                var zone = dnsblZone(n);
+                return zone ? n + ' (' + zone + ')' : n;
+            }).join(', ') });
+        }
+        ipRows.push({ label: 'Spamhaus', value: (window.ignixShare && window.ignixShare.SPAMHAUS_STATUS) || 'Not checked' });
+    }
+    var ipSummary = findingSummary('IP lookup: ' + ip, ipRows, 'ip', d.originalDomain || ip);
     html += window.ignixShare ? window.ignixShare.actionButtons(window.ignixShare.absolute(window.ignixShare.homepageQuery('ip', d.originalDomain || ip))) : '';
+    html += window.ignixShare ? window.ignixShare.summaryButton(ipSummary) : '';
     html += '<button class="action-btn" onclick="showReportForm(\'' + ip + '\')"><svg viewBox="0 0 24 24"><path d="M12 9v2m0 4h.01M5.07 19H19a2.12 2.12 0 001.83-3.19L13.83 4.65a2.12 2.12 0 00-3.66 0L3.24 15.81A2.12 2.12 0 005.07 19z"/></svg>Report IP</button>';
     html += '</div>';
 
@@ -1901,9 +1930,18 @@ function copyShareLink(tab, value) {
     window.ignixShare.copyUrl(window.ignixShare.absolute(path), document.activeElement);
 }
 
-function shareBarHtml(tab, value) {
+function findingSummary(title, rows, tab, value) {
+    if (!window.ignixShare || !window.ignixShare.markdownSummary) return '';
+    var path = window.ignixShare.homepageQuery(tab, value);
+    var url = path ? window.ignixShare.absolute(path) : '';
+    return window.ignixShare.markdownSummary(title, rows, url);
+}
+
+function shareBarHtml(tab, value, summary) {
     if (!window.ignixShare) return '';
-    return window.ignixShare.barHtml(window.ignixShare.absolute(window.ignixShare.homepageQuery(tab, value)));
+    var path = window.ignixShare.homepageQuery(tab, value);
+    if (!path) return '';
+    return window.ignixShare.barHtml(window.ignixShare.absolute(path), summary);
 }
 
 // ── DNS Lookup ───────────────────────────────────────────────────────────────
@@ -1949,7 +1987,32 @@ function lookupDNS() {
 }
 
 function renderDNSResults(domain, results) {
-    var html = '<div class="ip-header fade-in"><div class="ip-address-display">' + domain + '</div></div>' + shareBarHtml('dns', domain);
+    var summaryRows = [{ label: 'Domain', value: domain }];
+    var sawSpf = false;
+    var sawDmarc = false;
+    results.forEach(function(r) {
+        if (!r.data || !r.data.Answer || r.data.Answer.length === 0) return;
+        var vals = r.data.Answer.slice(0, 6).map(function(rec) {
+            var data = rec.data || '';
+            if (r.type === 'TXT') data = String(data).replace(/^"|"$/g, '');
+            return data;
+        });
+        summaryRows.push({ label: r.type, value: vals.join('; ') });
+        if (r.type === 'TXT') {
+            vals.forEach(function(data) {
+                if (!sawSpf && data.indexOf('v=spf1') !== -1) {
+                    sawSpf = true;
+                    summaryRows.push({ label: 'SPF', value: 'record found' });
+                }
+                if (!sawDmarc && data.indexOf('v=DMARC1') !== -1) {
+                    sawDmarc = true;
+                    var policy = (String(data).match(/p=([a-zA-Z]+)/) || [])[1] || '';
+                    summaryRows.push({ label: 'DMARC', value: policy ? ('policy ' + policy.toLowerCase()) : 'record found' });
+                }
+            });
+        }
+    });
+    var html = '<div class="ip-header fade-in"><div class="ip-address-display">' + domain + '</div></div>' + shareBarHtml('dns', domain, findingSummary('DNS lookup: ' + domain, summaryRows, 'dns', domain));
     var hasAny = false;
     results.forEach(function(r) {
         if (!r.data || !r.data.Answer || r.data.Answer.length === 0) return;
@@ -2057,12 +2120,16 @@ function renderBlacklistResults(ip, results, abuseData) {
 
     var listed = results.filter(function(r) { return r.listed; }).length;
     var clean = results.filter(function(r) { return !r.listed && !r.skipped && r.status !== 'error'; }).length;
+    var blSummaryRows = (window.ignixShare && window.ignixShare.blacklistFindings) ? window.ignixShare.blacklistFindings(ip, results.map(function(r) {
+        return { name: r.name, listed: r.listed, skipped: r.skipped, unavailable: r.unavailable, status: r.status, zone: dnsblZone(r.name) };
+    })) : [];
+    if (abuseData && abuseData.data) blSummaryRows.push({ label: 'AbuseIPDB', value: (abuseData.data.abuseConfidenceScore || 0) + '%' });
     var errors = results.filter(function(r) { return r.status === 'error'; }).length;
     var listColor = listed > 0 ? 'var(--red)' : 'var(--green)';
     var html = abuseHtml + '<div class="ip-header fade-in">' +
         '<div class="ip-address-display">' + ip + '</div>' +
         '<div class="ip-tags"><span class="tag" style="' + (listed > 0 ? 'background:rgba(248,113,113,0.12);color:var(--red);border:1px solid rgba(248,113,113,0.25)' : 'background:rgba(74,222,128,0.12);color:var(--green);border:1px solid rgba(74,222,128,0.25)') + '">' + (listed > 0 ? listed + ' LISTED' : 'CLEAN') + '</span></div>' +
-    '</div>' + shareBarHtml('bl', ip);
+    '</div>' + shareBarHtml('bl', ip, findingSummary('Blacklist check: ' + ip, blSummaryRows, 'bl', ip));
     html += '<div class="bl-summary fade-in">' +
         '<div class="bl-stat"><div class="bl-stat-num" style="color:' + listColor + ';">' + listed + '</div><div class="bl-stat-label">Listed</div></div>' +
         '<div class="bl-stat"><div class="bl-stat-num" style="color:var(--green);">' + clean + '</div><div class="bl-stat-label">Clean</div></div>' +
@@ -2175,9 +2242,16 @@ function renderWHOISDomain(query, f, raw) {
         redactionNote = '<div style="font-size:12px;color:var(--text-dim);padding:10px 14px;background:rgba(251,191,36,0.06);border:1px solid rgba(251,191,36,0.18);border-radius:8px;margin-top:14px;">Registrant contact details are not shown. Most domain registrars redact this under GDPR and similar privacy regulations - this is normal, not an error.</div>';
     }
     var rawEsc = raw ? raw.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') : '';
+    var whoisDomainSummary = findingSummary('WHOIS: ' + query, [
+        { label: 'Domain', value: query },
+        { label: 'Registrar', value: f.registrar || '' },
+        { label: 'Registered', value: f.registered || '' },
+        { label: 'Expires', value: f.expires || '' },
+        { label: 'Name servers', value: (f.name_servers || []).slice(0, 4).join(', ') }
+    ], 'whois', query);
     whoisResults.innerHTML =
         '<div class="ip-header fade-in"><div class="ip-address-display">' + query + '<span style="font-size:13px;color:var(--text-dim);margin-left:12px;font-family:JetBrains Mono,monospace;">domain</span></div></div>' +
-        shareBarHtml('whois', query) +
+        shareBarHtml('whois', query, whoisDomainSummary) +
         '<div class="results-grid fade-in">' +
             '<div class="result-card"><div class="card-title">Registration</div>' +
                 row('Registrar', f.registrar) +
@@ -2256,9 +2330,16 @@ function renderWHOIS(query, d) {
     var abusePhone = abuse ? getVcard(abuse, 'tel') : '—';
     var registry = d.port43 ? d.port43.replace('whois.', '').replace('.net', '').replace('.org', '').toUpperCase() : '—';
 
+    var whoisIpSummary = findingSummary('WHOIS: ' + query, [
+        { label: 'Query', value: query },
+        { label: 'Network', value: name },
+        { label: 'CIDR', value: cidr },
+        { label: 'Organisation', value: registrantName },
+        { label: 'Abuse', value: abuseEmail !== '—' ? abuseEmail : '' }
+    ], 'whois', query);
     whoisResults.innerHTML =
         '<div class="ip-header fade-in"><div class="ip-address-display">' + query + '<span style="font-size:13px;color:var(--text-dim);margin-left:12px;font-family:JetBrains Mono,monospace;">' + name + '</span></div></div>' +
-        shareBarHtml('whois', query) +
+        shareBarHtml('whois', query, whoisIpSummary) +
         '<div class="results-grid fade-in">' +
             '<div class="result-card"><div class="card-title">Network</div>' +
                 '<div class="data-row"><span class="data-key">Name</span><span class="data-val">' + name + '</span></div>' +
@@ -2324,7 +2405,16 @@ function runTools() {
 }
 
 function renderTools(ip, ping, scan) {
-    var html = '<div class="ip-header fade-in"><div class="ip-address-display">' + ip + '</div></div>' + shareBarHtml('tools', ip);
+    var toolRows = [{ label: 'IP', value: ip }];
+    if (ping) {
+        toolRows.push({ label: 'Ping', value: ping.alive ? 'reachable' : 'unreachable' });
+        if (ping.stats && ping.stats.loss !== undefined) toolRows.push({ label: 'Packet loss', value: ping.stats.loss + '%' });
+    }
+    if (scan) {
+        var openPorts = (scan.ports || []).map(function(p) { return p.port + '/' + p.service; });
+        toolRows.push({ label: 'Open ports', value: openPorts.length ? openPorts.join(', ') : 'none' });
+    }
+    var html = '<div class="ip-header fade-in"><div class="ip-address-display">' + ip + '</div></div>' + shareBarHtml('tools', ip, findingSummary('Network tools: ' + ip, toolRows, 'tools', ip));
     html += '<div class="results-grid fade-in">';
 
     if (ping) {
@@ -2461,8 +2551,14 @@ function renderASN(asn, rdap, prefixText) {
             }
         }
     }
+    var asnSummary = findingSummary('ASN lookup: ' + asn, [
+        { label: 'ASN', value: asn },
+        { label: 'Name', value: name },
+        { label: 'Organisation', value: orgName },
+        { label: 'Prefixes', value: prefixes.length + ' announced' }
+    ], 'asn', asn);
     var html = '<div class="ip-header fade-in"><div class="ip-address-display">' + asn;
-    html += '<span style="font-size:13px;color:var(--text-dim);margin-left:12px;font-family:JetBrains Mono,monospace;">' + name + '</span></div></div>' + shareBarHtml('asn', asn);
+    html += '<span style="font-size:13px;color:var(--text-dim);margin-left:12px;font-family:JetBrains Mono,monospace;">' + name + '</span></div></div>' + shareBarHtml('asn', asn, asnSummary);
     html += '<div class="results-grid fade-in">';
     html += '<div class="result-card"><div class="card-title">ASN Details</div>';
     html += '<div class="data-row"><span class="data-key">ASN</span><span class="data-val blue">' + asn + '</span></div>';
@@ -2724,6 +2820,19 @@ function renderBulkResults(data) {
     html += '<div class="action-bar fade-in">';
     html += '<button class="action-btn" onclick="exportBulkCSV()"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Export CSV</button>';
     html += '<button class="action-btn" onclick="exportBulkJSON()"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Export JSON</button>';
+    if (window.ignixShare && window.ignixShare.summaryButton) {
+        var bulkRows = results.map(function(r) {
+            var bl = r.blacklist_count > 0 ? (r.blacklist_count + ' listed') : 'clean';
+            if (r.blacklist_names && r.blacklist_names.length) bl += ' (' + r.blacklist_names.join(', ') + ')';
+            return { label: r.ip, value: [r.risk_label, r.country || '', r.org || '', 'blacklists ' + bl].filter(Boolean).join(', ') };
+        });
+        var bulkUrl = '';
+        if (results.length && results.length <= 5) {
+            var bulkPath = window.ignixShare.embedQuery('bulk', results.map(function(r) { return r.ip; }).join(','), '/tools/bulk-check/');
+            if (bulkPath) bulkUrl = window.ignixShare.absolute(bulkPath);
+        }
+        html += window.ignixShare.summaryButton(window.ignixShare.markdownSummary('Bulk check', bulkRows, bulkUrl));
+    }
     html += '</div>';
 
     // Invalid IPs warning
@@ -3606,7 +3715,14 @@ function checkURL() {
             html += '<div style="margin-top:10px;text-align:center;"><a onclick="setAndLookup(\'ip\',\'' + resolvedIP + '\')" style="color:var(--blue-bright);cursor:pointer;text-decoration:none;font-size:13px;font-family:JetBrains Mono,monospace;">Full IP report for ' + resolvedIP + ' →</a></div>';
         }
 
-        html += shareBarHtml('urlcheck', url);
+        html += shareBarHtml('urlcheck', url, findingSummary('URL check: ' + domain, [
+            { label: 'URL', value: url },
+            { label: 'Domain', value: domain },
+            { label: 'Resolves to', value: resolvedIP || 'does not resolve' },
+            { label: 'SPF', value: hasSPF ? 'record found' : 'not found' },
+            { label: 'Mail', value: hasMX ? 'MX found' : 'no MX' },
+            { label: 'Assessment', value: riskLabel }
+        ], 'urlcheck', url));
         // Report button
         html += '<div style="margin-top:12px;display:flex;gap:8px;align-items:center;">';
         html += '<button class="action-btn" onclick="showDomainReportForm(\'' + domain + '\', \'url\')"><svg viewBox="0 0 24 24" style="width:14px;height:14px;"><path d="M12 9v2m0 4h.01M5.07 19H19a2.12 2.12 0 001.83-3.19L13.83 4.65a2.12 2.12 0 00-3.66 0L3.24 15.81A2.12 2.12 0 005.07 19z"/></svg> Report this URL</button>';
@@ -3828,7 +3944,19 @@ function checkEmail() {
             html += '<div style="margin-top:10px;text-align:center;"><a onclick="setAndLookup(\'ip\',\'' + resolvedIP + '\')" style="color:var(--blue-bright);cursor:pointer;text-decoration:none;font-size:13px;font-family:JetBrains Mono,monospace;">Full IP report for ' + resolvedIP + ' →</a></div>';
         }
 
-        html += shareBarHtml('emailcheck', input);
+        var dmarcPolicy = '';
+        if (hasDMARC) {
+            var policyMatch = String(dmarcRecord).match(/p=([a-zA-Z]+)/);
+            dmarcPolicy = policyMatch ? policyMatch[1].toLowerCase() : '';
+        }
+        html += shareBarHtml('emailcheck', input, findingSummary('Sender check: ' + (email || domain), [
+            { label: 'Sender', value: email || domain },
+            { label: 'Domain', value: domain },
+            { label: 'SPF', value: hasSPF ? 'record found' : 'not found' },
+            { label: 'DKIM', value: hasDKIM ? ('record found (' + dkim.selector + ')') : 'not found' },
+            { label: 'DMARC', value: hasDMARC ? (dmarcPolicy ? ('policy ' + dmarcPolicy) : 'record found') : 'not found' },
+            { label: 'Assessment', value: riskLabel }
+        ], 'emailcheck', input));
         // Report button
         html += '<div style="margin-top:12px;display:flex;gap:8px;align-items:center;">';
         html += '<button class="action-btn" onclick="showDomainReportForm(\'' + domain + '\', \'sender\')"><svg viewBox="0 0 24 24" style="width:14px;height:14px;"><path d="M12 9v2m0 4h.01M5.07 19H19a2.12 2.12 0 001.83-3.19L13.83 4.65a2.12 2.12 0 00-3.66 0L3.24 15.81A2.12 2.12 0 005.07 19z"/></svg> Report this sender</button>';
@@ -4190,11 +4318,18 @@ window.addEventListener('load', function() {
     var tab = params.get('tab');
     if (!tab) return;
 
-    if (tab === 'bulk' || tab === 'headers') {
-        switchTab(tab, { silent: true });
+    if (tab === 'headers') {
+        switchTab('headers', { silent: true });
+        if (window.ignixShare) window.ignixShare.clearNoindex();
+        if (location.search !== '?tab=headers') history.replaceState({}, '', '/?tab=headers');
+        return;
+    }
+
+    if (tab === 'bulk') {
+        switchTab('bulk', { silent: true });
         if (params.get('q') || params.get('ip') || params.get('asn')) {
             if (window.ignixShare) window.ignixShare.clearNoindex();
-            history.replaceState({}, '', '/?tab=' + encodeURIComponent(tab));
+            history.replaceState({}, '', '/?tab=bulk');
         }
         return;
     }

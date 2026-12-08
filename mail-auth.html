@@ -239,6 +239,19 @@ form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const domain = domainInput.value.trim().toLowerCase();
     if (!domain) return;
+    const selectorRaw = document.getElementById('selector-input').value.trim();
+    if (window.ignixShare && !window.ignixShare.normalizeDomain(domain)) {
+        errorBox.textContent = 'Enter a valid domain name.';
+        errorBox.classList.add('show');
+        results.classList.remove('show');
+        return;
+    }
+    if (window.ignixShare && selectorRaw && !window.ignixShare.normalizeSelector(selectorRaw)) {
+        errorBox.textContent = 'That DKIM selector is not a valid name.';
+        errorBox.classList.add('show');
+        results.classList.remove('show');
+        return;
+    }
 
     submitBtn.disabled = true;
     var watchSlot = document.getElementById('watch-slot');
@@ -291,11 +304,22 @@ function renderResults(data) {
     var shareSlot = document.getElementById('share-slot');
     if (shareSlot && window.ignixShare) {
         var selectorNow = document.getElementById('selector-input').value.trim();
-        var hash = window.ignixShare.mailAuthHash(domainInput.value, selectorNow, authToggle.checked);
-        if (hash) {
-            var shareUrl = location.origin + location.pathname + hash;
-            if (location.hash !== hash) history.replaceState({}, '', location.pathname + location.search + hash);
-            shareSlot.innerHTML = window.ignixShare.barHtml(shareUrl);
+        var query = window.ignixShare.mailAuthQuery(domainInput.value, selectorNow, authToggle.checked);
+        if (query) {
+            var sharePath = location.pathname + query;
+            var shareUrl = location.origin + sharePath;
+            if (location.pathname + location.search + location.hash !== sharePath) history.replaceState({}, '', sharePath);
+            window.ignixShare.applyMeta(sharePath, location.pathname);
+            var dmarcPolicy = (data.dmarc && data.dmarc.present !== false && data.dmarc.tags && data.dmarc.tags.p) ? data.dmarc.tags.p : '';
+            var spfAll = (data.spf && data.spf.present !== false && data.spf.all_handler) ? data.spf.all_handler : '';
+            var dkimNames = (data.dkim_selectors_found || []).map(function (sel) { return sel.selector; });
+            var summary = window.ignixShare.markdownSummary('Mail auth: ' + data.domain, [
+                { label: 'Domain', value: data.domain },
+                { label: 'DMARC', value: (data.dmarc && data.dmarc.present === false) ? 'not published' : (dmarcPolicy ? ('policy ' + dmarcPolicy) : document.getElementById('dmarc-status').textContent) },
+                { label: 'SPF', value: (data.spf && data.spf.present === false) ? 'not published' : (spfAll ? (spfAll + ' (' + document.getElementById('spf-status').textContent + ')') : document.getElementById('spf-status').textContent) },
+                { label: 'DKIM', value: dkimNames.length ? (dkimNames.length + ' found (' + dkimNames.join(', ') + ')') : document.getElementById('dkim-status').textContent }
+            ], shareUrl);
+            shareSlot.innerHTML = window.ignixShare.barHtml(shareUrl, summary);
         } else {
             shareSlot.innerHTML = '';
         }
@@ -443,13 +467,23 @@ function truncate(s, n) {
     return s.length > n ? s.slice(0, n) + '…' : s;
 }
 
-// Optional: pre-fill from URL hash like #domain=eon.co.uk&selector=foo
-const mailLink = window.ignixShare ? window.ignixShare.readMailAuthHash(window.location.hash) : null;
-if (window.location.hash && window.location.hash.indexOf('domain=') !== -1 && !mailLink) {
+// Pre-fill from ?q= (also domain=) or the older #domain= hash. Invalid values are dropped, never written into the page as HTML.
+const mailParams = new URLSearchParams(window.location.search);
+const mailFromQuery = window.ignixShare ? window.ignixShare.readMailAuthSearch(mailParams) : null;
+const mailFromHash = window.ignixShare ? window.ignixShare.readMailAuthHash(window.location.hash) : null;
+const mailQueryRaw = mailParams.get('q') || mailParams.get('domain') || '';
+if (mailQueryRaw && !mailFromQuery) {
     errorBox.textContent = 'That link does not contain a valid domain.';
     errorBox.classList.add('show');
-    history.replaceState({}, '', location.pathname + location.search);
-} else if (mailLink) {
+    history.replaceState({}, '', location.pathname);
+    if (window.ignixShare) window.ignixShare.clearNoindex();
+} else if (!mailFromQuery && window.location.hash && window.location.hash.indexOf('domain=') !== -1 && !mailFromHash) {
+    errorBox.textContent = 'That link does not contain a valid domain.';
+    errorBox.classList.add('show');
+    history.replaceState({}, '', location.pathname);
+    if (window.ignixShare) window.ignixShare.clearNoindex();
+} else if (mailFromQuery || mailFromHash) {
+    const mailLink = mailFromQuery || mailFromHash;
     domainInput.value = mailLink.domain;
     document.getElementById('selector-input').value = mailLink.selector;
     authToggle.checked = mailLink.authoritative;

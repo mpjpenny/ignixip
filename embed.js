@@ -3,13 +3,20 @@
     function shareApi() {
         return window.ignixShare || null;
     }
-    function finishShare(root, kind, value) {
+    function shareSummary(kind, title, rows, value) {
+        var share = shareApi();
+        if (!share || !share.markdownSummary) return '';
+        var path = share.embedQuery(kind, value, location.pathname);
+        var url = path ? share.absolute(path) : '';
+        return share.markdownSummary(title, rows, url);
+    }
+    function finishShare(root, kind, value, summary) {
         var share = shareApi();
         var box = root.querySelector('[data-results]');
         if (!share || !box) return;
         var path = share.embedQuery(kind, value, location.pathname);
         if (!path) return;
-        box.insertAdjacentHTML('beforeend', share.barHtml(share.absolute(path)));
+        box.insertAdjacentHTML('beforeend', share.barHtml(share.absolute(path), summary));
         if (location.pathname + location.search !== path) history.replaceState({}, '', path);
         var canonical = path.indexOf('?') === -1 ? '' : share.embedCanonical(kind, value, window.IGNIX_INDEX);
         share.applyMeta(path, canonical);
@@ -41,7 +48,14 @@
         );
         html += '<p class="seo-note"><a href="' + fullLink('ip', ip) + '">Open the full ignixip report</a></p>';
         box.innerHTML = html;
-        finishShare(box.parentNode, 'ip', ip);
+        var rows = [
+            { label: 'IP', value: ip },
+            { label: 'Organisation', value: org },
+            { label: 'Location', value: place },
+            { label: 'Hostname', value: (info && info.hostname) || '' }
+        ];
+        if (abuseScore != null) rows.push({ label: 'AbuseIPDB', value: abuseScore + '%' });
+        finishShare(box.parentNode, 'ip', ip, shareSummary('ip', 'IP lookup: ' + ip, rows, ip));
     }
 
     function runIp(root, ip) {
@@ -73,7 +87,11 @@
                 var name = (d && d.name) || 'Unknown';
                 box.innerHTML = card('Live RDAP', row('ASN', 'AS' + esc(num)) + row('Name', esc(name)) + row('Handle', esc((d && d.handle) || '—'))) +
                     '<p class="seo-note"><a href="/?tab=asn&asn=AS' + encodeURIComponent(num) + '&full=1">Open the full ASN lookup</a></p>';
-                finishShare(root, 'asn', 'AS' + num);
+                finishShare(root, 'asn', 'AS' + num, shareSummary('asn', 'ASN lookup: AS' + num, [
+                    { label: 'ASN', value: 'AS' + num },
+                    { label: 'Name', value: name },
+                    { label: 'Handle', value: (d && d.handle) || '' }
+                ], 'AS' + num));
             })
             .catch(function () {
                 box.innerHTML = '<div class="error-card">ASN lookup failed.</div>';
@@ -96,19 +114,34 @@
                 .catch(function () { return { type: type, data: null }; });
         })).then(function (rows) {
             var html = '';
+            var summaryRows = [{ label: 'Domain', value: host }];
+            var sawSpf = false;
             rows.forEach(function (rowSet) {
                 var answers = rowSet.data && rowSet.data.Answer ? rowSet.data.Answer : [];
                 if (!answers.length) return;
+                var vals = answers.slice(0, 6).map(function (a) { return String(a.data || ''); });
+                summaryRows.push({ label: rowSet.type, value: vals.join('; ') });
+                if (rowSet.type === 'TXT') {
+                    vals.forEach(function (data) {
+                        var text = data.replace(/^"|"$/g, '');
+                        if (!sawSpf && text.indexOf('v=spf1') !== -1) {
+                            sawSpf = true;
+                            summaryRows.push({ label: 'SPF', value: 'record found' });
+                        }
+                    });
+                }
                 var inner = answers.slice(0, 8).map(function (a) {
                     return row(rowSet.type, esc(a.data));
                 }).join('');
                 html += card(rowSet.type, inner);
             });
+            if (!html) summaryRows.push({ label: 'Records', value: 'none found' });
             var watch = (window.ignixWatch && host) ? window.ignixWatch.cta(host) : '';
+            var kind = root.getAttribute('data-embed') === 'dmarc' ? 'dmarc' : 'dns';
             box.innerHTML = (html || '<div class="error-card">No records returned.</div>') +
                 '<p class="seo-note"><a href="/?tab=dns&q=' + encodeURIComponent(host) + '&full=1">Open the full DNS lookup</a></p>' +
                 watch;
-            finishShare(root, root.getAttribute('data-embed') === 'dmarc' ? 'dmarc' : 'dns', host);
+            finishShare(root, kind, host, shareSummary(kind, (kind === 'dmarc' ? 'DMARC check: ' : 'DNS lookup: ') + host, summaryRows, host));
         });
     }
 
@@ -132,9 +165,17 @@
                     var code = d.Answer && d.Answer[0] ? d.Answer[0].data : '';
                     var blocked = code.indexOf('127.255.255.') === 0;
                     var listed = !!code && !blocked && code.indexOf('127.') === 0;
-                    return item[0] + ': ' + (blocked ? 'not checked' : (listed ? 'listed' : 'not listed'));
+                    return {
+                        name: item[0],
+                        zone: item[1],
+                        listed: listed,
+                        status: blocked ? 'error' : (listed ? 'listed' : 'clean'),
+                        label: blocked ? 'not checked' : (listed ? 'listed' : 'not listed')
+                    };
                 })
-                .catch(function () { return item[0] + ': not checked'; });
+                .catch(function () {
+                    return { name: item[0], zone: item[1], listed: false, status: 'error', label: 'not checked' };
+                });
         })).then(function (lines) {
             fetch('https://portal.ignix.co.uk/api/abuseipdb/' + encodeURIComponent(ip))
                 .then(function (r) { return r.json(); })
@@ -142,12 +183,16 @@
                 .then(function (abuse) {
                     var score = abuse && abuse.data ? (abuse.data.abuseConfidenceScore || 0) : null;
                     var inner = lines.map(function (line) {
-                        var bits = line.split(': ');
-                        return row(bits[0], esc(bits[1]));
+                        return row(line.name, esc(line.label));
                     }).join('') + row('AbuseIPDB', score == null ? '—' : esc(score + '%'));
                     box.innerHTML = card('Quick blacklist check', inner) +
                         '<p class="seo-note">Spamhaus is not queried on this page. <a href="' + fullLink('bl', ip) + '">Open the full blacklist check</a>.</p>';
-                    finishShare(root, 'blacklist', ip);
+                    var share = shareApi();
+                    var findingRows = share && share.blacklistFindings
+                        ? share.blacklistFindings(ip, lines.concat([{ name: 'Spamhaus', skipped: true }]))
+                        : [];
+                    if (score != null) findingRows.push({ label: 'AbuseIPDB', value: score + '%' });
+                    finishShare(root, 'blacklist', ip, shareSummary('blacklist', 'Blacklist check: ' + ip, findingRows, ip));
                 });
         });
     }
@@ -156,16 +201,25 @@
         var kind = el.getAttribute('data-embed');
         var input = el.querySelector('[data-query]');
         var button = el.querySelector('button');
-        function go(value) {
+        function publishQuery(value) {
             var share = shareApi();
-            if (share && kind !== 'headers' && kind !== 'bulk') {
-                var path = share.embedQuery(kind, value, location.pathname);
-                if (path) {
-                    if (location.pathname + location.search !== path) history.replaceState({}, '', path);
-                    var canonical = path.indexOf('?') === -1 ? '' : share.embedCanonical(kind, value, window.IGNIX_INDEX);
-                    share.applyMeta(path, canonical);
+            if (!share || kind === 'headers') return;
+            var published = kind === 'bulk' && share.normalizeBulk ? share.normalizeBulk(value) : value;
+            if (kind === 'bulk' && !published) {
+                if (location.search) {
+                    history.replaceState({}, '', location.pathname);
+                    share.clearNoindex();
                 }
+                return;
             }
+            var path = share.embedQuery(kind, published, location.pathname);
+            if (!path) return;
+            if (location.pathname + location.search !== path) history.replaceState({}, '', path);
+            var canonical = path.indexOf('?') === -1 ? '' : share.embedCanonical(kind, published, window.IGNIX_INDEX);
+            share.applyMeta(path, canonical);
+        }
+        function go(value) {
+            publishQuery(value);
             if (kind === 'ip' || kind === 'blacklist') runIpOrBl(kind, el, value);
             else if (kind === 'asn') runAsn(el, value);
             else if (kind === 'dns' || kind === 'dmarc') runDns(el, value);
@@ -185,20 +239,20 @@
         var share = shareApi();
         var fromUrl = '';
         var rejectUrl = false;
-        if (share && (kind === 'headers' || kind === 'bulk')) {
+        if (share && kind === 'headers') {
             var note = document.createElement('p');
             note.className = 'share-note';
             note.textContent = share.unavailableNote(kind);
             var form = el.querySelector('form');
             if (form) form.insertAdjacentElement('afterend', note);
-            if (new URLSearchParams(location.search).get('q')) {
+            if (location.search) {
                 history.replaceState({}, '', location.pathname);
                 share.clearNoindex();
             }
         } else if (share && input) {
-            var rawQuery = new URLSearchParams(location.search).get('q');
+            var rawQuery = share.readEmbedValue ? share.readEmbedValue(kind, new URLSearchParams(location.search)) : new URLSearchParams(location.search).get('q');
             if (rawQuery) {
-                var cleaned = share.normalizeEmbed(kind, rawQuery);
+                var cleaned = kind === 'bulk' ? share.normalizeBulk(rawQuery) : share.normalizeEmbed(kind, rawQuery);
                 if (!cleaned) {
                     var box = el.querySelector('[data-results]');
                     if (box) box.innerHTML = '<div class="error-card">That link does not contain a valid lookup.</div>';
@@ -206,7 +260,7 @@
                     share.clearNoindex();
                     rejectUrl = true;
                 } else {
-                    input.value = cleaned;
+                    input.value = kind === 'bulk' ? cleaned.split(',').join('\n') : cleaned;
                     fromUrl = cleaned;
                 }
             }
@@ -236,13 +290,11 @@
 
     function runBulk(root, text) {
         var box = root.querySelector('[data-results]');
-        var ips = [];
-        String(text || '').split(/[^0-9.]+/).forEach(function (part) {
-            if (/^(?:\d{1,3}\.){3}\d{1,3}$/.test(part) && ips.indexOf(part) === -1) ips.push(part);
-        });
-        ips = ips.slice(0, 5);
+        var share = shareApi();
+        var list = share && share.normalizeBulk ? share.normalizeBulk(text) : '';
+        var ips = list ? list.split(',') : [];
         if (!ips.length) {
-            box.innerHTML = '<div class="error-card">Paste one or more IPv4 addresses.</div>';
+            box.innerHTML = '<div class="error-card">Paste one or more IP addresses.</div>';
             return;
         }
         box.innerHTML = '<div class="loading"><span class="loading-dots">Looking up</span></div>';
@@ -255,6 +307,9 @@
             box.innerHTML = card('First addresses', rows.map(function (r) {
                 return row(r.ip, '<a href="/ip/' + esc(r.ip) + '/">' + esc(r.org) + '</a>');
             }).join('')) + '<p class="seo-note">This preview checks up to five addresses. <a href="/?tab=bulk&full=1">Open bulk check</a> for up to 25.</p>';
+            finishShare(root, 'bulk', list, shareSummary('bulk', 'Bulk check', rows.map(function (r) {
+                return { label: r.ip, value: r.org };
+            }), list));
         });
     }
 
