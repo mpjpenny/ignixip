@@ -44,6 +44,7 @@ if (/[?&]q=/.test(location.search)) {
     document.head.appendChild(shareRobots);
 }
 </script>
+
 <h1>ASN lookup</h1>
 <p class="lead">Enter an ASN such as AS15169 to see the name published in the registry.</p>
 <p>An autonomous system number identifies a network on the public Internet. This page reads the registration name from RDAP. The static ASN pages on ignixip add a short description and a country for the operators we publish.</p>
@@ -55,6 +56,14 @@ if (/[?&]q=/.test(location.search)) {
         <button class="ix-btn pri" type="submit">Look up</button>
     </form>
     <div data-results></div>
+</div>
+
+
+<h2>What the network name is for</h2>
+<div class="leak-copy">
+<p>The ASN is the network, not the building and not a single server. AS15169 is Google, AS13335 is Cloudflare, and AS16509 is Amazon. The operator tells you whether an address is a home ISP, a cloud host, a CDN, or a network that sells VPN exits, and that changes the next step. A datacentre ASN on a login that should be home broadband is normal for a VPN and odd for a session you expected to be residential. A home ISP ASN on a mail server usually means the server is on a residential connection, which many receivers refuse even when no blacklist is involved.</p>
+<p>The name on this page is the registry name from RDAP. It is often the legal entity, not the brand on the website. The country is where the network is registered, not where every address is used. Anycast and cloud regions break that assumption, so do not argue with a customer from the country field alone.</p>
+<p>If one address is listed, check whether the listing is that address or the surrounding range. A range listing belongs to the operator as well as to you, and removing a single IP will not clear it. Open the <a href="/tools/ip-lookup/">IP lookup</a> when you need the hostname and the AbuseIPDB score for one address. The ASN will not tell you whether mail from that network passes SPF. For a shared exit, read <a href="/guides/why-is-my-vpn-ip-blacklisted/">why a VPN IP is blacklisted</a>. For a listing of an address you control, start with <a href="/guides/why-is-my-ip-blacklisted/">why an IP is blacklisted</a>.</p>
 </div>
 
 <h2>Questions</h2>
@@ -82,6 +91,7 @@ if (/[?&]q=/.test(location.search)) {
                     <li><a href="/tools/blacklist-check/">Blacklist check</a></li>
                     <li><a href="/tools/dmarc-check/">DMARC check</a></li>
                     <li><a href="/tools/header-analyzer/">Header analyser</a></li>
+                    <li><a href="/tools/dmarc-report-viewer/">DMARC report viewer</a></li>
                     <li><a href="/tools/bulk-check/">Bulk check</a></li>
                 </ul>
             </div>

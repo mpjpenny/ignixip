@@ -190,6 +190,17 @@ footer li a:hover { color: var(--acc2); }
     .widget .search { flex-direction: column; }
 }
 .seo-note { color: var(--mut); margin: 12px 0 0; }
+main p.client-note {
+    margin: 0 0 18px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(52, 211, 153, 0.45);
+    background: rgba(52, 211, 153, 0.08);
+    color: var(--tx);
+    font-size: 16px;
+    line-height: 1.55;
+    max-width: 46rem;
+}
 .share-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0 0; }
 .share-bar .action-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border2); background: var(--surface); color: var(--text); font: 600 14px 'JetBrains Mono', ui-monospace, monospace; cursor: pointer; }
 .share-bar .action-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; }

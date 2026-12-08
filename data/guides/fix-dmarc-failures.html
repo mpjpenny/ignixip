@@ -36,7 +36,7 @@
 <li>List every system that sends as the domain, including the ones staff set up without a ticket.</li>
 <li>Publish one SPF record for those systems, and turn on DKIM so <code>d=</code> is your domain. The public key is the TXT record named by the signature's <code>s=</code> selector.</li>
 <li>Publish DMARC at <code>p=none</code> with an <code>rua</code> mailbox you will read. Google's <a href="https://knowledge.workspace.google.com/admin/security/set-up-dmarc">DMARC setup note</a> walks through the same order for Workspace. The record format is the same on any DNS host.</li>
-<li>Open the aggregate files in the <a href="/dmarc.html">DMARC report tool</a>. It runs in the browser. Rows you recognise, and that fail, need SPF or DKIM. Rows you do not recognise are either spoofing or a sender missing from the list.</li>
+<li>Open the aggregate files in the <a href="/tools/dmarc-report-viewer/">DMARC XML report viewer</a>. It runs in the browser. Rows you recognise, and that fail, need SPF or DKIM. Rows you do not recognise are either spoofing or a sender missing from the list.</li>
 <li>When legitimate sources pass, move to <code>p=quarantine</code>, read another set of reports, then move to <code>p=reject</code> if you can afford the forwarding losses. Change one tag at a time.</li>
 </ol>
 <p>Do not start at <code>p=reject</code> on a domain that already sends mail. You will refuse invoices and password resets along with the forgeries. <code>p=none</code> with reports is how you learn who the senders are.</p>

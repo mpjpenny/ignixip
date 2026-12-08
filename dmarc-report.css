@@ -1,0 +1,115 @@
+/* Results for the DMARC XML report viewer. Scoped so /dmarc.html keeps its own styles. */
+.dmarc-tool { margin: 8px 0 28px; }
+.dmarc-tool .drop-zone {
+    border: 2px dashed var(--border2);
+    border-radius: 14px;
+    padding: 36px 20px;
+    text-align: center;
+    cursor: pointer;
+    background: var(--card);
+}
+.dmarc-tool .drop-zone:hover,
+.dmarc-tool .drop-zone:focus,
+.dmarc-tool .drop-zone.dragover {
+    border-color: var(--acc2);
+    outline: none;
+    background: rgba(59, 130, 246, 0.08);
+}
+.dmarc-tool .drop-zone-icon {
+    font: 700 22px 'JetBrains Mono', ui-monospace, monospace;
+    color: var(--acc2);
+    margin-bottom: 8px;
+}
+.dmarc-tool .drop-zone-text { font-size: 17px; color: var(--tx); margin-bottom: 6px; }
+.dmarc-tool .drop-zone-hint { font-size: 14px; color: var(--mut); }
+.dmarc-tool .drop-zone input[type="file"] { display: none; }
+.dmarc-tool .file-list { margin-top: 14px; display: flex; flex-direction: column; gap: 6px; }
+.dmarc-tool .file-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 12px;
+    background: var(--bg2);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-size: 14px;
+}
+.dmarc-tool .file-name { font-family: 'JetBrains Mono', ui-monospace, monospace; overflow-wrap: anywhere; }
+.dmarc-tool .file-status { color: var(--mut); font-size: 13px; }
+.dmarc-tool .file-status.ok { color: var(--ok); }
+.dmarc-tool .file-status.err { color: #f87171; }
+.dmarc-tool .section { margin-top: 26px; }
+.dmarc-tool .section-title {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mut);
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    margin-bottom: 10px;
+}
+.dmarc-tool .at-glance { display: grid; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); gap: 10px; }
+.dmarc-tool .glance-card { background: var(--bg2); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; min-width: 0; }
+.dmarc-tool .glance-label { font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--mut); margin-bottom: 4px; }
+.dmarc-tool .glance-value { font: 700 16px 'JetBrains Mono', ui-monospace, monospace; overflow-wrap: break-word; }
+.dmarc-tool .glance-value.green { color: var(--ok); }
+.dmarc-tool .glance-value.amber { color: #fbbf24; }
+.dmarc-tool .glance-value.red { color: #f87171; }
+.dmarc-tool .glance-value.blue { color: var(--acc2); }
+.dmarc-tool .summary-text,
+.dmarc-tool .findings,
+.dmarc-tool .sender-row,
+.dmarc-tool .report-block {
+    background: var(--bg2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 16px;
+}
+.dmarc-tool .summary-text { color: var(--mut); line-height: 1.65; }
+.dmarc-tool .summary-text strong,
+.dmarc-tool .finding strong { color: var(--tx); }
+.dmarc-tool .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); }
+.dmarc-tool .tab-btn {
+    padding: 10px 14px;
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    color: var(--mut);
+    font: 600 14px Inter, system-ui, sans-serif;
+    cursor: pointer;
+}
+.dmarc-tool .tab-btn.active { color: var(--acc2); border-bottom-color: var(--acc2); }
+.dmarc-tool .tab-pane { display: none; margin-top: 14px; }
+.dmarc-tool .tab-pane.active { display: block; }
+.dmarc-tool .sender-row,
+.dmarc-tool .report-block { margin-bottom: 10px; }
+.dmarc-tool .sender-head,
+.dmarc-tool .report-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.dmarc-tool .sender-label,
+.dmarc-tool .report-title { font-weight: 600; }
+.dmarc-tool .sender-ip,
+.dmarc-tool .report-meta { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: var(--mut); }
+.dmarc-tool .sender-badges { display: flex; gap: 6px; flex-wrap: wrap; }
+.dmarc-tool .badge { font: 600 10px 'JetBrains Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 8px; border-radius: 4px; }
+.dmarc-tool .badge.pass { background: rgba(52, 211, 153, 0.12); color: var(--ok); }
+.dmarc-tool .badge.fail { background: rgba(248, 113, 113, 0.12); color: #f87171; }
+.dmarc-tool .badge.mixed { background: rgba(251, 191, 36, 0.12); color: #fbbf24; }
+.dmarc-tool .sender-meta { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 6px; color: var(--mut); font-size: 14px; }
+.dmarc-tool .sender-meta strong { color: var(--tx); font-weight: 600; }
+.dmarc-tool .sender-toggle { display: inline-block; margin-top: 8px; color: var(--acc2); cursor: pointer; font-size: 14px; }
+.dmarc-tool .sender-detail { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.dmarc-tool .sender-detail.open { display: block; }
+.dmarc-tool table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.dmarc-tool th { text-align: left; padding: 6px 8px; color: var(--mut); font-weight: 600; border-bottom: 1px solid var(--line); }
+.dmarc-tool td { padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+.dmarc-tool .report-records,
+.dmarc-tool .sender-detail { overflow-x: auto; }
+.dmarc-tool .finding { padding: 8px 12px; border-left: 3px solid var(--border2); margin-bottom: 10px; color: var(--mut); line-height: 1.6; }
+.dmarc-tool .finding:last-child { margin-bottom: 0; }
+.dmarc-tool .finding.warn { border-left-color: #fbbf24; }
+.dmarc-tool .finding.alert { border-left-color: #f87171; }
+.dmarc-tool .finding.ok { border-left-color: var(--ok); }
+.dmarc-tool .loading,
+.dmarc-tool .error-card { color: var(--mut); padding: 12px 0; }
+.dmarc-tool .muted { color: var(--mut); }
+.dmarc-tool .watch-cta { margin-top: 16px; }

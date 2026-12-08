@@ -33,7 +33,7 @@
     "description": "How SPF, DKIM and DMARC alignment works, how to read p=none, quarantine and reject, and how to fix the failures reports usually show.",
     "summary": "Read a DMARC failure, tell alignment from a bad sender, and move from p=none to reject safely.",
     "date": "2026-11-15",
-    "tools": ["dmarc-check"],
+    "tools": ["dmarc-check", "dmarc-report-viewer"],
     "related": ["spf-record-explained", "read-email-headers"],
     "cta": {
       "kicker": "Read the DNS",

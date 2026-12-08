@@ -44,6 +44,7 @@ if (/[?&]q=/.test(location.search)) {
     document.head.appendChild(shareRobots);
 }
 </script>
+
 <h1>DNS lookup</h1>
 <p class="lead">Query public DNS for a domain and read the records that mail and web servers use.</p>
 <p>DNS lookup shows the addresses, mail servers, name servers, and text records published for a domain. ignixip asks a public resolver from your browser and lists the answers it receives.</p>
@@ -56,6 +57,14 @@ if (/[?&]q=/.test(location.search)) {
         <button class="ix-btn pri" type="submit">Look up</button>
     </form>
     <div data-results></div>
+</div>
+
+
+<h2>Reading the records when mail fails</h2>
+<div class="leak-copy">
+<p>When mail fails, the records that matter are MX, TXT, and the names those MX hosts resolve to. MX says who receives mail for the domain. It does not authorise who may send it. SPF is a TXT record on the domain itself, and it starts with <code>v=spf1</code>. DMARC is not on that same name. It is a TXT record at <code>_dmarc</code> plus the domain, so a lookup of the bare domain will not show the policy. Look up <code>_dmarc.example.com</code> here, or use the <a href="/tools/dmarc-check/">DMARC check</a>.</p>
+<p>A missing A or AAAA record matters when something is supposed to answer on that name. No MX, and no A record either, means the domain does not receive mail in the usual way. Two TXT records that both start with <code>v=spf1</code> are a permanent error. Receivers are not allowed to guess which one you meant, so merge them into one. An SPF record that follows too many <code>include</code>, <code>a</code>, <code>mx</code>, <code>exists</code>, or <code>redirect</code> mechanisms hits the ten-lookup limit and returns the same permanent error, which fails SPF for every message. <a href="/guides/spf-record-explained/">The SPF guide</a> walks through the syntax and that limit.</p>
+<p>If a record you have just published is missing, wait out the old TTL before you treat the lookup as wrong. This page asks a public resolver from your browser, so it shows what that resolver currently has. That can lag the provider's own nameservers by the TTL. For <code>p=none</code>, quarantine, and reject, and for mail that passes SPF on the wrong domain, read <a href="/guides/fix-dmarc-failures/">how to fix DMARC failures</a>. Open the actual aggregate file in the <a href="/tools/dmarc-report-viewer/">DMARC XML report viewer</a>.</p>
 </div>
 
 <h2>Questions</h2>
@@ -83,6 +92,7 @@ if (/[?&]q=/.test(location.search)) {
                     <li><a href="/tools/blacklist-check/">Blacklist check</a></li>
                     <li><a href="/tools/dmarc-check/">DMARC check</a></li>
                     <li><a href="/tools/header-analyzer/">Header analyser</a></li>
+                    <li><a href="/tools/dmarc-report-viewer/">DMARC report viewer</a></li>
                     <li><a href="/tools/bulk-check/">Bulk check</a></li>
                 </ul>
             </div>
