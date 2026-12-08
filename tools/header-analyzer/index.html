@@ -44,9 +44,11 @@ if (/[?&]q=/.test(location.search)) {
     document.head.appendChild(shareRobots);
 }
 </script>
+
 <h1>Email header analyser</h1>
 <p class="lead">Paste a header block. The page lists IPv4 addresses it finds so you can look each one up.</p>
-<p>Received headers record the path an email took. The useful part for a reputation check is often an IP address in those lines. This page extracts IPv4 addresses locally in your browser. Nothing is uploaded.</p>
+<p>Received headers record the path an email took. The useful part for a reputation check is often an IP address in those lines.</p>
+<p class="client-note">Headers are parsed 100% in your browser. The text you paste is not uploaded, and it is never written into the URL.</p>
 <p>Guide: <a href="/guides/read-email-headers/">How to read email headers</a>.</p>
 <h2>Use the tool</h2>
 
@@ -56,6 +58,14 @@ if (/[?&]q=/.test(location.search)) {
         <button class="ix-btn pri" type="submit">Find addresses</button>
     </form>
     <div data-results></div>
+</div>
+
+
+<h2>Reading the Received chain</h2>
+<div class="leak-copy">
+<p>Read <code>Received</code> from the bottom of the header upwards. Each server adds its line at the top, so the earliest lines you can trust are the ones your own mail server, or your provider, wrote. A line the sender invented can sit further down and name any address they like. Trust the first public address that a server you control recorded as the connecting client. Addresses in 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, and 127.0.0.0/8 are internal hops. They are not the Internet source.</p>
+<p>The sending IP is usually in square brackets on that line, beside the hostname the client gave. The hostname can be a lie. The address in brackets is what the receiving server saw on the connection. Look that address up, then compare it with <code>Authentication-Results</code> added by your provider. SPF, DKIM, and DMARC results that the sender added themselves are not evidence. <a href="/guides/read-email-headers/">How to read email headers</a> shows where Gmail, Outlook, and Apple Mail hide the full header, and how a forged From differs from a failed DMARC result.</p>
+<p>If the message was forwarded, the earliest external address may be the forwarder, not the person who wrote it. DKIM can still name the signing domain when the signature survived. Paste the header block, not the body of the message. This page lists the IPv4 addresses it finds. Open each one in the <a href="/tools/ip-lookup/">IP lookup</a>, and use the <a href="/tools/blacklist-check/">blacklist check</a> when the path looks wrong. Failures of alignment are covered in <a href="/guides/fix-dmarc-failures/">how to fix DMARC failures</a>.</p>
 </div>
 
 <h2>Questions</h2>
@@ -83,6 +93,7 @@ if (/[?&]q=/.test(location.search)) {
                     <li><a href="/tools/blacklist-check/">Blacklist check</a></li>
                     <li><a href="/tools/dmarc-check/">DMARC check</a></li>
                     <li><a href="/tools/header-analyzer/">Header analyser</a></li>
+                    <li><a href="/tools/dmarc-report-viewer/">DMARC report viewer</a></li>
                     <li><a href="/tools/bulk-check/">Bulk check</a></li>
                 </ul>
             </div>

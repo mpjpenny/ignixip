@@ -44,6 +44,7 @@ if (/[?&]q=/.test(location.search)) {
     document.head.appendChild(shareRobots);
 }
 </script>
+
 <h1>VPN check</h1>
 <p class="lead">One summary, then the public address, the DNS resolvers, and the WebRTC leak test.</p>
 <p>Use this while a VPN, proxy, or Tor is connected. It shows the address sites see, the resolvers that looked up a name for this browser, and whether WebRTC gathered a different public address. The WebRTC part is the same test as the WebRTC leak test.</p>
@@ -86,6 +87,7 @@ if (/[?&]q=/.test(location.search)) {
 <p>If the public address is a VPN or a datacentre, sites and mail servers may refuse it because the exit is shared. Read <a href="/guides/why-is-my-vpn-ip-blacklisted/">why a VPN IP is blacklisted</a>.</p>
 </div>
 
+
 <h2>Questions</h2>
 <details><summary>What does Looks private mean?</summary><p>The public address is a known VPN or a Tor exit, the DNS resolvers match that network or a chosen DNS provider such as Cloudflare, Google, or Quad9, and WebRTC did not reveal a different public IP.</p></details>
 <details><summary>What is a DNS leak?</summary><p>A DNS leak is when the public address is a VPN, datacentre, or Tor exit, but a resolver on a different network, often a home ISP, still answers the lookup. A resolver that matches the VPN, or a chosen provider such as Cloudflare, Google, or Quad9, is not a leak.</p></details>
@@ -112,6 +114,7 @@ if (/[?&]q=/.test(location.search)) {
                     <li><a href="/tools/blacklist-check/">Blacklist check</a></li>
                     <li><a href="/tools/dmarc-check/">DMARC check</a></li>
                     <li><a href="/tools/header-analyzer/">Header analyser</a></li>
+                    <li><a href="/tools/dmarc-report-viewer/">DMARC report viewer</a></li>
                     <li><a href="/tools/bulk-check/">Bulk check</a></li>
                 </ul>
             </div>

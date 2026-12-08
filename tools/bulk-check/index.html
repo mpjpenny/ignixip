@@ -44,6 +44,7 @@ if (/[?&]q=/.test(location.search)) {
     document.head.appendChild(shareRobots);
 }
 </script>
+
 <h1>Bulk IP check</h1>
 <p class="lead">Paste addresses. This page previews the first five. The full tool handles up to 25.</p>
 <p>Bulk check is for a short list of addresses from a log or a header, not a whole spam feed. The preview asks for the published organisation of up to five addresses. A free account on the full tool raises that to 25.</p>
@@ -56,6 +57,14 @@ if (/[?&]q=/.test(location.search)) {
         <button class="ix-btn pri" type="submit">Preview</button>
     </form>
     <div data-results></div>
+</div>
+
+
+<h2>Working through a short list</h2>
+<div class="leak-copy">
+<p>Use the preview when a log, a spreadsheet, or a header has given you a handful of addresses and you need the network owner before you decide which ones deserve a full lookup. Paste one address per line. The preview keeps the first five addresses and asks, from your browser, which organisation announces each one. It does not check blacklists and it does not fetch an AbuseIPDB score. Open an address in the <a href="/tools/blacklist-check/">blacklist check</a> when you need that.</p>
+<p>Five is a preview on purpose. A spam feed or a whole day's firewall log does not belong in the box. The full bulk tool, after you confirm an email address, accepts 25 per request. Split anything larger. Do not paste addresses you are not allowed to look up. Duplicates waste the slots. Private addresses such as 10.x, 192.168.x, and 172.16.x through 172.31.x will not have a useful public organisation, so take them out before you start.</p>
+<p>When the organisation is a cloud provider or a VPN network, treat the row as shared infrastructure until a blacklist check says otherwise. A residential ISP next to a host that is supposed to be a mail server means that server is on a home connection. For a list that came out of DMARC reports, group the rows by organisation. One Microsoft range plus one unknown VPS is a different problem from twenty unrelated addresses. <a href="/guides/why-is-my-ip-blacklisted/">Why an IP is blacklisted</a> explains the next step once you open a single address, and <a href="/guides/monitor-ip-blacklist/">monitoring a blacklist</a> is how you watch the ones you keep.</p>
 </div>
 
 <h2>Questions</h2>
@@ -83,6 +92,7 @@ if (/[?&]q=/.test(location.search)) {
                     <li><a href="/tools/blacklist-check/">Blacklist check</a></li>
                     <li><a href="/tools/dmarc-check/">DMARC check</a></li>
                     <li><a href="/tools/header-analyzer/">Header analyser</a></li>
+                    <li><a href="/tools/dmarc-report-viewer/">DMARC report viewer</a></li>
                     <li><a href="/tools/bulk-check/">Bulk check</a></li>
                 </ul>
             </div>

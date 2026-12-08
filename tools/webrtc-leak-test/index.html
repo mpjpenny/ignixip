@@ -44,6 +44,7 @@ if (/[?&]q=/.test(location.search)) {
     document.head.appendChild(shareRobots);
 }
 </script>
+
 <h1>WebRTC leak test</h1>
 <p class="lead">Check whether WebRTC is showing a public IP that is not the address this site sees. A hostname ending in .local is not a leak.</p>
 <p>WebRTC gathers addresses a browser can be reached on. A server-reflexive address is the public IP a STUN server sees. This page compares those public addresses with the IP this site sees. A hostname ending in .local is an mDNS name, not a public address, and it is not a leak.</p>
@@ -77,6 +78,7 @@ if (/[?&]q=/.test(location.search)) {
 <p>The <a href="/tools/vpn-check/">VPN check</a> runs this WebRTC test together with the public address and a DNS leak test.</p>
 </div>
 
+
 <h2>Questions</h2>
 <details><summary>What counts as a WebRTC leak?</summary><p>A public address your browser gathered that is not the address this site sees. Local addresses and .local mDNS names do not count.</p></details>
 <details><summary>Does this page upload the candidates?</summary><p>No. Your browser talks to the STUN servers named on the page and to the same IP detection service as What is my IP. The result stays in the page.</p></details>
@@ -102,6 +104,7 @@ if (/[?&]q=/.test(location.search)) {
                     <li><a href="/tools/blacklist-check/">Blacklist check</a></li>
                     <li><a href="/tools/dmarc-check/">DMARC check</a></li>
                     <li><a href="/tools/header-analyzer/">Header analyser</a></li>
+                    <li><a href="/tools/dmarc-report-viewer/">DMARC report viewer</a></li>
                     <li><a href="/tools/bulk-check/">Bulk check</a></li>
                 </ul>
             </div>

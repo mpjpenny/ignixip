@@ -44,6 +44,7 @@ if (/[?&]q=/.test(location.search)) {
     document.head.appendChild(shareRobots);
 }
 </script>
+
 <h1>IP blacklist check</h1>
 <p class="lead">See whether an address is listed on the DNS blacklists this page can query, and what AbuseIPDB currently reports.</p>
 <p>A blacklist check asks DNS-based lists whether they publish the address. This page queries 8 DNSBLs: Barracuda BRBL, SpamCop, SORBS SPAM, SORBS HTTP, UCEPROTECT L1, UCEPROTECT L2, Abuse.ch SSLBL and NordSpam, plus AbuseIPDB. Spamhaus requires a licensed feed and is not checked here, so a clear result is not a Spamhaus clearance. Use <a href="https://check.spamhaus.org/">Spamhaus's free lookup</a>.</p>
@@ -56,6 +57,14 @@ if (/[?&]q=/.test(location.search)) {
         <button class="ix-btn pri" type="submit">Check</button>
     </form>
     <div data-results></div>
+</div>
+
+
+<h2>What a listing means, and how to clear it</h2>
+<div class="leak-copy">
+<p>A row that says listed means that list is publishing the address right now. It does not say why, and the lists do not have to agree. Read the name. SpamCop and Barracuda are usually reacting to spam sent from the address, or from a URL it hosted. UCEPROTECT Level 1 is that one address. Level 2 is a wider block, so a neighbour on the same provider can put you on it. SORBS keeps separate spam and web lists. Abuse.ch SSLBL is about certificates used by malware, not a normal newsletter. NordSpam is a smaller spam list. AbuseIPDB is a confidence score from reports, not one of those DNS lists.</p>
+<p>Typical causes are a compromised mailbox or web form, an open relay, a PC that should not send mail directly, or a shared address whose previous tenant was listed. A VPN exit and a cloud NAT address collect other people's history. <a href="/guides/why-is-my-vpn-ip-blacklisted/">A shared VPN address</a> is often easier to replace than to delist. Stop whatever caused the listing before you ask for removal, or the address goes straight back on.</p>
+<p>Removal is per list. SpamCop expires on its own once the spam stops. Barracuda's removal form is free. UCEPROTECT Level 1 expires. Level 2 needs the whole range to go quiet, and they also sell a faster removal you do not have to buy. This page does not query Spamhaus. On the full lookup those rows say not checked, which is not a clearance. Use <a href="https://check.spamhaus.org/">Spamhaus's own lookup</a> before you tell anyone the address is clean. After a removal, <a href="/guides/monitor-ip-blacklist/">monitoring an IP blacklist</a> is how you hear about the next one. The longer walk-through is <a href="/guides/why-is-my-ip-blacklisted/">why an IP is blacklisted</a>.</p>
 </div>
 
 <h2>Questions</h2>
@@ -83,6 +92,7 @@ if (/[?&]q=/.test(location.search)) {
                     <li><a href="/tools/blacklist-check/">Blacklist check</a></li>
                     <li><a href="/tools/dmarc-check/">DMARC check</a></li>
                     <li><a href="/tools/header-analyzer/">Header analyser</a></li>
+                    <li><a href="/tools/dmarc-report-viewer/">DMARC report viewer</a></li>
                     <li><a href="/tools/bulk-check/">Bulk check</a></li>
                 </ul>
             </div>

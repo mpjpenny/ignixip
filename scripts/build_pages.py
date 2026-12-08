@@ -145,11 +145,26 @@ TOOLS = [
         "lead": "Enter a domain to read the TXT and MX records that mail authentication depends on.",
         "placeholder": "example.com",
         "button": "Check DNS",
-        "body": "DMARC and SPF are published as DNS TXT records. This page loads the domain's TXT and MX records so you can see whether a policy is present. For a plain-English reading of an aggregate report file, use the DMARC report tool.",
+        "body_html": True,
+        "body": "DMARC and SPF are published as DNS TXT records. This page loads the domain's TXT and MX records so you can see whether a policy is present. To read an aggregate report file, use the <a href=\"/tools/dmarc-report-viewer/\">DMARC XML report viewer</a>.",
         "faqs": [
             ("What should I look for?", "A TXT record starting with v=spf1, and a TXT record at _dmarc.example.com starting with v=DMARC1. This quick form shows TXT records on the domain itself."),
-            ("Does this parse a DMARC report?", "No. Paste an aggregate report into the DMARC report tool. This page is the DNS half of the check."),
+            ("Does this parse a DMARC report?", "No. Drop the XML, .xml.gz or .zip file on the DMARC XML report viewer at /tools/dmarc-report-viewer/. This page is the DNS half of the check."),
             ("Why check MX as well?", "MX records name the servers that receive mail. A domain with no MX and no SPF is not set up to send or receive mail in the usual way."),
+        ],
+    },
+    {
+        "slug": "dmarc-report-viewer",
+        "client": "dmarc-report",
+        "title": "DMARC XML report viewer",
+        "h1": "DMARC XML report viewer",
+        "description": "Read DMARC aggregate reports in your browser. Drop the XML, .xml.gz or .zip file and see which sources passed or failed. The file is never uploaded.",
+        "lead": "Drop a raw DMARC aggregate report — XML, .xml.gz or .zip — and read which servers passed SPF, DKIM and DMARC.",
+        "body": "Aggregate reports arrive as compressed XML from Google, Microsoft, Yahoo and other receivers. This page reads those files in the browser and lists each source IP, the pass or fail result, and the policy you published.",
+        "faqs": [
+            ("Which files can I open?", "Plain XML, gzip-compressed .xml.gz, and a .zip that contains the report. You can drop several files at once."),
+            ("Is the report uploaded?", "No. The file is read on this page. It is not sent to ignixip and it is not put in the link. Each source IP is looked up afterwards so the page can name the network."),
+            ("How is this different from the DMARC check?", "The DMARC check reads the DNS records. This page reads the aggregate report file a mailbox received."),
         ],
     },
     {
@@ -163,7 +178,8 @@ TOOLS = [
         "placeholder": "Paste Received headers…",
         "button": "Find addresses",
         "textarea": True,
-        "body": "Received headers record the path an email took. The useful part for a reputation check is often an IP address in those lines. This page extracts IPv4 addresses locally in your browser. Nothing is uploaded.",
+        "body": "Received headers record the path an email took. The useful part for a reputation check is often an IP address in those lines.",
+        "note_html": "<p class=\"client-note\">Headers are parsed 100% in your browser. The text you paste is not uploaded, and it is never written into the URL.</p>\n",
         "faqs": [
             ("Are headers uploaded?", "No. The scan runs in the page. Only a later lookup of an address contacts ignixip's data sources."),
             ("Which addresses matter?", "Start with the earliest public address that is not your own mail provider's internal network. The full header tool traces the order."),
@@ -189,6 +205,69 @@ TOOLS = [
         ],
     },
 ]
+
+TOOL_TIPS = {
+    "ip-lookup": """<h2>What to do with the result</h2>
+<div class="leak-copy">
+<p>Use an IP lookup when a log line, a firewall hit, or a Received header names an address you do not recognise. The organisation is whoever currently announces that range. It is often a cloud provider, a broadband ISP, or a hosting company, rather than the person who sent the traffic. An organisation of Google or Amazon means the address sits on their network. It does not, by itself, mean that company wrote the message.</p>
+<p>Treat the city as a clue, not a street address. Mobile networks, VPNs, and anycast DNS such as 8.8.8.8 or 1.1.1.1 are often placed in the wrong city, sometimes the wrong country. Decide from the organisation and the ASN whether you are looking at a home connection, a datacentre, or a shared VPN exit. The hostname, when one is published, is reverse DNS. A mail server is expected to have a name that points back at the same address. <a href="/guides/reverse-dns-for-email/">Reverse DNS for email</a> is the check, and who is allowed to publish it.</p>
+<p>If the address came from a bounce or a spam complaint, open the <a href="/tools/blacklist-check/">blacklist check</a> next. A familiar organisation with a high AbuseIPDB score is still worth reading. The score is recent community reports, not a verdict. Shared hosting and carrier-grade NAT put many customers on one address, so a cluster of reports can belong to a neighbour. For a mail server you operate, confirm this is the address that actually opens the SMTP connection, then read <a href="/guides/why-is-my-ip-blacklisted/">why an IP is blacklisted</a> before you ask a list to remove it.</p>
+</div>
+""",
+    "blacklist-check": """<h2>What a listing means, and how to clear it</h2>
+<div class="leak-copy">
+<p>A row that says listed means that list is publishing the address right now. It does not say why, and the lists do not have to agree. Read the name. SpamCop and Barracuda are usually reacting to spam sent from the address, or from a URL it hosted. UCEPROTECT Level 1 is that one address. Level 2 is a wider block, so a neighbour on the same provider can put you on it. SORBS keeps separate spam and web lists. Abuse.ch SSLBL is about certificates used by malware, not a normal newsletter. NordSpam is a smaller spam list. AbuseIPDB is a confidence score from reports, not one of those DNS lists.</p>
+<p>Typical causes are a compromised mailbox or web form, an open relay, a PC that should not send mail directly, or a shared address whose previous tenant was listed. A VPN exit and a cloud NAT address collect other people's history. <a href="/guides/why-is-my-vpn-ip-blacklisted/">A shared VPN address</a> is often easier to replace than to delist. Stop whatever caused the listing before you ask for removal, or the address goes straight back on.</p>
+<p>Removal is per list. SpamCop expires on its own once the spam stops. Barracuda's removal form is free. UCEPROTECT Level 1 expires. Level 2 needs the whole range to go quiet, and they also sell a faster removal you do not have to buy. This page does not query Spamhaus. On the full lookup those rows say not checked, which is not a clearance. Use <a href="https://check.spamhaus.org/">Spamhaus's own lookup</a> before you tell anyone the address is clean. After a removal, <a href="/guides/monitor-ip-blacklist/">monitoring an IP blacklist</a> is how you hear about the next one. The longer walk-through is <a href="/guides/why-is-my-ip-blacklisted/">why an IP is blacklisted</a>.</p>
+</div>
+""",
+    "dns-lookup": """<h2>Reading the records when mail fails</h2>
+<div class="leak-copy">
+<p>When mail fails, the records that matter are MX, TXT, and the names those MX hosts resolve to. MX says who receives mail for the domain. It does not authorise who may send it. SPF is a TXT record on the domain itself, and it starts with <code>v=spf1</code>. DMARC is not on that same name. It is a TXT record at <code>_dmarc</code> plus the domain, so a lookup of the bare domain will not show the policy. Look up <code>_dmarc.example.com</code> here, or use the <a href="/tools/dmarc-check/">DMARC check</a>.</p>
+<p>A missing A or AAAA record matters when something is supposed to answer on that name. No MX, and no A record either, means the domain does not receive mail in the usual way. Two TXT records that both start with <code>v=spf1</code> are a permanent error. Receivers are not allowed to guess which one you meant, so merge them into one. An SPF record that follows too many <code>include</code>, <code>a</code>, <code>mx</code>, <code>exists</code>, or <code>redirect</code> mechanisms hits the ten-lookup limit and returns the same permanent error, which fails SPF for every message. <a href="/guides/spf-record-explained/">The SPF guide</a> walks through the syntax and that limit.</p>
+<p>If a record you have just published is missing, wait out the old TTL before you treat the lookup as wrong. This page asks a public resolver from your browser, so it shows what that resolver currently has. That can lag the provider's own nameservers by the TTL. For <code>p=none</code>, quarantine, and reject, and for mail that passes SPF on the wrong domain, read <a href="/guides/fix-dmarc-failures/">how to fix DMARC failures</a>. Open the actual aggregate file in the <a href="/tools/dmarc-report-viewer/">DMARC XML report viewer</a>.</p>
+</div>
+""",
+    "asn-lookup": """<h2>What the network name is for</h2>
+<div class="leak-copy">
+<p>The ASN is the network, not the building and not a single server. AS15169 is Google, AS13335 is Cloudflare, and AS16509 is Amazon. The operator tells you whether an address is a home ISP, a cloud host, a CDN, or a network that sells VPN exits, and that changes the next step. A datacentre ASN on a login that should be home broadband is normal for a VPN and odd for a session you expected to be residential. A home ISP ASN on a mail server usually means the server is on a residential connection, which many receivers refuse even when no blacklist is involved.</p>
+<p>The name on this page is the registry name from RDAP. It is often the legal entity, not the brand on the website. The country is where the network is registered, not where every address is used. Anycast and cloud regions break that assumption, so do not argue with a customer from the country field alone.</p>
+<p>If one address is listed, check whether the listing is that address or the surrounding range. A range listing belongs to the operator as well as to you, and removing a single IP will not clear it. Open the <a href="/tools/ip-lookup/">IP lookup</a> when you need the hostname and the AbuseIPDB score for one address. The ASN will not tell you whether mail from that network passes SPF. For a shared exit, read <a href="/guides/why-is-my-vpn-ip-blacklisted/">why a VPN IP is blacklisted</a>. For a listing of an address you control, start with <a href="/guides/why-is-my-ip-blacklisted/">why an IP is blacklisted</a>.</p>
+</div>
+""",
+    "dmarc-check": """<h2>permerror, lookup limits, and alignment</h2>
+<div class="leak-copy">
+<p>Start with three questions. Is there exactly one TXT record beginning <code>v=spf1</code>? Is there a TXT record at <code>_dmarc</code> plus the domain beginning <code>v=DMARC1</code>? Do the MX hosts exist? The form on this page shows TXT records for the name you type. Enter <code>_dmarc.example.com</code> when you want the policy record itself. The bare domain will not contain it.</p>
+<p><code>permerror</code> means the receiver could not evaluate the record, so the result is neither a clean pass nor an ordinary fail. Two SPF records, a syntax error, or more than ten DNS lookups inside SPF all produce it. <code>include</code> is the usual way to spend that budget, and each include inside an include counts as well. A permanent error fails closed. Fix it before you tighten DMARC, because a broken SPF cannot save a message whose DKIM also fails. <a href="/guides/spf-record-explained/">The SPF guide</a> counts the mechanisms.</p>
+<p>Alignment is separate from a bare pass. SPF can pass for the envelope domain while From is a different domain. DKIM can pass for the signing domain while From is yours. DMARC fails in both cases unless one of those passing domains aligns with From. Relaxed alignment, the default, allows a subdomain. Strict alignment (<code>aspf=s</code> or <code>adkim=s</code>) does not. <code>p=none</code> does not block anything. It asks for reports. Read those files in the <a href="/tools/dmarc-report-viewer/">DMARC XML report viewer</a>, and follow <a href="/guides/fix-dmarc-failures/">how to fix DMARC failures</a> for the order to change the policy.</p>
+</div>
+""",
+    "header-analyzer": """<h2>Reading the Received chain</h2>
+<div class="leak-copy">
+<p>Read <code>Received</code> from the bottom of the header upwards. Each server adds its line at the top, so the earliest lines you can trust are the ones your own mail server, or your provider, wrote. A line the sender invented can sit further down and name any address they like. Trust the first public address that a server you control recorded as the connecting client. Addresses in 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, and 127.0.0.0/8 are internal hops. They are not the Internet source.</p>
+<p>The sending IP is usually in square brackets on that line, beside the hostname the client gave. The hostname can be a lie. The address in brackets is what the receiving server saw on the connection. Look that address up, then compare it with <code>Authentication-Results</code> added by your provider. SPF, DKIM, and DMARC results that the sender added themselves are not evidence. <a href="/guides/read-email-headers/">How to read email headers</a> shows where Gmail, Outlook, and Apple Mail hide the full header, and how a forged From differs from a failed DMARC result.</p>
+<p>If the message was forwarded, the earliest external address may be the forwarder, not the person who wrote it. DKIM can still name the signing domain when the signature survived. Paste the header block, not the body of the message. This page lists the IPv4 addresses it finds. Open each one in the <a href="/tools/ip-lookup/">IP lookup</a>, and use the <a href="/tools/blacklist-check/">blacklist check</a> when the path looks wrong. Failures of alignment are covered in <a href="/guides/fix-dmarc-failures/">how to fix DMARC failures</a>.</p>
+</div>
+""",
+    "bulk-check": """<h2>Working through a short list</h2>
+<div class="leak-copy">
+<p>Use the preview when a log, a spreadsheet, or a header has given you a handful of addresses and you need the network owner before you decide which ones deserve a full lookup. Paste one address per line. The preview keeps the first five addresses and asks, from your browser, which organisation announces each one. It does not check blacklists and it does not fetch an AbuseIPDB score. Open an address in the <a href="/tools/blacklist-check/">blacklist check</a> when you need that.</p>
+<p>Five is a preview on purpose. A spam feed or a whole day's firewall log does not belong in the box. The full bulk tool, after you confirm an email address, accepts 25 per request. Split anything larger. Do not paste addresses you are not allowed to look up. Duplicates waste the slots. Private addresses such as 10.x, 192.168.x, and 172.16.x through 172.31.x will not have a useful public organisation, so take them out before you start.</p>
+<p>When the organisation is a cloud provider or a VPN network, treat the row as shared infrastructure until a blacklist check says otherwise. A residential ISP next to a host that is supposed to be a mail server means that server is on a home connection. For a list that came out of DMARC reports, group the rows by organisation. One Microsoft range plus one unknown VPS is a different problem from twenty unrelated addresses. <a href="/guides/why-is-my-ip-blacklisted/">Why an IP is blacklisted</a> explains the next step once you open a single address, and <a href="/guides/monitor-ip-blacklist/">monitoring a blacklist</a> is how you watch the ones you keep.</p>
+</div>
+""",
+    "dmarc-report-viewer": """<h2>How to read an aggregate report</h2>
+<div class="leak-copy">
+<p>An aggregate report is the XML a receiver sends to the <code>rua</code> address in your DMARC record. It is not the message. There is no body and no subject. It counts messages that used your domain in From, grouped by source IP, with the SPF and DKIM results and whether each one aligned. Google, Microsoft, Yahoo, and others usually send one file a day, as <code>.xml.gz</code> or inside a <code>.zip</code>. Drop the file as it arrived.</p>
+<p>The pass rate is the share of messages where SPF or DKIM passed and aligned. A fail on one check is normal when the other passes. Forwarded mail often fails SPF and still passes DMARC on DKIM. A source that fails both, in any real volume, is either a system you forgot to authorise or someone spoofing the domain. The IP and the envelope-from on the detail row separate those. A sender you recognise, with your domain in the envelope, needs an SPF include or a DKIM key. An envelope on a domain you do not own, while your policy is still <code>none</code>, is spoofing you are not yet asking receivers to refuse.</p>
+<p>Disposition is what the receiver says it did: none, quarantine, or reject. Under <code>p=none</code> it stays none even when the row failed, because you asked them not to act. That is not the same as the mail being fine. If the only failures are sources you do not recognise, read <a href="/guides/fix-dmarc-failures/">how to fix DMARC failures</a> before you move to quarantine. If a source you do recognise is failing, fix that sender first. The <a href="/tools/dmarc-check/">DMARC check</a> shows the TXT records, and <a href="/guides/spf-record-explained/">the SPF guide</a> covers a record that returns an error instead of a pass.</p>
+</div>
+""",
+}
+
+for _tool in TOOLS:
+    if _tool["slug"] in TOOL_TIPS:
+        _tool["tips_html"] = TOOL_TIPS[_tool["slug"]]
 
 
 def read_tsv(path):
@@ -246,6 +325,7 @@ def footer():
                     <li><a href="/tools/blacklist-check/">Blacklist check</a></li>
                     <li><a href="/tools/dmarc-check/">DMARC check</a></li>
                     <li><a href="/tools/header-analyzer/">Header analyser</a></li>
+                    <li><a href="/tools/dmarc-report-viewer/">DMARC report viewer</a></li>
                     <li><a href="/tools/bulk-check/">Bulk check</a></li>
                 </ul>
             </div>
@@ -317,7 +397,7 @@ def faq_block(faqs):
     return items, "\n".join(html_bits)
 
 
-def page(title, description, canonical, body, graph, extra_scripts="", og_type="website", current="", include_embed=True, published=""):
+def page(title, description, canonical, body, graph, extra_scripts="", og_type="website", current="", include_embed=True, published="", extra_head=""):
     extra_meta = ""
     if published:
         extra_meta = '    <meta property="article:published_time" content="%s">\n' % esc(published)
@@ -338,7 +418,7 @@ def page(title, description, canonical, body, graph, extra_scripts="", og_type="
     <meta property="og:type" content="%s">
     <meta name="twitter:card" content="summary">
 %s    <link rel="stylesheet" href="/site.css">
-    <script type="application/ld+json">%s</script>
+%s    <script type="application/ld+json">%s</script>
 </head>
 <body>
 %s
@@ -348,7 +428,7 @@ def page(title, description, canonical, body, graph, extra_scripts="", og_type="
 %s
 %s</body>
 </html>
-""" % (esc(title), esc(description), esc(canonical), esc(title), esc(description), esc(canonical), esc(og_type), extra_meta, json_ld(graph), header(current), body, footer(), tail)
+""" % (esc(title), esc(description), esc(canonical), esc(title), esc(description), esc(canonical), esc(og_type), extra_meta, extra_head, json_ld(graph), header(current), body, footer(), tail)
 
 
 def widget(kind, value, placeholder, button, textarea=False, auto=False):
@@ -532,22 +612,30 @@ def vpncheck_sections():
 """
 
 
-def tool_page(tool, guides):
-    canonical = "%s/tools/%s/" % (ORIGIN, tool["slug"])
-    title = "%s | ignixip" % tool["title"]
-    faq_json, faq_html = faq_block(tool["faqs"])
-    body_html = tool["body"] if tool.get("body_html") else esc(tool["body"])
-    if tool.get("client") == "webrtc":
-        middle = webrtc_sections()
-    elif tool.get("client") == "vpncheck":
-        middle = vpncheck_sections()
-    else:
-        middle = "%s<h2>Use the tool</h2>\n%s" % (
-            tool_guide_links(tool["slug"], guides),
-            widget(tool["embed"], "", tool["placeholder"], tool["button"], textarea=tool.get("textarea", False), auto=False),
-        )
-    body = """
-<script>
+def dmarc_report_sections():
+    return """
+<p class="client-note">The file is parsed entirely in your browser and is never uploaded. Nothing from the report is written into the URL. After the XML is read, each source IP is looked up so the page can name the network. Only that address is sent.</p>
+<div class="dmarc-tool" id="dmarc-report">
+    <div class="drop-zone" id="drop-zone" role="button" tabindex="0">
+        <div class="drop-zone-icon">XML</div>
+        <div class="drop-zone-text">Drop a DMARC aggregate report here, or click to choose files</div>
+        <div class="drop-zone-hint">.xml, .xml.gz or .zip. Several files are fine. They stay in this browser.</div>
+        <input type="file" id="file-input" accept=".xml,.gz,.zip,application/gzip,application/zip,text/xml,application/xml" multiple aria-label="DMARC aggregate report files">
+    </div>
+    <div class="file-list" id="file-list"></div>
+    <div id="analysis-output"></div>
+</div>
+"""
+
+
+def opening_script(tool):
+    if tool.get("client") == "dmarc-report":
+        # Drop any query or hash before it can be copied. The report is never read from the URL.
+        return """<script>
+if (location.search || (location.hash && location.hash.length > 1)) history.replaceState({}, '', location.pathname);
+</script>
+"""
+    return """<script>
 if (/[?&]q=/.test(location.search)) {
     var shareRobots = document.createElement('meta');
     shareRobots.name = 'robots';
@@ -555,13 +643,41 @@ if (/[?&]q=/.test(location.search)) {
     document.head.appendChild(shareRobots);
 }
 </script>
+"""
+
+
+def tool_page(tool, guides):
+    canonical = "%s/tools/%s/" % (ORIGIN, tool["slug"])
+    title = "%s | ignixip" % tool["title"]
+    faq_json, faq_html = faq_block(tool["faqs"])
+    body_html = tool["body"] if tool.get("body_html") else esc(tool["body"])
+    note = tool.get("note_html") or ""
+    tips = (tool.get("tips_html") or "").strip()
+    if tips:
+        tips = "\n" + tips + "\n"
+    links = "" if tool.get("client") in ("webrtc", "vpncheck") else tool_guide_links(tool["slug"], guides)
+    if tool.get("client") == "webrtc":
+        middle = webrtc_sections()
+    elif tool.get("client") == "vpncheck":
+        middle = vpncheck_sections()
+    elif tool.get("client") == "dmarc-report":
+        middle = links + dmarc_report_sections()
+    else:
+        middle = "%s%s<h2>Use the tool</h2>\n%s" % (
+            note,
+            links,
+            widget(tool["embed"], "", tool["placeholder"], tool["button"], textarea=tool.get("textarea", False), auto=False),
+        )
+    body = """
+%s
 <h1>%s</h1>
 <p class="lead">%s</p>
 <p>%s</p>
 %s
+%s
 <h2>Questions</h2>
 %s
-""" % (esc(tool["h1"]), esc(tool["lead"]), body_html, middle, faq_html)
+""" % (opening_script(tool), esc(tool["h1"]), esc(tool["lead"]), body_html, middle, tips, faq_html)
     graph = [
         {
             "@type": "WebApplication",
@@ -574,15 +690,19 @@ if (/[?&]q=/.test(location.search)) {
         },
         {"@type": "FAQPage", "mainEntity": faq_json},
     ]
+    extra_head = ""
     if tool.get("client") == "webrtc":
         extra = '<script src="/webrtc-leak.js"></script>\n'
     elif tool.get("client") == "vpncheck":
         extra = '<script src="/webrtc-leak.js"></script>\n<script src="/vpn-check.js"></script>\n'
+    elif tool.get("client") == "dmarc-report":
+        extra_head = '    <link rel="stylesheet" href="/dmarc-report.css">\n'
+        extra = '<script src="/watch-cta.js"></script>\n<script src="/dmarc-report.js"></script>\n'
     elif tool.get("embed") in ("dns", "dmarc"):
         extra = '<script src="/watch-cta.js"></script>\n'
     else:
         extra = ""
-    return page(title, tool["description"], canonical, body, {"@context": "https://schema.org", "@graph": graph}, extra)
+    return page(title, tool["description"], canonical, body, {"@context": "https://schema.org", "@graph": graph}, extra, extra_head=extra_head)
 
 
 IP_ASN = {
@@ -681,6 +801,16 @@ def visible_words(fragment):
     text = re.sub(r"<[^>]+>", " ", fragment)
     text = html.unescape(text)
     return len(text.split())
+
+
+def below_tool_words(tool):
+    """Words of explanation under the tool, not counting the FAQ."""
+    client = tool.get("client")
+    if client == "webrtc":
+        return visible_words(webrtc_sections().split("<h2>What the result means</h2>", 1)[-1])
+    if client == "vpncheck":
+        return visible_words(vpncheck_sections().split("<h2>What the result means</h2>", 1)[-1])
+    return visible_words(tool.get("tips_html") or "")
 
 
 def load_guides():
@@ -963,9 +1093,36 @@ def main():
         text = text.rstrip() + "\nSitemap: https://ignixip.com/sitemap.xml\n"
     robots.write_text(text if text.endswith("\n") else text + "\n", encoding="utf-8")
     guide_slugs = {guide["slug"] for guide in guides}
-    for fragment in (webrtc_sections(), vpncheck_sections()):
+    fragments = [webrtc_sections(), vpncheck_sections(), dmarc_report_sections()]
+    for tool in TOOLS:
+        fragments.append(tool.get("tips_html") or "")
+        fragments.append(tool.get("note_html") or "")
+        if tool.get("body_html"):
+            fragments.append(tool["body"])
+        below = below_tool_words(tool)
+        print("tool", tool["slug"], "below", below)
+        if tool.get("tips_html"):
+            if not 200 <= below <= 300:
+                raise SystemExit("%s tips are %s words; keep them between 200 and 300" % (tool["slug"], below))
+        elif below < 200:
+            raise SystemExit("%s has only %s words of explanation below the tool" % (tool["slug"], below))
+    for fragment in fragments:
         for href in guide_hrefs(fragment):
             check_guide_link(href, guide_slugs)
+    guide_src = (ROOT / "data" / "guides" / "fix-dmarc-failures.html").read_text(encoding="utf-8")
+    if "/tools/dmarc-report-viewer/" not in guide_src:
+        raise SystemExit("fix-dmarc-failures does not link to the report viewer")
+    dmarc_check = (ROOT / "tools" / "dmarc-check" / "index.html").read_text(encoding="utf-8")
+    if 'href="/tools/dmarc-report-viewer/"' not in dmarc_check:
+        raise SystemExit("dmarc-check does not link to the report viewer")
+    header_page = (ROOT / "tools" / "header-analyzer" / "index.html").read_text(encoding="utf-8")
+    if "parsed 100% in your browser" not in header_page:
+        raise SystemExit("header analyser is missing the client-side note")
+    viewer_page = (ROOT / "tools" / "dmarc-report-viewer" / "index.html").read_text(encoding="utf-8")
+    if 'rel="canonical" href="https://ignixip.com/tools/dmarc-report-viewer/"' not in viewer_page:
+        raise SystemExit("report viewer is missing its canonical URL")
+    if '"@type": "WebApplication"' not in viewer_page or '"@type": "FAQPage"' not in viewer_page:
+        raise SystemExit("report viewer is missing structured data")
     required_links = (
         'href="/tools/webrtc-leak-test/"',
         'href="/tools/vpn-check/"',
@@ -975,6 +1132,10 @@ def main():
         for href in required_links:
             if href not in text:
                 raise SystemExit("%s is missing %s" % (rel, href))
+    for rel in ("index.html", "watch/index.html", "privacy/index.html"):
+        text = (ROOT / rel).read_text(encoding="utf-8")
+        if 'href="/tools/dmarc-report-viewer/"' not in text:
+            raise SystemExit("%s is missing the DMARC report viewer" % rel)
     print("internal links ok")
     print("ips", len(ips), "asns", len(asns), "tools", len(TOOLS), "guides", len(guides), "resources", len(resource_urls), "urls", len(locs))
     return 0

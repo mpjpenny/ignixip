@@ -44,6 +44,7 @@ if (/[?&]q=/.test(location.search)) {
     document.head.appendChild(shareRobots);
 }
 </script>
+
 <h1>IP address lookup</h1>
 <p class="lead">Type an IP address to see who announces it, where it is geolocated, and whether AbuseIPDB has recent reports.</p>
 <p>An IP lookup answers a practical question: which network is this address on, and does it have a reputation problem? ignixip queries public routing and geolocation data in your browser and shows the organisation, location, and AbuseIPDB confidence.</p>
@@ -56,6 +57,14 @@ if (/[?&]q=/.test(location.search)) {
         <button class="ix-btn pri" type="submit">Look up</button>
     </form>
     <div data-results></div>
+</div>
+
+
+<h2>What to do with the result</h2>
+<div class="leak-copy">
+<p>Use an IP lookup when a log line, a firewall hit, or a Received header names an address you do not recognise. The organisation is whoever currently announces that range. It is often a cloud provider, a broadband ISP, or a hosting company, rather than the person who sent the traffic. An organisation of Google or Amazon means the address sits on their network. It does not, by itself, mean that company wrote the message.</p>
+<p>Treat the city as a clue, not a street address. Mobile networks, VPNs, and anycast DNS such as 8.8.8.8 or 1.1.1.1 are often placed in the wrong city, sometimes the wrong country. Decide from the organisation and the ASN whether you are looking at a home connection, a datacentre, or a shared VPN exit. The hostname, when one is published, is reverse DNS. A mail server is expected to have a name that points back at the same address. <a href="/guides/reverse-dns-for-email/">Reverse DNS for email</a> is the check, and who is allowed to publish it.</p>
+<p>If the address came from a bounce or a spam complaint, open the <a href="/tools/blacklist-check/">blacklist check</a> next. A familiar organisation with a high AbuseIPDB score is still worth reading. The score is recent community reports, not a verdict. Shared hosting and carrier-grade NAT put many customers on one address, so a cluster of reports can belong to a neighbour. For a mail server you operate, confirm this is the address that actually opens the SMTP connection, then read <a href="/guides/why-is-my-ip-blacklisted/">why an IP is blacklisted</a> before you ask a list to remove it.</p>
 </div>
 
 <h2>Questions</h2>
@@ -83,6 +92,7 @@ if (/[?&]q=/.test(location.search)) {
                     <li><a href="/tools/blacklist-check/">Blacklist check</a></li>
                     <li><a href="/tools/dmarc-check/">DMARC check</a></li>
                     <li><a href="/tools/header-analyzer/">Header analyser</a></li>
+                    <li><a href="/tools/dmarc-report-viewer/">DMARC report viewer</a></li>
                     <li><a href="/tools/bulk-check/">Bulk check</a></li>
                 </ul>
             </div>
