@@ -26,13 +26,22 @@
         h1 { font-size:clamp(24px,4vw,32px); font-weight:700; letter-spacing:-0.5px; line-height:1.2; margin-bottom:16px; }
         h1 span { background:linear-gradient(135deg,var(--blue-bright),#a78bfa); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
         .subtitle { font-size:15px; color:var(--text-muted); line-height:1.7; margin-bottom:36px; }
-        h2 { font-size:18px; font-weight:700; color:var(--text); margin-top:40px; margin-bottom:14px; letter-spacing:-0.3px; }
-        h3 { font-size:15px; font-weight:600; color:var(--text); margin-top:28px; margin-bottom:10px; }
+        h2 { font-size:18px; font-weight:700; color:var(--text); margin-top:40px; margin-bottom:14px; letter-spacing:-0.3px; scroll-margin-top:84px; }
+        h3 { font-size:15px; font-weight:600; color:var(--text); margin-top:28px; margin-bottom:10px; scroll-margin-top:84px; }
         p { font-size:14px; color:var(--text-muted); line-height:1.8; margin-bottom:14px; }
         a { color:var(--blue-bright); text-decoration:none; }
         a:hover { text-decoration:underline; }
         code { font-family:'JetBrains Mono',monospace; font-size:13px; background:var(--surface); padding:2px 6px; border-radius:4px; color:var(--blue-bright); }
         .code-block { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:16px 20px; margin:12px 0 20px; overflow-x:auto; font-family:'JetBrains Mono',monospace; font-size:12px; line-height:1.7; color:var(--text-muted); }
+        .code-block pre { margin:0; padding:0; background:none; border:0; font-family:inherit; font-size:inherit; line-height:inherit; color:inherit; white-space:pre; }
+        .code-block > .comment { display:block; margin-bottom:8px; }
+        .code-copy { margin:12px 0 20px; }
+        .code-copy .code-block { margin:0; }
+        .code-block-bar { display:flex; justify-content:flex-end; margin-bottom:8px; }
+        .code-copy .action-btn { display:inline-flex; align-items:center; gap:6px; padding:6px 10px; border-radius:8px; border:1px solid var(--border2); background:var(--surface2); color:var(--text-muted); font-size:12px; font-family:'JetBrains Mono',monospace; cursor:pointer; transition:all 0.2s; }
+        .code-copy .action-btn:hover { border-color:var(--blue); color:var(--text); }
+        .code-copy .action-btn.is-copied { color:var(--green); border-color:var(--green); }
+        .code-copy .action-btn svg { width:14px; height:14px; stroke:currentColor; fill:none; stroke-width:2; }
         .code-block .comment { color:var(--text-faint); }
         .code-block .string { color:var(--green); }
         .code-block .key { color:var(--purple); }
@@ -97,6 +106,7 @@
     <div class="toc">
         <div class="toc-title">Contents</div>
         <a href="#quickstart">Quick Start</a>
+        <a href="#terminal">Use it from your terminal</a>
         <a href="#auth">Authentication</a>
         <a href="#endpoints">Endpoints</a>
         <a href="#bulk">Bulk Lookup</a>
@@ -118,6 +128,63 @@
         <br>
         <span class="comment"># Health check</span><br>
         curl https://tools.ignixip.com/health
+    </div>
+
+    <h2 id="terminal">Use it from your terminal</h2>
+    <p>Look up your own address, an IP, a domain, or an ASN with curl — rate limited to 30 requests per minute per IP, and Spamhaus is not checked.</p>
+    <div class="code-copy">
+        <div class="code-block">
+            <div class="code-block-bar">
+                <button type="button" class="action-btn" data-copy-target="cli-examples" data-label="Copy" aria-label="Copy terminal examples">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                    <span>Copy</span>
+                </button>
+            </div>
+<pre id="cli-examples"><span class="comment"># Your own address</span>
+curl https://tools.ignixip.com/cli
+
+<span class="comment"># An IP</span>
+curl https://tools.ignixip.com/cli/8.8.8.8
+
+<span class="comment"># A domain</span>
+curl https://tools.ignixip.com/cli/example.com
+
+<span class="comment"># An ASN (AS15169 or 15169)</span>
+curl https://tools.ignixip.com/cli/AS15169
+
+<span class="comment"># JSON for scripts</span>
+curl 'https://tools.ignixip.com/cli/8.8.8.8?format=json'
+
+<span class="comment"># Colour output (off unless color=1)</span>
+curl 'https://tools.ignixip.com/cli/8.8.8.8?color=1'
+
+<span class="comment"># Help</span>
+curl https://tools.ignixip.com/cli/help
+</pre>
+        </div>
+    </div>
+    <div class="code-copy">
+        <div class="code-block">
+            <div class="code-block-bar">
+                <button type="button" class="action-btn" data-copy-target="cli-sample" data-label="Copy" aria-label="Copy sample output">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                    <span>Copy</span>
+                </button>
+            </div>
+            <span class="comment"># Sample output for 8.8.8.8</span>
+<pre id="cli-sample">IP          8.8.8.8
+rDNS        dns.google (forward-confirmed)
+ASN         AS15169
+Org         Google LLC
+Country     US
+Blacklists  0 listed, 8 clean
+Listed      none
+Spamhaus    not checked
+
+https://ignixip.com/tools/ip-lookup/?q=8.8.8.8
+Source: ignixip.com
+</pre>
+        </div>
     </div>
 
     <h2 id="auth">Authentication</h2>
@@ -373,6 +440,42 @@
         <div class="legal"><span>© 2026 Ignix. All rights reserved.</span><span>Data sources: DNSBLs, AbuseIPDB, public WHOIS/RDAP</span></div>
     </div>
 </footer>
+
+<script>
+document.querySelectorAll('.code-copy .action-btn[data-copy-target]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+        var pre = document.getElementById(btn.getAttribute('data-copy-target'));
+        if (!pre) return;
+        var text = pre.textContent.replace(/^\n/, '').replace(/\n$/, '');
+        var label = btn.querySelector('span');
+        var original = btn.getAttribute('data-label') || 'Copy';
+        var done = function () {
+            if (label) label.textContent = 'Copied';
+            btn.classList.add('is-copied');
+            setTimeout(function () {
+                if (label) label.textContent = original;
+                btn.classList.remove('is-copied');
+            }, 2000);
+        };
+        var fallback = function () {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); done(); } catch (e) {}
+            document.body.removeChild(ta);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(fallback);
+        } else {
+            fallback();
+        }
+    });
+});
+</script>
 
 </body>
 </html>
