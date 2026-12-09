@@ -10,7 +10,16 @@
     <meta property="og:description" content="Read DMARC aggregate reports in your browser. Drop the XML, .xml.gz or .zip file and see which sources passed or failed. The file is never uploaded.">
     <meta property="og:url" content="https://ignixip.com/tools/dmarc-report-viewer/">
     <meta property="og:type" content="website">
-    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta property="og:image" content="https://ignixip.com/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="ignixip — free IP, DNS, blacklist and email auth tools">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://ignixip.com/og-image.png">
     <link rel="stylesheet" href="/site.css">
     <link rel="stylesheet" href="/dmarc-report.css">
     <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "ignixip DMARC XML report viewer", "url": "https://ignixip.com/tools/dmarc-report-viewer/", "applicationCategory": "SecurityApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Read DMARC aggregate reports in your browser. Drop the XML, .xml.gz or .zip file and see which sources passed or failed. The file is never uploaded."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which files can I open?", "acceptedAnswer": {"@type": "Answer", "text": "Plain XML, gzip-compressed .xml.gz, and a .zip that contains the report. You can drop several files at once."}}, {"@type": "Question", "name": "Is the report uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. The file is read on this page. It is not sent to ignixip and it is not put in the link. Each source IP is looked up afterwards so the page can name the network."}}, {"@type": "Question", "name": "How is this different from the DMARC check?", "acceptedAnswer": {"@type": "Answer", "text": "The DMARC check reads the DNS records. This page reads the aggregate report file a mailbox received."}}]}]}</script>
@@ -38,7 +47,21 @@
 <main class="seo"><div class="wrap">
 
 <script>
-if (location.search || (location.hash && location.hash.length > 1)) history.replaceState({}, '', location.pathname);
+(function () {
+    var raw = '';
+    try { raw = new URLSearchParams(location.search).get('q') || ''; } catch (e) {}
+    if (raw) {
+        document.addEventListener('DOMContentLoaded', function () {
+            var host = document.getElementById('dmarc-report') || document.body;
+            if (!host || host.querySelector('.rejected-query')) return;
+            var note = document.createElement('div');
+            note.className = 'error-card rejected-query';
+            note.textContent = 'Could not look up "' + raw + '"';
+            host.insertBefore(note, host.firstChild);
+        });
+    }
+    if (location.search || (location.hash && location.hash.length > 1)) history.replaceState({}, '', location.pathname);
+})();
 </script>
 
 <h1>DMARC XML report viewer</h1>

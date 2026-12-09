@@ -21,15 +21,16 @@
     var summaries = {};
     var summarySeq = 0;
 
-    var LINK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>';
-    var COPY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>';
+    var LINK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>';
+    var COPY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>';
 
     function esc(value) {
         return String(value == null ? '' : value)
             .replace(/&/g, '&amp;')
             .replace(/</g, '&lt;')
             .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;');
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
     }
 
     function isIPv4(value) {
@@ -531,6 +532,18 @@
         });
     }
 
+    function noteRejectedQuery(anchor) {
+        if (!anchor || !anchor.parentNode || typeof location === 'undefined') return;
+        var raw = '';
+        try { raw = new URLSearchParams(location.search).get('q') || ''; } catch (e) { return; }
+        if (!raw) return;
+        if (anchor.parentNode.querySelector('.rejected-query')) return;
+        var note = (anchor.ownerDocument || document).createElement('div');
+        note.className = 'error-card rejected-query';
+        note.textContent = 'Could not look up "' + raw + '"';
+        anchor.parentNode.insertBefore(note, anchor);
+    }
+
     function bindClicks(doc) {
         var documentRef = doc || (typeof document !== 'undefined' ? document : null);
         if (!documentRef || documentRef.__ignixShareBound) return;
@@ -579,6 +592,7 @@
         applyMeta: applyMeta,
         copyUrl: copyUrl,
         copyText: copyText,
+        noteRejectedQuery: noteRejectedQuery,
         bindClicks: bindClicks
     };
 

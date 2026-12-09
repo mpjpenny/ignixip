@@ -10,7 +10,16 @@
     <meta property="og:description" content="How SPF, DKIM and DMARC alignment works, how to read p=none, quarantine and reject, and how to fix the failures reports usually show.">
     <meta property="og:url" content="https://ignixip.com/guides/fix-dmarc-failures/">
     <meta property="og:type" content="article">
-    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta property="og:image" content="https://ignixip.com/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="ignixip — free IP, DNS, blacklist and email auth tools">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://ignixip.com/og-image.png">
     <meta property="article:published_time" content="2026-11-15">
     <link rel="stylesheet" href="/site.css">
     <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "How to fix DMARC failures", "description": "How SPF, DKIM and DMARC alignment works, how to read p=none, quarantine and reject, and how to fix the failures reports usually show.", "datePublished": "2026-11-15", "dateModified": "2026-11-15", "inLanguage": "en-GB", "author": {"@type": "Organization", "name": "ignixip", "url": "https://ignixip.com/"}, "publisher": {"@type": "Organization", "name": "ignixip", "url": "https://ignixip.com/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://ignixip.com/guides/fix-dmarc-failures/"}, "url": "https://ignixip.com/guides/fix-dmarc-failures/"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "SPF passed. Why did DMARC fail?", "acceptedAnswer": {"@type": "Answer", "text": "SPF passed for the envelope domain, and that domain is not aligned with the From address. DMARC needs an aligned SPF pass or an aligned DKIM pass."}}, {"@type": "Question", "name": "Should I publish p=reject today?", "acceptedAnswer": {"@type": "Answer", "text": "Only after reports show that mail you send is already passing. Start at p=none with an rua address, then quarantine, then reject."}}]}]}</script>

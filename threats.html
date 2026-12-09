@@ -7,8 +7,6 @@
     <meta name="description" content="Live threat intelligence from ignixip.com — see aggregated IP risk data, blacklisted networks, and global threat distribution.">
     <link rel="canonical" href="https://ignixip.com/threats.html">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
     <script defer src="https://analytics.ignix.co.uk/script.js" data-website-id="ba84af56-749f-4c2e-b09d-26e65a0ddb57"></script>
     <style>
         :root { --bg:#0a0f1a; --surface:#111827; --surface2:#1a2332; --border:#1e293b; --border2:#334155; --text:#e2e8f0; --text-muted:#94a3b8; --text-dim:#64748b; --text-faint:#475569; --blue:#3b82f6; --blue-bright:#60a5fa; --blue-dim:#1d4ed8; --green:#4ade80; --amber:#fbbf24; --red:#f87171; --purple:#a78bfa; }
@@ -69,6 +67,16 @@
         footer a:hover { color:var(--blue-bright); }
     </style>
     <link rel="stylesheet" href="/site.css">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta property="og:image" content="https://ignixip.com/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="ignixip — free IP, DNS, blacklist and email auth tools">
+    <meta name="twitter:image" content="https://ignixip.com/og-image.png">
 </head>
 <body>
 
@@ -155,6 +163,30 @@
 <script>
 var TOOLS_API = 'https://tools.ignixip.com';
 
+var leafletPromise = null;
+function ensureLeaflet() {
+    if (window.L && window.L.map) return Promise.resolve(window.L);
+    if (leafletPromise) return leafletPromise;
+    leafletPromise = new Promise(function(resolve, reject) {
+        var css = document.createElement('link');
+        css.rel = 'stylesheet';
+        css.href = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';
+        document.head.appendChild(css);
+        var script = document.createElement('script');
+        script.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
+        script.async = true;
+        script.onload = function() {
+            if (window.L && window.L.map) resolve(window.L);
+            else reject(new Error('Leaflet did not load'));
+        };
+        script.onerror = function() { reject(new Error('Leaflet did not load')); };
+        document.head.appendChild(script);
+    });
+    return leafletPromise.catch(function(err) {
+        leafletPromise = null;
+        throw err;
+    });
+}
 function loadDashboard() {
     var statsPromise = fetch(TOOLS_API + '/stats').then(function(r) { return r.json(); });
     var iocsPromise = fetch(TOOLS_API + '/iocs').then(function(r) { return r.json(); }).catch(function() { return { iocs: [] }; });
@@ -273,7 +305,7 @@ function renderDashboard(d, iocsData) {
                 flag = String.fromCodePoint(0x1F1E0 + c.charCodeAt(0) - 65) + String.fromCodePoint(0x1F1E0 + c.charCodeAt(1) - 65) + ' ';
             }
             html += '<div class="bar-row">';
-            html += '<span class="bar-label">' + flag + tc.country + '</span>';
+            html += '<span class="bar-label">' + flag + escapeHtml(tc.country) + '</span>';
             html += '<div class="bar-track"><div class="bar-fill" style="width:' + pct + '%;"></div></div>';
             html += '<span class="bar-count">' + tc.count + '</span>';
             html += '</div>';
@@ -306,7 +338,7 @@ function renderDashboard(d, iocsData) {
             for (var j = 0; j < d.top_orgs.length && j < 5; j++) {
                 var to = d.top_orgs[j];
                 var orgName = to.org.length > 28 ? to.org.substring(0, 28) + '...' : to.org;
-                html += '<div class="bar-row"><span class="bar-label" style="width:auto;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="' + to.org + '">' + orgName + '</span>';
+                html += '<div class="bar-row"><span class="bar-label" style="width:auto;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="' + escapeHtml(to.org) + '">' + escapeHtml(orgName) + '</span>';
                 html += '<span class="bar-count">' + to.count + '</span></div>';
             }
             html += '</div>';
@@ -327,8 +359,8 @@ function renderDashboard(d, iocsData) {
             var blColor = (bl.risk_score || 0) >= 40 ? 'var(--red)' : 'var(--amber)';
             html += '<div class="bl-item">';
             html += '<div class="bl-dot" style="background:' + blColor + ';"></div>';
-            html += '<a class="bl-ip" href="/?tab=ip&ip=' + encodeURIComponent(bl.ip) + '">' + bl.ip + '</a>';
-            html += '<span style="color:var(--text-faint);font-size:11px;">' + (bl.country || '') + '</span>';
+            html += '<a class="bl-ip" href="/?tab=ip&ip=' + encodeURIComponent(bl.ip) + '">' + escapeHtml(bl.ip) + '</a>';
+            html += '<span style="color:var(--text-faint);font-size:11px;">' + escapeHtml(bl.country || '') + '</span>';
             html += '<span class="bl-detail">' + (bl.bl_count || 0) + ' lists</span>';
             html += '</div>';
         }
@@ -344,9 +376,9 @@ function renderDashboard(d, iocsData) {
     document.getElementById('dashboard-content').innerHTML = html;
 
     // Render map
-    setTimeout(function() {
+    ensureLeaflet().then(function(L) {
         var mapEl = document.getElementById('threat-map');
-        if (!mapEl) return;
+        if (!mapEl || mapEl._leaflet_id) return;
         var map = L.map('threat-map', { zoomControl: true, scrollWheelZoom: false }).setView([30, 0], 2);
         L.tileLayer('https://basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}{r}.png?key=cb1_4vue_1_44937e0c66057b97742bc2db', {
             attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
@@ -370,7 +402,10 @@ function renderDashboard(d, iocsData) {
                 }).addTo(map);
             }
         }
-    }, 200);
+    }).catch(function() {
+        var mapEl = document.getElementById('threat-map');
+        if (mapEl) mapEl.textContent = 'Map unavailable';
+    });
 }
 
 loadDashboard();

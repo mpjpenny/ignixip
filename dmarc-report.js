@@ -4,6 +4,9 @@
    Source IPs found in the report are looked up afterwards. The file is never put in the URL.
 */
 // Reports stay in the page. A query string or hash would publish the file, so drop it.
+// Capture ?q= first so a crafted link is shown as text and never parsed as HTML.
+var ignixRejectedQuery = '';
+try { ignixRejectedQuery = new URLSearchParams(location.search).get('q') || ''; } catch (e) {}
 if (location.search || (location.hash && location.hash.length > 1)) history.replaceState({}, '', location.pathname);
 // ── Known mail providers dictionary ─────────────────────────────────────────
 // Maps WHOIS org / netname fragments (lowercased) to friendly labels.
@@ -535,7 +538,7 @@ function render(reports, bySender) {
                 });
             }
             if (entry.rec.envelopeFrom && entry.rec.envelopeFrom !== entry.rec.headerFrom) notes.push('env-from: ' + entry.rec.envelopeFrom);
-            html += '<tr><td class="muted">' + escapeHTML(entry.report) + '</td><td>' + entry.rec.count + '</td><td>' + entry.rec.dkimEval + '/' + entry.rec.spfEval + '</td><td>' + (entry.rec.dkim.map(function(d) { return d.domain + '=' + d.result; }).join('<br>') || '—') + '</td><td>' + (entry.rec.spf.map(function(d) { return d.domain + '=' + d.result; }).join('<br>') || '—') + '</td><td>' + escapeHTML(notes.join('; ')) + '</td></tr>';
+            html += '<tr><td class="muted">' + escapeHTML(entry.report) + '</td><td>' + escapeHTML(entry.rec.count) + '</td><td>' + escapeHTML(entry.rec.dkimEval) + '/' + escapeHTML(entry.rec.spfEval) + '</td><td>' + (entry.rec.dkim.map(function(d) { return escapeHTML(d.domain) + '=' + escapeHTML(d.result); }).join('<br>') || '—') + '</td><td>' + (entry.rec.spf.map(function(d) { return escapeHTML(d.domain) + '=' + escapeHTML(d.result); }).join('<br>') || '—') + '</td><td>' + escapeHTML(notes.join('; ')) + '</td></tr>';
         });
         html += '</tbody></table>';
         html += '</div>';
@@ -591,9 +594,9 @@ function writeSummary(reports, senders, totalMessages, totalPass, passRate, poli
         var topFailing = failingSenders.sort(function(a, b) { return b.count - a.count; })[0];
         var topFailingLabel = (enrichmentCache[topFailing.ip] || {}).label || topFailing.ip;
         if (topFailing.count > totalMessages * 0.5) {
-            parts.push('The overall pass rate of <strong>' + passRate + '%</strong> is skewed by one large unauthenticated sender: <strong>' + escapeHTML(topFailingLabel) + ' (' + topFailing.ip + ')</strong> accounts for <strong>' + topFailing.count + '</strong> failing messages. Excluding this sender, the remaining pass rate is <strong>' + Math.round(100 * totalPass / Math.max(1, totalMessages - topFailing.count)) + '%</strong>.');
+            parts.push('The overall pass rate of <strong>' + passRate + '%</strong> is skewed by one large unauthenticated sender: <strong>' + escapeHTML(topFailingLabel) + ' (' + escapeHTML(topFailing.ip) + ')</strong> accounts for <strong>' + topFailing.count + '</strong> failing messages. Excluding this sender, the remaining pass rate is <strong>' + Math.round(100 * totalPass / Math.max(1, totalMessages - topFailing.count)) + '%</strong>.');
         } else {
-            parts.push('Pass rate is <strong>' + passRate + '%</strong>. The largest unauthenticated sender is <strong>' + escapeHTML(topFailingLabel) + ' (' + topFailing.ip + ')</strong> with <strong>' + topFailing.count + '</strong> message' + (topFailing.count === 1 ? '' : 's') + '.');
+            parts.push('Pass rate is <strong>' + passRate + '%</strong>. The largest unauthenticated sender is <strong>' + escapeHTML(topFailingLabel) + ' (' + escapeHTML(topFailing.ip) + ')</strong> with <strong>' + topFailing.count + '</strong> message' + (topFailing.count === 1 ? '' : 's') + '.');
         }
     } else {
         parts.push('Pass rate is <strong>' + passRate + '%</strong>.');
@@ -621,7 +624,7 @@ function generateFindings(senders, totalMessages, policy, reports) {
             findings.push({
                 level: 'alert',
                 title: 'High-volume unauthenticated sender',
-                detail: '<strong>' + escapeHTML(label) + '</strong> (' + s.ip + ') sent <strong>' + s.count + '</strong> message' + (s.count === 1 ? '' : 's') + ' that failed DMARC. This is either a legitimate sender you haven\'t added to your SPF/DKIM config, or someone spoofing your domain. Investigate the IP ownership and envelope-from details.'
+                detail: '<strong>' + escapeHTML(label) + '</strong> (' + escapeHTML(s.ip) + ') sent <strong>' + s.count + '</strong> message' + (s.count === 1 ? '' : 's') + ' that failed DMARC. This is either a legitimate sender you haven\'t added to your SPF/DKIM config, or someone spoofing your domain. Investigate the IP ownership and envelope-from details.'
             });
         }
     });
@@ -632,8 +635,8 @@ function generateFindings(senders, totalMessages, policy, reports) {
             var label = (enrichmentCache[s.ip] || {}).label || s.ip;
             findings.push({
                 level: 'warn',
-                title: 'Mixed authentication from ' + escapeHTML(label),
-                detail: '<strong>' + s.passDMARC + '</strong> pass, <strong>' + s.failDMARC + '</strong> fail from ' + s.ip + '. A legitimate sender is producing inconsistent results &mdash; could be a misconfigured mail path, forwarding breaking DKIM, or SPF drift.'
+                title: 'Mixed authentication from ' + label,
+                detail: '<strong>' + s.passDMARC + '</strong> pass, <strong>' + s.failDMARC + '</strong> fail from ' + escapeHTML(s.ip) + '. A legitimate sender is producing inconsistent results &mdash; could be a misconfigured mail path, forwarding breaking DKIM, or SPF drift.'
             });
         }
     });
@@ -693,7 +696,7 @@ function formatDateRange(beginSec, endSec) {
 
 function escapeHTML(s) {
     if (s === null || s === undefined) return '';
-    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
 window.switchTab = function(which) {
@@ -702,6 +705,23 @@ window.switchTab = function(which) {
     document.querySelector('.tab-btn[onclick*="\'' + which + '\'"]').classList.add('active');
     document.getElementById('tab-' + which).classList.add('active');
 };
+
+(function () {
+    if (typeof location === 'undefined' || typeof document === 'undefined') return;
+    var raw = typeof ignixRejectedQuery === 'string' ? ignixRejectedQuery : '';
+    if (!raw) return;
+    function mount() {
+        var host = document.getElementById('dmarc-report') || document.getElementById('drop-zone');
+        if (!host || (host.parentNode && host.parentNode.querySelector('.rejected-query'))) return;
+        var note = document.createElement('div');
+        note.className = 'error-card rejected-query';
+        note.textContent = 'Could not look up "' + raw + '"';
+        if (host.id === 'dmarc-report') host.insertBefore(note, host.firstChild);
+        else if (host.parentNode) host.parentNode.insertBefore(note, host);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
+    else mount();
+})();
 
 window.toggleSender = function(idx) {
     var d = document.getElementById('sender-detail-' + idx);

@@ -10,7 +10,16 @@
     <meta property="og:description" content="See how a VPN, proxy, or Tor connection looks from the internet: the public address, DNS resolvers, and whether WebRTC reveals a different IP.">
     <meta property="og:url" content="https://ignixip.com/tools/vpn-check/">
     <meta property="og:type" content="website">
-    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta property="og:image" content="https://ignixip.com/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="ignixip — free IP, DNS, blacklist and email auth tools">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://ignixip.com/og-image.png">
     <link rel="stylesheet" href="/site.css">
     <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "ignixip VPN check", "url": "https://ignixip.com/tools/vpn-check/", "applicationCategory": "SecurityApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "See how a VPN, proxy, or Tor connection looks from the internet: the public address, DNS resolvers, and whether WebRTC reveals a different IP."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does Looks private mean?", "acceptedAnswer": {"@type": "Answer", "text": "The public address is a known VPN or a Tor exit, the DNS resolvers match that network or a chosen DNS provider such as Cloudflare, Google, or Quad9, and WebRTC did not reveal a different public IP."}}, {"@type": "Question", "name": "What is a DNS leak?", "acceptedAnswer": {"@type": "Answer", "text": "A DNS leak is when the public address is a VPN, datacentre, or Tor exit, but a resolver on a different network, often a home ISP, still answers the lookup. A resolver that matches the VPN, or a chosen provider such as Cloudflare, Google, or Quad9, is not a leak."}}, {"@type": "Question", "name": "What does this page send, and is it stored?", "acceptedAnswer": {"@type": "Answer", "text": "The WebRTC test talks to stun.l.google.com, stun.cloudflare.com, and api.ipify.org. The address and DNS checks talk to tools.ignixip.com. The DNS test also asks your resolver to look up a random name under dl.ignixip.com. That name is kept for about 10 minutes and then dropped. This page adds no tracker."}}, {"@type": "Question", "name": "Why does a card say it is temporarily unavailable?", "acceptedAnswer": {"@type": "Answer", "text": "The address and DNS checks need tools.ignixip.com. If that service does not answer, that card says so and the other checks still run."}}]}]}</script>
 </head>

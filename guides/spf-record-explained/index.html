@@ -10,7 +10,16 @@
     <meta property="og:description" content="SPF syntax, the ten-lookup limit, the difference between ~all and -all, and why a second SPF record makes receivers return an error.">
     <meta property="og:url" content="https://ignixip.com/guides/spf-record-explained/">
     <meta property="og:type" content="article">
-    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta property="og:image" content="https://ignixip.com/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="ignixip — free IP, DNS, blacklist and email auth tools">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://ignixip.com/og-image.png">
     <meta property="article:published_time" content="2026-11-15">
     <link rel="stylesheet" href="/site.css">
     <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "SPF record explained", "description": "SPF syntax, the ten-lookup limit, the difference between ~all and -all, and why a second SPF record makes receivers return an error.", "datePublished": "2026-11-15", "dateModified": "2026-11-15", "inLanguage": "en-GB", "author": {"@type": "Organization", "name": "ignixip", "url": "https://ignixip.com/"}, "publisher": {"@type": "Organization", "name": "ignixip", "url": "https://ignixip.com/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://ignixip.com/guides/spf-record-explained/"}, "url": "https://ignixip.com/guides/spf-record-explained/"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I publish two SPF records, one per sender?", "acceptedAnswer": {"@type": "Answer", "text": "No. Two TXT records that start with v=spf1 make the check a permanent error. Put every sender in the same record."}}, {"@type": "Question", "name": "Does ~all authorise other servers?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is a soft fail for everyone not listed. It is not an SPF pass, so it does not satisfy DMARC."}}]}]}</script>

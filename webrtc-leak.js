@@ -379,6 +379,18 @@
         });
     }
 
+    function showRejectedQuery(anchor) {
+        if (!anchor || !anchor.parentNode || !root.location) return;
+        var raw = '';
+        try { raw = new URLSearchParams(root.location.search).get('q') || ''; } catch (e) { return; }
+        if (!raw) return;
+        if (anchor.parentNode.querySelector('.rejected-query')) return;
+        var note = anchor.ownerDocument.createElement('div');
+        note.className = 'error-card rejected-query';
+        note.textContent = 'Could not look up "' + raw + '"';
+        anchor.parentNode.insertBefore(note, anchor);
+    }
+
     function run(doc) {
         var documentRef = doc || root.document;
         var box = documentRef.getElementById('leak-result');
@@ -406,6 +418,7 @@
         widget.setAttribute('data-booted', '1');
         var button = documentRef.getElementById('leak-again');
         if (button) button.addEventListener('click', function () { run(documentRef); });
+        if (!(widget.closest && widget.closest('#vpn-check'))) showRejectedQuery(widget);
         run(documentRef);
     }
 

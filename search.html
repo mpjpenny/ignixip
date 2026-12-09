@@ -62,6 +62,16 @@
         @media(max-width:700px) { .result-table th:nth-child(4), .result-table td:nth-child(4), .result-table th:nth-child(6), .result-table td:nth-child(6) { display:none; } }
     </style>
     <link rel="stylesheet" href="/site.css">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta property="og:image" content="https://ignixip.com/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="ignixip — free IP, DNS, blacklist and email auth tools">
+    <meta name="twitter:image" content="https://ignixip.com/og-image.png">
 </head>
 <body>
 <header>
@@ -86,7 +96,7 @@
     <p class="page-subtitle">Search our database of IP reputation data — built from ignixip.com lookups. Growing every day.</p>
 
     <div class="search-bar">
-        <input type="text" id="search-input" class="search-input" placeholder="Search by IP, organisation, or hostname..." autofocus>
+        <input type="text" id="search-input" class="search-input" placeholder="Search by IP, organisation, or hostname..." aria-label="Search by IP, organisation, or hostname" autofocus>
         <button class="search-btn" onclick="doSearch()">Search</button>
     </div>
     <div class="filters">
@@ -186,14 +196,17 @@ function doSearch(page) {
         .catch(function() { results.innerHTML = '<div class="empty-state">Search failed — please try again.</div>'; });
 }
 
+function escHtml(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
 function renderResults(d) {
     var el = document.getElementById('search-results');
     if (!d.results || d.results.length === 0) {
-        el.innerHTML = '<div class="empty-state">' + (d.query ? 'No results for "' + d.query + '"' : 'No data yet — lookups will appear here as people use ignixip.com') + '</div>';
+        el.innerHTML = '<div class="empty-state">' + (d.query ? 'No results for "' + escHtml(d.query) + '"' : 'No data yet — lookups will appear here as people use ignixip.com') + '</div>';
         return;
     }
 
-    var html = '<div class="results-info">' + d.total + ' IPs found' + (d.query ? ' for "' + d.query + '"' : '') + ' — page ' + d.page + ' of ' + d.pages + '</div>';
+    var html = '<div class="results-info">' + escHtml(d.total) + ' IPs found' + (d.query ? ' for "' + escHtml(d.query) + '"' : '') + ' — page ' + escHtml(d.page) + ' of ' + escHtml(d.pages) + '</div>';
     html += '<table class="result-table"><thead><tr>';
     html += '<th>IP</th><th>Risk</th><th>Country</th><th>Organisation</th><th>Blacklists</th><th>Seen</th>';
     html += '</tr></thead><tbody>';
@@ -214,10 +227,10 @@ function renderResults(d) {
         }
 
         html += '<tr>';
-        html += '<td><a class="ip-link" href="/?tab=ip&ip=' + encodeURIComponent(r.ip) + '">' + r.ip + '</a></td>';
-        html += '<td><span class="risk-badge ' + riskClass + '">' + r.risk_label + ' ' + r.risk_score + '</span></td>';
-        html += '<td style="font-size:12px;">' + flag + r.country + '</td>';
-        html += '<td class="org-text" title="' + (r.org || '') + '">' + (r.org || '—') + '</td>';
+        html += '<td><a class="ip-link" href="/?tab=ip&ip=' + encodeURIComponent(r.ip || '') + '">' + escHtml(r.ip) + '</a></td>';
+        html += '<td><span class="risk-badge ' + riskClass + '">' + escHtml(r.risk_label) + ' ' + escHtml(r.risk_score) + '</span></td>';
+        html += '<td style="font-size:12px;">' + flag + escHtml(r.country) + '</td>';
+        html += '<td class="org-text" title="' + escHtml(r.org || '') + '">' + escHtml(r.org || '—') + '</td>';
         html += '<td>' + blText + '</td>';
         html += '<td class="meta-text">' + seenText + '</td>';
         html += '</tr>';

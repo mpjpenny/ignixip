@@ -105,6 +105,16 @@
         footer a:hover { color:var(--blue-bright); }
     </style>
     <link rel="stylesheet" href="/site.css">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta property="og:image" content="https://ignixip.com/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="ignixip — free IP, DNS, blacklist and email auth tools">
+    <meta name="twitter:image" content="https://ignixip.com/og-image.png">
 </head>
 <body>
 <header>
@@ -131,7 +141,7 @@
 
     <form class="lookup-form" id="lookup-form">
         <div class="form-row">
-            <input type="text" id="query-input" class="form-input" placeholder="example.com  or  83.244.195.66" autocomplete="off" required>
+            <input type="text" id="query-input" class="form-input" placeholder="example.com  or  83.244.195.66" aria-label="Domain or IP address" autocomplete="off" required>
             <button type="submit" class="btn" id="submit-btn">Investigate</button>
         </div>
         <p class="form-help">Auto-detects whether you've entered a domain or an IPv4 address. WHOIS, DNS records, mail-auth, threat data, and 4 major blacklists are checked in parallel — typical lookup completes in 2–5 seconds.</p>

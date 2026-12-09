@@ -10,7 +10,16 @@
     <meta property="og:description" content="Preview up to five IPv4 addresses and their network owners. The full bulk tool checks up to 25 after a free email signup.">
     <meta property="og:url" content="https://ignixip.com/tools/bulk-check/">
     <meta property="og:type" content="website">
-    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta property="og:image" content="https://ignixip.com/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="ignixip — free IP, DNS, blacklist and email auth tools">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://ignixip.com/og-image.png">
     <link rel="stylesheet" href="/site.css">
     <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "ignixip Bulk IP check", "url": "https://ignixip.com/tools/bulk-check/", "applicationCategory": "SecurityApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Preview up to five IPv4 addresses and their network owners. The full bulk tool checks up to 25 after a free email signup."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many addresses can I check?", "acceptedAnswer": {"@type": "Answer", "text": "This page previews five. The full bulk tool accepts 25 per request after you confirm an email address."}}, {"@type": "Question", "name": "Does the preview include blacklists?", "acceptedAnswer": {"@type": "Answer", "text": "No. It shows the network owner. Open an address for the reputation check."}}, {"@type": "Question", "name": "Is the list uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "Each preview address is looked up individually from your browser. Do not paste addresses you are not allowed to check."}}]}]}</script>
 </head>
@@ -53,7 +62,7 @@ if (/[?&]q=/.test(location.search)) {
 <div class="widget" data-embed="bulk" data-auto="0">
     <form class="search" action="/">
         <textarea data-query rows="6" placeholder="8.8.8.8
-1.1.1.1"></textarea>
+1.1.1.1" aria-label="8.8.8.8 1.1.1.1"></textarea>
         <button class="ix-btn pri" type="submit">Preview</button>
     </form>
     <div data-results></div>
