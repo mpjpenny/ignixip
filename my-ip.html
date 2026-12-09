@@ -155,8 +155,9 @@
     </div>
 </footer>
 <script>
-// Location prefers ipapi.co, then tools.ignixip.com/ipinfo. The IP lookup page uses that
-// same order for the city it prints, so both pages name the same place.
+// Location prefers tools.ignixip.com/ipinfo, then ipapi.co only when that proxy
+// fails or returns no city. The IP lookup page uses that same order for the city
+// it prints, so both pages name the same place.
 function escHtml(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
@@ -184,18 +185,31 @@ fetch('https://api.ipify.org?format=json')
     .then(function(r) { return r.json(); })
     .then(function(d) {
         var ip = d.ip;
-        return Promise.all([
-            fetch('https://ipapi.co/' + encodeURIComponent(ip) + '/json/').then(function(r) { return r.json(); }).catch(function() { return null; }),
-            fetch('https://tools.ignixip.com/ipinfo/' + encodeURIComponent(ip)).then(function(r) { return r.json(); }).catch(function() { return null; })
-        ]).then(function(both) {
-            var chosen = fromIpapi(both[0]) || fromIpinfo(both[1]);
-            if (!chosen) {
-                document.getElementById('my-ip').innerHTML = '<div class="ip-big">' + escHtml(ip) + '</div><div class="ip-detail">Location unavailable</div>';
-                document.getElementById('full-report-link').href = '/ip/' + encodeURIComponent(ip);
-                return;
-            }
-            showMine(ip, chosen.loc, chosen.org);
-        });
+        function showUnavailable() {
+            document.getElementById('my-ip').innerHTML = '<div class="ip-big">' + escHtml(ip) + '</div><div class="ip-detail">Location unavailable</div>';
+            document.getElementById('full-report-link').href = '/ip/' + encodeURIComponent(ip);
+        }
+        return fetch('https://tools.ignixip.com/ipinfo/' + encodeURIComponent(ip))
+            .then(function(r) { return r.json(); })
+            .catch(function() { return null; })
+            .then(function(info) {
+                var fromProxy = fromIpinfo(info);
+                if (info && !info.error && info.city && fromProxy) {
+                    showMine(ip, fromProxy.loc, fromProxy.org);
+                    return;
+                }
+                return fetch('https://ipapi.co/' + encodeURIComponent(ip) + '/json/')
+                    .then(function(r) { return r.json(); })
+                    .catch(function() { return null; })
+                    .then(function(geo) {
+                        var chosen = fromIpapi(geo) || fromProxy;
+                        if (!chosen) {
+                            showUnavailable();
+                            return;
+                        }
+                        showMine(ip, chosen.loc, chosen.org);
+                    });
+            });
     })
     .catch(function() {
         document.getElementById('my-ip').innerHTML = '<div class="detecting">Could not detect your IP address</div>';
