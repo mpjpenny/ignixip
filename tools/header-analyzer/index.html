@@ -10,7 +10,16 @@
     <meta property="og:description" content="Paste email headers and pull out the IPv4 addresses in Received lines. Then open each address in ignixip.">
     <meta property="og:url" content="https://ignixip.com/tools/header-analyzer/">
     <meta property="og:type" content="website">
-    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta property="og:image" content="https://ignixip.com/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="ignixip — free IP, DNS, blacklist and email auth tools">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://ignixip.com/og-image.png">
     <link rel="stylesheet" href="/site.css">
     <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "ignixip Email header analyser", "url": "https://ignixip.com/tools/header-analyzer/", "applicationCategory": "SecurityApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Paste email headers and pull out the IPv4 addresses in Received lines. Then open each address in ignixip."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are headers uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. The scan runs in the page. Only a later lookup of an address contacts ignixip's data sources."}}, {"@type": "Question", "name": "Which addresses matter?", "acceptedAnswer": {"@type": "Answer", "text": "Start with the earliest public address that is not your own mail provider's internal network. The full header tool traces the order."}}, {"@type": "Question", "name": "What about IPv6?", "acceptedAnswer": {"@type": "Answer", "text": "This extractor looks for IPv4. Use the full header tool for a longer trace."}}]}]}</script>
 </head>
@@ -54,7 +63,7 @@ if (/[?&]q=/.test(location.search)) {
 
 <div class="widget" data-embed="headers" data-auto="0">
     <form class="search" action="/">
-        <textarea data-query rows="6" placeholder="Paste Received headers…"></textarea>
+        <textarea data-query rows="6" placeholder="Paste Received headers…" aria-label="Paste Received headers…"></textarea>
         <button class="ix-btn pri" type="submit">Find addresses</button>
     </form>
     <div data-results></div>

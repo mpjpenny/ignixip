@@ -10,7 +10,16 @@
     <meta property="og:description" content="Look up the DNS records a domain publishes for mail, including TXT records used by SPF and DMARC. Free.">
     <meta property="og:url" content="https://ignixip.com/tools/dmarc-check/">
     <meta property="og:type" content="website">
-    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta property="og:image" content="https://ignixip.com/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="ignixip — free IP, DNS, blacklist and email auth tools">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://ignixip.com/og-image.png">
     <link rel="stylesheet" href="/site.css">
     <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "ignixip DMARC check", "url": "https://ignixip.com/tools/dmarc-check/", "applicationCategory": "SecurityApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Look up the DNS records a domain publishes for mail, including TXT records used by SPF and DMARC. Free."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What should I look for?", "acceptedAnswer": {"@type": "Answer", "text": "A TXT record starting with v=spf1, and a TXT record at _dmarc.example.com starting with v=DMARC1. This quick form shows TXT records on the domain itself."}}, {"@type": "Question", "name": "Does this parse a DMARC report?", "acceptedAnswer": {"@type": "Answer", "text": "No. Drop the XML, .xml.gz or .zip file on the DMARC XML report viewer at /tools/dmarc-report-viewer/. This page is the DNS half of the check."}}, {"@type": "Question", "name": "Why check MX as well?", "acceptedAnswer": {"@type": "Answer", "text": "MX records name the servers that receive mail. A domain with no MX and no SPF is not set up to send or receive mail in the usual way."}}]}]}</script>
 </head>

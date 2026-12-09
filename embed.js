@@ -23,7 +23,7 @@
     }
     function esc(s) {
         return String(s == null ? '' : s)
-            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
     function row(k, v) {
         return '<div class="data-row"><span class="data-key">' + esc(k) + '</span><span class="data-val">' + v + '</span></div>';
@@ -246,6 +246,12 @@
             var form = el.querySelector('form');
             if (form) form.insertAdjacentElement('afterend', note);
             if (location.search) {
+                var headerQuery = '';
+                try { headerQuery = new URLSearchParams(location.search).get('q') || ''; } catch (e) {}
+                if (headerQuery) {
+                    var headerBox = el.querySelector('[data-results]');
+                    if (headerBox) headerBox.innerHTML = '<div class="error-card">Could not look up "' + esc(headerQuery) + '" — header text is not put in the link.</div>';
+                }
                 history.replaceState({}, '', location.pathname);
                 share.clearNoindex();
             }
@@ -255,7 +261,8 @@
                 var cleaned = kind === 'bulk' ? share.normalizeBulk(rawQuery) : share.normalizeEmbed(kind, rawQuery);
                 if (!cleaned) {
                     var box = el.querySelector('[data-results]');
-                    if (box) box.innerHTML = '<div class="error-card">That link does not contain a valid lookup.</div>';
+                    if (input) input.value = rawQuery;
+                    if (box) box.innerHTML = '<div class="error-card">Could not look up "' + esc(rawQuery) + '" — that link does not contain a valid lookup.</div>';
                     if (location.search) history.replaceState({}, '', location.pathname);
                     share.clearNoindex();
                     rejectUrl = true;

@@ -654,6 +654,18 @@
         if (again && typeof again.click === 'function') again.click();
     }
 
+    function showVpnRejectedQuery(anchor) {
+        if (!anchor || !anchor.parentNode || !root.location) return;
+        var raw = '';
+        try { raw = new URLSearchParams(root.location.search).get('q') || ''; } catch (e) { return; }
+        if (!raw) return;
+        if (anchor.parentNode.querySelector('.rejected-query')) return;
+        var note = anchor.ownerDocument.createElement('div');
+        note.className = 'error-card rejected-query';
+        note.textContent = 'Could not look up "' + raw + '"';
+        anchor.parentNode.insertBefore(note, anchor);
+    }
+
     function start(doc) {
         var gen = ++generation;
         var ipBody = doc.getElementById('vpn-ip-body');
@@ -665,6 +677,7 @@
         state.webrtc = readWebrtc(doc);
         if (button) button.disabled = true;
         if (widget) widget.setAttribute('aria-busy', 'true');
+        showVpnRejectedQuery(widget);
         if (ipBody) ipBody.innerHTML = '<p class="vpn-pending">Checking the address this connection uses…</p>';
         if (dnsBody) dnsBody.innerHTML = '<p class="vpn-pending">Checking which resolvers answered…</p>';
         setCard(doc.getElementById('vpn-ip'), '');

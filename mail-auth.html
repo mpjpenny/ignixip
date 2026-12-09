@@ -80,6 +80,16 @@
         footer a:hover { color:var(--blue-bright); }
     </style>
     <link rel="stylesheet" href="/site.css">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta property="og:image" content="https://ignixip.com/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="ignixip — free IP, DNS, blacklist and email auth tools">
+    <meta name="twitter:image" content="https://ignixip.com/og-image.png">
 </head>
 <body>
 <header>
@@ -467,18 +477,18 @@ function truncate(s, n) {
     return s.length > n ? s.slice(0, n) + '…' : s;
 }
 
-// Pre-fill from ?q= (also domain=) or the older #domain= hash. Invalid values are dropped, never written into the page as HTML.
+// Pre-fill from ?q= (also domain=) or the older #domain= hash. Invalid values are shown as text, never as HTML.
 const mailParams = new URLSearchParams(window.location.search);
 const mailFromQuery = window.ignixShare ? window.ignixShare.readMailAuthSearch(mailParams) : null;
 const mailFromHash = window.ignixShare ? window.ignixShare.readMailAuthHash(window.location.hash) : null;
 const mailQueryRaw = mailParams.get('q') || mailParams.get('domain') || '';
 if (mailQueryRaw && !mailFromQuery) {
-    errorBox.textContent = 'That link does not contain a valid domain.';
+    errorBox.textContent = 'Could not look up "' + mailQueryRaw + '" — that link does not contain a valid domain.';
     errorBox.classList.add('show');
     history.replaceState({}, '', location.pathname);
     if (window.ignixShare) window.ignixShare.clearNoindex();
 } else if (!mailFromQuery && window.location.hash && window.location.hash.indexOf('domain=') !== -1 && !mailFromHash) {
-    errorBox.textContent = 'That link does not contain a valid domain.';
+    errorBox.textContent = 'Could not look up "' + window.location.hash + '" — that link does not contain a valid domain.';
     errorBox.classList.add('show');
     history.replaceState({}, '', location.pathname);
     if (window.ignixShare) window.ignixShare.clearNoindex();

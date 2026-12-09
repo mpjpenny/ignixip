@@ -10,7 +10,16 @@
     <meta property="og:description" content="Check an IPv4 address against 8 DNSBLs (Barracuda BRBL, SpamCop, SORBS SPAM, SORBS HTTP, UCEPROTECT L1, UCEPROTECT L2, Abuse.ch SSLBL and NordSpam) plus AbuseIPDB. Spamhaus is not queried.">
     <meta property="og:url" content="https://ignixip.com/tools/blacklist-check/">
     <meta property="og:type" content="website">
-    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta property="og:image" content="https://ignixip.com/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="ignixip — free IP, DNS, blacklist and email auth tools">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://ignixip.com/og-image.png">
     <link rel="stylesheet" href="/site.css">
     <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "ignixip IP blacklist check", "url": "https://ignixip.com/tools/blacklist-check/", "applicationCategory": "SecurityApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Check an IPv4 address against 8 DNSBLs (Barracuda BRBL, SpamCop, SORBS SPAM, SORBS HTTP, UCEPROTECT L1, UCEPROTECT L2, Abuse.ch SSLBL and NordSpam) plus AbuseIPDB. Spamhaus is not queried."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does this include Spamhaus?", "acceptedAnswer": {"@type": "Answer", "text": "No. Spamhaus does not answer public resolver queries reliably, and ignixip does not use a licensed feed. Those rows are marked not checked on the full lookup. Use the free lookup at https://check.spamhaus.org/."}}, {"@type": "Question", "name": "What does a listing mean?", "acceptedAnswer": {"@type": "Answer", "text": "A listing means that list currently publishes the address. It can be a policy listing, a shared address, or a report of spam. Read the list name before treating it as abuse."}}, {"@type": "Question", "name": "How current is the result?", "acceptedAnswer": {"@type": "Answer", "text": "The check runs in your browser when you open or submit the form, so it is not a cached snapshot."}}]}]}</script>
 </head>

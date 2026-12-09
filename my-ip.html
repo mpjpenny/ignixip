@@ -43,6 +43,16 @@
         footer a:hover { color:var(--blue-bright); }
     </style>
     <link rel="stylesheet" href="/site.css">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta property="og:image" content="https://ignixip.com/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="ignixip — free IP, DNS, blacklist and email auth tools">
+    <meta name="twitter:image" content="https://ignixip.com/og-image.png">
 </head>
 <body>
 <header>
@@ -147,10 +157,13 @@
 <script>
 // Location prefers ipapi.co, then tools.ignixip.com/ipinfo. The IP lookup page uses that
 // same order for the city it prints, so both pages name the same place.
+function escHtml(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
 function showMine(ip, loc, org) {
     document.getElementById('my-ip').innerHTML =
-        '<div class="ip-big">' + ip + '</div>' +
-        '<div class="ip-detail">' + (loc || 'Location unavailable') + (org ? ' &middot; ' + org : '') + '</div>';
+        '<div class="ip-big">' + escHtml(ip) + '</div>' +
+        '<div class="ip-detail">' + escHtml(loc || 'Location unavailable') + (org ? ' &middot; ' + escHtml(org) : '') + '</div>';
     document.getElementById('full-report-link').href = '/ip/' + encodeURIComponent(ip);
 }
 function fromIpapi(geo) {
@@ -177,7 +190,7 @@ fetch('https://api.ipify.org?format=json')
         ]).then(function(both) {
             var chosen = fromIpapi(both[0]) || fromIpinfo(both[1]);
             if (!chosen) {
-                document.getElementById('my-ip').innerHTML = '<div class="ip-big">' + ip + '</div><div class="ip-detail">Location unavailable</div>';
+                document.getElementById('my-ip').innerHTML = '<div class="ip-big">' + escHtml(ip) + '</div><div class="ip-detail">Location unavailable</div>';
                 document.getElementById('full-report-link').href = '/ip/' + encodeURIComponent(ip);
                 return;
             }

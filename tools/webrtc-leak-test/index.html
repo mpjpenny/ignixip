@@ -10,7 +10,16 @@
     <meta property="og:description" content="See whether your browser is exposing a public IPv4 or IPv6 address through WebRTC that differs from the address this site sees. Runs in your browser.">
     <meta property="og:url" content="https://ignixip.com/tools/webrtc-leak-test/">
     <meta property="og:type" content="website">
-    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta property="og:image" content="https://ignixip.com/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="ignixip — free IP, DNS, blacklist and email auth tools">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://ignixip.com/og-image.png">
     <link rel="stylesheet" href="/site.css">
     <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "ignixip WebRTC leak test", "url": "https://ignixip.com/tools/webrtc-leak-test/", "applicationCategory": "SecurityApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "See whether your browser is exposing a public IPv4 or IPv6 address through WebRTC that differs from the address this site sees. Runs in your browser."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What counts as a WebRTC leak?", "acceptedAnswer": {"@type": "Answer", "text": "A public address your browser gathered that is not the address this site sees. Local addresses and .local mDNS names do not count."}}, {"@type": "Question", "name": "Does this page upload the candidates?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your browser talks to the STUN servers named on the page and to the same IP detection service as What is my IP. The result stays in the page."}}, {"@type": "Question", "name": "Why might WebRTC show an address when I am not using a VPN?", "acceptedAnswer": {"@type": "Answer", "text": "With no VPN, that public address is often the same one this site sees, so the result is no leak. An extra address, including IPv6, is reported as a possible leak because it is a different public IP."}}]}]}</script>
 </head>

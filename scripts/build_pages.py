@@ -397,6 +397,19 @@ def faq_block(faqs):
     return items, "\n".join(html_bits)
 
 
+SITE_HEAD = """    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta property="og:image" content="https://ignixip.com/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="ignixip — free IP, DNS, blacklist and email auth tools">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://ignixip.com/og-image.png">
+"""
+
+
 def page(title, description, canonical, body, graph, extra_scripts="", og_type="website", current="", include_embed=True, published="", extra_head=""):
     extra_meta = ""
     if published:
@@ -416,8 +429,7 @@ def page(title, description, canonical, body, graph, extra_scripts="", og_type="
     <meta property="og:description" content="%s">
     <meta property="og:url" content="%s">
     <meta property="og:type" content="%s">
-    <meta name="twitter:card" content="summary">
-%s    <link rel="stylesheet" href="/site.css">
+%s%s    <link rel="stylesheet" href="/site.css">
 %s    <script type="application/ld+json">%s</script>
 </head>
 <body>
@@ -428,12 +440,12 @@ def page(title, description, canonical, body, graph, extra_scripts="", og_type="
 %s
 %s</body>
 </html>
-""" % (esc(title), esc(description), esc(canonical), esc(title), esc(description), esc(canonical), esc(og_type), extra_meta, extra_head, json_ld(graph), header(current), body, footer(), tail)
+""" % (esc(title), esc(description), esc(canonical), esc(title), esc(description), esc(canonical), esc(og_type), SITE_HEAD, extra_meta, extra_head, json_ld(graph), header(current), body, footer(), tail)
 
 
 def widget(kind, value, placeholder, button, textarea=False, auto=False):
     field = (
-        '<textarea data-query rows="6" placeholder="%s">%s</textarea>' % (esc(placeholder), esc(value))
+        '<textarea data-query rows="6" placeholder="%s" aria-label="%s">%s</textarea>' % (esc(placeholder), esc(" ".join(placeholder.split())), esc(value))
         if textarea
         else '<input data-query value="%s" placeholder="%s" aria-label="%s" autocomplete="off">' % (esc(value), esc(placeholder), esc(placeholder))
     )
@@ -632,7 +644,21 @@ def opening_script(tool):
     if tool.get("client") == "dmarc-report":
         # Drop any query or hash before it can be copied. The report is never read from the URL.
         return """<script>
-if (location.search || (location.hash && location.hash.length > 1)) history.replaceState({}, '', location.pathname);
+(function () {
+    var raw = '';
+    try { raw = new URLSearchParams(location.search).get('q') || ''; } catch (e) {}
+    if (raw) {
+        document.addEventListener('DOMContentLoaded', function () {
+            var host = document.getElementById('dmarc-report') || document.body;
+            if (!host || host.querySelector('.rejected-query')) return;
+            var note = document.createElement('div');
+            note.className = 'error-card rejected-query';
+            note.textContent = 'Could not look up "' + raw + '"';
+            host.insertBefore(note, host.firstChild);
+        });
+    }
+    if (location.search || (location.hash && location.hash.length > 1)) history.replaceState({}, '', location.pathname);
+})();
 </script>
 """
     return """<script>
@@ -989,7 +1015,7 @@ def threat_map_card(item):
 <h2>%s</h2>
 <p class="resource-who">Run by %s</p>
 <p>%s</p>
-<p><a href="%s" target="_blank" rel="noopener">%s</a></p>
+<p><a href="%s" target="_blank" rel="noopener noreferrer">%s</a></p>
 </article>""" % (esc(item["name"]), esc(item["who"]), esc(item["text"]), esc(item["href"]), esc(item["link"]))
 
 

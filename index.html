@@ -5,16 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ignixip — Free IP Address Lookup, DNS Records & Blacklist Check</title>
     <meta name="description" content="Look up any IP address or domain. Get geolocation, ASN, DNS records, and a check of 8 DNSBLs plus AbuseIPDB. Spamhaus is not checked here. Free, fast, no ads.">
-    <meta name="keywords" content="IP address lookup, IP geolocation, DNS lookup, blacklist check, IP blacklist, spam check, AbuseIPDB, Spamhaus, DNSBL, IP reputation, network tools">
+    <meta name="keywords" content="IP address lookup, IP geolocation, DNS lookup, blacklist check, IP blacklist, spam check, AbuseIPDB, DNSBL, IP reputation, network tools">
     <meta name="author" content="Ignix">
     <meta property="og:title" content="ignixip — Free IP Address Lookup & Blacklist Check">
     <meta property="og:description" content="Look up any IP address or domain. Geolocation, DNS records, blacklist checking. Free and fast.">
     <meta property="og:url" content="https://ignixip.com">
     <meta property="og:type" content="website">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="https://ignixip.com/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="ignixip — free IP, DNS, blacklist and email auth tools">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="ignixip — Free IP Address Lookup & Blacklist Check">
     <meta name="twitter:description" content="Look up any IP address or domain. Geolocation, DNS records, blacklist checking. Free and fast.">
+    <meta name="twitter:image" content="https://ignixip.com/og-image.png">
     <link rel="canonical" href="https://ignixip.com">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
     <script>
         if (/[?&](?:q|ip|asn)=/.test(location.search)) {
             var shareRobots = document.createElement('meta');
@@ -24,8 +33,6 @@
         }
     </script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
     <script defer src="https://analytics.ignix.co.uk/script.js" data-website-id="ba84af56-749f-4c2e-b09d-26e65a0ddb57"></script>
     <style>
         :root {
@@ -418,7 +425,7 @@
     <div class="tab-pane active" id="tab-ip" data-ask-label="IP lookup">
         <div class="search-box">
             <span class="search-icon">&#8594;</span>
-            <input type="text" id="ip-input" class="search-input" placeholder="Enter IP address or domain..." autocomplete="off" spellcheck="false">
+            <input type="text" id="ip-input" class="search-input" placeholder="Enter IP address or domain..." aria-label="IP address or domain" autocomplete="off" spellcheck="false">
             <button class="search-btn" id="ip-btn" onclick="lookupIP()">Look Up</button>
         </div>
         <div class="search-hint">
@@ -435,7 +442,7 @@
     <div class="tab-pane" id="tab-dns" data-ask-label="DNS lookup">
         <div class="search-box">
             <span class="search-icon">&#8635;</span>
-            <input type="text" id="dns-input" class="search-input" placeholder="Enter domain name..." autocomplete="off" spellcheck="false">
+            <input type="text" id="dns-input" class="search-input" placeholder="Enter domain name..." aria-label="Domain name" autocomplete="off" spellcheck="false">
             <button class="search-btn" id="dns-btn" onclick="lookupDNS()">Look Up</button>
         </div>
         <div class="search-hint">
@@ -451,7 +458,7 @@
     <div class="tab-pane" id="tab-tools" data-ask-label="Net tools">
         <div class="search-box">
             <span class="search-icon">&#9874;</span>
-            <input type="text" id="tools-input" class="search-input" placeholder="Enter IP address..." autocomplete="off" spellcheck="false">
+            <input type="text" id="tools-input" class="search-input" placeholder="Enter IP address..." aria-label="IP address" autocomplete="off" spellcheck="false">
             <button class="search-btn" id="tools-btn" onclick="runTools()">Run</button>
         </div>
         <div class="search-hint">
@@ -467,7 +474,7 @@
     <div class="tab-pane" id="tab-asn" data-ask-label="ASN lookup">
         <div class="search-box">
             <span class="search-icon">&#9671;</span>
-            <input type="text" id="asn-input" class="search-input" placeholder="Enter ASN e.g. AS15169 or 15169..." autocomplete="off" spellcheck="false">
+            <input type="text" id="asn-input" class="search-input" placeholder="Enter ASN e.g. AS15169 or 15169..." aria-label="ASN" autocomplete="off" spellcheck="false">
             <button class="search-btn" id="asn-btn" onclick="lookupASN()">Look Up</button>
         </div>
         <div class="search-hint">
@@ -482,7 +489,7 @@
     <div class="tab-pane" id="tab-whois" data-ask-label="WHOIS">
         <div class="search-box">
             <span class="search-icon">&#9432;</span>
-            <input type="text" id="whois-input" class="search-input" placeholder="Enter IP address, CIDR, or domain..." autocomplete="off" spellcheck="false">
+            <input type="text" id="whois-input" class="search-input" placeholder="Enter IP address, CIDR, or domain..." aria-label="IP address, CIDR, or domain" autocomplete="off" spellcheck="false">
             <button class="search-btn" id="whois-btn" onclick="lookupWHOIS()">Look Up</button>
         </div>
         <div class="search-hint">
@@ -499,7 +506,7 @@
     <div class="tab-pane" id="tab-bl" data-ask-label="Blacklist check">
         <div class="search-box">
             <span class="search-icon">&#9632;</span>
-            <input type="text" id="bl-input" class="search-input" placeholder="Enter IP address..." autocomplete="off" spellcheck="false">
+            <input type="text" id="bl-input" class="search-input" placeholder="Enter IP address..." aria-label="IP address" autocomplete="off" spellcheck="false">
             <button class="search-btn" id="bl-btn" onclick="checkBlacklist()">Check</button>
         </div>
         <div class="search-hint">
@@ -519,7 +526,7 @@
                 <span style="font-size:12px;color:var(--text-dim);font-family:'JetBrains Mono',monospace;" id="bulk-user-info"></span>
                 <button class="action-btn" onclick="bulkLogout()" style="font-size:11px;padding:4px 10px;">Sign Out</button>
             </div>
-            <textarea id="bulk-ips" style="width:100%;height:160px;background:var(--surface);border:1px solid var(--border2);border-radius:12px;padding:14px 16px;font-size:13px;font-family:'JetBrains Mono',monospace;color:var(--text);resize:vertical;outline:none;" placeholder="Paste IP addresses here — one per line, comma-separated, or raw log text&#10;&#10;Example:&#10;8.8.8.8&#10;1.1.1.1&#10;185.220.101.34"></textarea>
+            <textarea id="bulk-ips" aria-label="IP addresses to check" style="width:100%;height:160px;background:var(--surface);border:1px solid var(--border2);border-radius:12px;padding:14px 16px;font-size:13px;font-family:'JetBrains Mono',monospace;color:var(--text);resize:vertical;outline:none;" placeholder="Paste IP addresses here — one per line, comma-separated, or raw log text&#10;&#10;Example:&#10;8.8.8.8&#10;1.1.1.1&#10;185.220.101.34"></textarea>
             <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px;margin-bottom:16px;">
             <div style="font-size:12px;color:var(--text-faint);font-family:'JetBrains Mono',monospace;">
                 Up to 25 IPs per lookup &middot; <span id="bulk-count">0</span> IPs detected
@@ -536,8 +543,8 @@
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
                 <div style="font-size:13px;color:var(--text-dim);font-family:'JetBrains Mono',monospace;">&#128276; Monitored IPs</div>
                 <div style="display:flex;gap:6px;align-items:center;">
-                    <input type="text" id="monitor-ip-input" placeholder="IP to monitor..." style="background:var(--surface);border:1px solid var(--border2);border-radius:6px;padding:5px 10px;font-size:12px;font-family:'JetBrains Mono',monospace;color:var(--text);outline:none;width:160px;">
-                    <input type="text" id="monitor-label-input" placeholder="Label (optional)" style="background:var(--surface);border:1px solid var(--border2);border-radius:6px;padding:5px 10px;font-size:12px;font-family:'Inter',sans-serif;color:var(--text);outline:none;width:120px;">
+                    <input type="text" id="monitor-ip-input" placeholder="IP to monitor..." aria-label="IP to monitor" style="background:var(--surface);border:1px solid var(--border2);border-radius:6px;padding:5px 10px;font-size:12px;font-family:'JetBrains Mono',monospace;color:var(--text);outline:none;width:160px;">
+                    <input type="text" id="monitor-label-input" placeholder="Label (optional)" aria-label="Label (optional)" style="background:var(--surface);border:1px solid var(--border2);border-radius:6px;padding:5px 10px;font-size:12px;font-family:'Inter',sans-serif;color:var(--text);outline:none;width:120px;">
                     <button class="action-btn" onclick="addMonitorIP()" style="font-size:11px;padding:5px 10px;">Add</button>
                 </div>
             </div>
@@ -546,7 +553,7 @@
             <div style="margin-top:14px;padding:14px;background:var(--surface);border:1px solid var(--border);border-radius:10px;">
                 <div style="font-size:12px;color:var(--text-dim);font-family:'JetBrains Mono',monospace;margin-bottom:8px;">&#128279; Webhook / Slack Alerts</div>
                 <div style="display:flex;gap:6px;align-items:center;">
-                    <input type="text" id="webhook-url-input" placeholder="https://hooks.slack.com/... or any webhook URL" style="flex:1;background:var(--bg);border:1px solid var(--border2);border-radius:6px;padding:6px 10px;font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--text);outline:none;">
+                    <input type="text" id="webhook-url-input" placeholder="https://hooks.slack.com/... or any webhook URL" aria-label="Webhook URL" style="flex:1;background:var(--bg);border:1px solid var(--border2);border-radius:6px;padding:6px 10px;font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--text);outline:none;">
                     <button class="action-btn" onclick="saveWebhook()" style="font-size:11px;padding:5px 10px;">Save</button>
                     <button class="action-btn" onclick="testWebhook()" style="font-size:11px;padding:5px 10px;">Test</button>
                 </div>
@@ -557,7 +564,7 @@
 
     <!-- Email Headers Tab -->
     <div class="tab-pane" id="tab-headers">
-        <textarea id="headers-input" style="width:100%;height:200px;background:var(--surface);border:1px solid var(--border2);border-radius:12px;padding:14px 16px;font-size:12px;font-family:'JetBrains Mono',monospace;color:var(--text);resize:vertical;outline:none;margin-bottom:10px;" placeholder="Paste raw email headers here...&#10;&#10;Copy the full headers from your email client:&#10;  Gmail: Open email → ⋮ → Show original&#10;  Outlook: Open email → File → Properties → Internet Headers&#10;  Thunderbird: View → Headers → All"></textarea>
+        <textarea id="headers-input" aria-label="Email headers" style="width:100%;height:200px;background:var(--surface);border:1px solid var(--border2);border-radius:12px;padding:14px 16px;font-size:12px;font-family:'JetBrains Mono',monospace;color:var(--text);resize:vertical;outline:none;margin-bottom:10px;" placeholder="Paste raw email headers here...&#10;&#10;Copy the full headers from your email client:&#10;  Gmail: Open email → ⋮ → Show original&#10;  Outlook: Open email → File → Properties → Internet Headers&#10;  Thunderbird: View → Headers → All"></textarea>
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
             <div style="font-size:12px;color:var(--text-faint);font-family:'JetBrains Mono',monospace;">
                 Extracts IPs from Received: headers and checks each one.
@@ -574,7 +581,7 @@
     <!-- URL Check Tab -->
     <div class="tab-pane" id="tab-urlcheck" data-ask-label="URL check">
         <div class="search-box" style="margin-bottom:16px;">
-            <input type="text" id="url-input" class="search-input" placeholder="Paste a suspicious URL... e.g. https://example.com/login" style="flex:1;">
+            <input type="text" id="url-input" class="search-input" placeholder="Paste a suspicious URL... e.g. https://example.com/login" aria-label="URL to check" style="flex:1;">
             <button class="search-btn" id="url-btn" onclick="checkURL()">Check URL</button>
         </div>
         <div style="font-size:12px;color:var(--text-faint);font-family:'JetBrains Mono',monospace;margin-bottom:16px;">
@@ -587,7 +594,7 @@
     <!-- Email Sender Check Tab -->
     <div class="tab-pane" id="tab-emailcheck" data-ask-label="Sender check">
         <div class="search-box" style="margin-bottom:16px;">
-            <input type="text" id="email-input" class="search-input" placeholder="Enter an email address or domain... e.g. suspicious@example.com" style="flex:1;">
+            <input type="text" id="email-input" class="search-input" placeholder="Enter an email address or domain... e.g. suspicious@example.com" aria-label="Email address or domain" style="flex:1;">
             <button class="search-btn" id="email-btn" onclick="checkEmail()">Check Sender</button>
         </div>
         <div style="font-size:12px;color:var(--text-faint);font-family:'JetBrains Mono',monospace;margin-bottom:16px;">
@@ -610,7 +617,7 @@
         <p style="text-align:center;font-size:13px;color:var(--text-muted);margin-bottom:20px;line-height:1.5;">Enter your email to check up to 25 IPs at once. Free, no password needed.</p>
         <div class="search-box" style="margin-bottom:12px;">
             <span class="search-icon">@</span>
-            <input type="email" id="reg-email" class="search-input" placeholder="your@email.com" autocomplete="email" style="font-family:'Inter',sans-serif;">
+            <input type="email" id="reg-email" class="search-input" placeholder="your@email.com" aria-label="Email" autocomplete="email" style="font-family:'Inter',sans-serif;">
             <button class="search-btn" id="reg-btn" onclick="submitRegistration()">Sign Up</button>
         </div>
         <div id="reg-status" style="text-align:center;font-size:12px;font-family:'JetBrains Mono',monospace;min-height:20px;"></div>
@@ -623,23 +630,23 @@
     <h2>Tools</h2>
     <p class="sub">Everything you need to identify a network or check email reputation.</p>
     <div class="group"><h3>Network</h3><div class="grid">
-<a class="tool" href="/tools/ip-lookup/" data-tool="ip"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></div><b>IP Lookup</b><p>Location, ISP and network owner for any IP.</p></a>
-<a class="tool" href="/tools/webrtc-leak-test/" data-tool="webrtc"><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 0 1 14 0"/><path d="M8.5 12a3.5 3.5 0 0 1 7 0"/><circle cx="12" cy="16.5" r="1.2"/></svg></div><b>WebRTC Leak Test</b><p>See if your browser reveals a different public IP.</p></a>
-<a class="tool" href="/tools/vpn-check/" data-tool="vpn"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><b>VPN Check</b><p>Public address, DNS resolvers, and WebRTC together.</p></a>
-<a class="tool" href="/tools/dns-lookup/" data-tool="dns"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><b>DNS Lookup</b><p>A, MX, TXT, NS and CNAME records.</p></a>
-<a class="tool" href="/?tab=whois" data-tool="whois" onclick="return openTool(event, 'whois')"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div><b>WHOIS</b><p>Registration and ownership details.</p></a>
-<a class="tool" href="/tools/asn-lookup/" data-tool="asn"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="8.5" y="14" width="7" height="7"/><path d="M6.5 10v2h11v-2M12 12v2"/></svg></div><b>ASN Lookup</b><p>Who operates a network, e.g. AS15169.</p></a>
-<a class="tool" href="/?tab=tools" data-tool="tools" onclick="return openTool(event, 'tools')"><div class="ico"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/></svg></div><b>Net Tools</b><p>Ping, traceroute and port diagnostics.</p></a>
-<a class="tool" href="/tools/bulk-check/" data-tool="bulk"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18M7 3v18"/></svg></div><b>Bulk Check</b><p>Check up to 25 IPs at once — email only.</p></a>
+<a class="tool" href="/tools/ip-lookup/" data-tool="ip"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></div><b>IP Lookup</b><p>Location, ISP and network owner for any IP.</p></a>
+<a class="tool" href="/tools/webrtc-leak-test/" data-tool="webrtc"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12a7 7 0 0 1 14 0"/><path d="M8.5 12a3.5 3.5 0 0 1 7 0"/><circle cx="12" cy="16.5" r="1.2"/></svg></div><b>WebRTC Leak Test</b><p>See if your browser reveals a different public IP.</p></a>
+<a class="tool" href="/tools/vpn-check/" data-tool="vpn"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><b>VPN Check</b><p>Public address, DNS resolvers, and WebRTC together.</p></a>
+<a class="tool" href="/tools/dns-lookup/" data-tool="dns"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><b>DNS Lookup</b><p>A, MX, TXT, NS and CNAME records.</p></a>
+<a class="tool" href="/?tab=whois" data-tool="whois" onclick="return openTool(event, 'whois')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div><b>WHOIS</b><p>Registration and ownership details.</p></a>
+<a class="tool" href="/tools/asn-lookup/" data-tool="asn"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="8.5" y="14" width="7" height="7"/><path d="M6.5 10v2h11v-2M12 12v2"/></svg></div><b>ASN Lookup</b><p>Who operates a network, e.g. AS15169.</p></a>
+<a class="tool" href="/?tab=tools" data-tool="tools" onclick="return openTool(event, 'tools')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/></svg></div><b>Net Tools</b><p>Ping, traceroute and port diagnostics.</p></a>
+<a class="tool" href="/tools/bulk-check/" data-tool="bulk"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18M7 3v18"/></svg></div><b>Bulk Check</b><p>Check up to 25 IPs at once — email only.</p></a>
     </div></div>
     <div class="group"><h3>Email &amp; Threats</h3><div class="grid">
-<a class="tool" href="/tools/blacklist-check/" data-tool="bl"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/></svg></div><b>Blacklist Check</b><p>8 DNSBLs plus AbuseIPDB score.</p></a>
-<a class="tool" href="/tools/header-analyzer/" data-tool="headers"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div><b>Email Headers</b><p>Trace Received: hops and check each IP.</p></a>
-<a class="tool" href="/?tab=urlcheck" data-tool="urlcheck" onclick="return openTool(event, 'urlcheck')"><div class="ico"><svg viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></div><b>URL Check</b><p>Domain age, SSL, DNS and risk rating.</p></a>
-<a class="tool" href="/?tab=emailcheck" data-tool="emailcheck" onclick="return openTool(event, 'emailcheck')"><div class="ico"><svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></div><b>Sender Check</b><p>MX, SPF/DKIM/DMARC and mail server reputation.</p></a>
-<a class="tool" href="/dmarc.html"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></svg></div><b>DMARC Reports</b><p>Plain-English breakdown of aggregate reports.</p></a>
-<a class="tool" href="/tools/dmarc-report-viewer/"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 3h16v18H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><b>DMARC XML viewer</b><p>Read aggregate reports. XML, gz and zip, in the browser.</p></a>
-<a class="tool" href="/resources/live-threat-maps/"><div class="ico"><svg viewBox="0 0 24 24"><path d="M9 4l-6 2v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></div><b>Live threat maps</b><p>Watch real-time cyber attack maps from Radware, Check Point, Kaspersky, FortiGuard and Bitdefender.</p></a>
+<a class="tool" href="/tools/blacklist-check/" data-tool="bl"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/></svg></div><b>Blacklist Check</b><p>8 DNSBLs plus AbuseIPDB score.</p></a>
+<a class="tool" href="/tools/header-analyzer/" data-tool="headers"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div><b>Email Headers</b><p>Trace Received: hops and check each IP.</p></a>
+<a class="tool" href="/?tab=urlcheck" data-tool="urlcheck" onclick="return openTool(event, 'urlcheck')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></div><b>URL Check</b><p>Domain age, SSL, DNS and risk rating.</p></a>
+<a class="tool" href="/?tab=emailcheck" data-tool="emailcheck" onclick="return openTool(event, 'emailcheck')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></div><b>Sender Check</b><p>MX, SPF/DKIM/DMARC and mail server reputation.</p></a>
+<a class="tool" href="/dmarc.html"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></svg></div><b>DMARC Reports</b><p>Plain-English breakdown of aggregate reports.</p></a>
+<a class="tool" href="/tools/dmarc-report-viewer/"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 3h16v18H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><b>DMARC XML viewer</b><p>Read aggregate reports. XML, gz and zip, in the browser.</p></a>
+<a class="tool" href="/resources/live-threat-maps/"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4l-6 2v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></div><b>Live threat maps</b><p>Watch real-time cyber attack maps from Radware, Check Point, Kaspersky, FortiGuard and Bitdefender.</p></a>
     </div></div>
 </div></section>
 
@@ -778,6 +785,64 @@
 <script src="/indexed.js"></script>
 <script src="/share.js"></script>
 <script>
+function escHtml(s) {
+    return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function safeHref(url) {
+    var value = String(url == null ? '' : url).trim();
+    if (!value || /[\u0000-\u001f]/.test(value)) return '';
+    if (value.charAt(0) === '/' && value.charAt(1) !== '/' && value.charAt(1) !== '\\') return escHtml(value);
+    if (/^mailto:/i.test(value)) {
+        var mail = value.slice(value.indexOf(':') + 1).split('?')[0];
+        if (!/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(mail)) return '';
+        return escHtml('mailto:' + mail);
+    }
+    try {
+        var parsed = new URL(value, 'https://ignixip.com');
+        if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return '';
+        if (parsed.username || parsed.password) return '';
+        return escHtml(parsed.href);
+    } catch (e) {
+        return '';
+    }
+}
+function lookupAnchor(tab, value, label, attrs) {
+    return '<a href="#" data-lookup-tab="' + escHtml(tab) + '" data-lookup-val="' + escHtml(value) + '" onclick="setAndLookup(this.getAttribute(\'data-lookup-tab\'), this.getAttribute(\'data-lookup-val\'));return false;"' + (attrs || '') + '>' + escHtml(label == null ? value : label) + '</a>';
+}
+var leafletPromise = null;
+function ensureLeaflet() {
+    if (window.L && window.L.map) return Promise.resolve(window.L);
+    if (leafletPromise) return leafletPromise;
+    leafletPromise = new Promise(function(resolve, reject) {
+        var css = document.createElement('link');
+        css.rel = 'stylesheet';
+        css.href = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';
+        document.head.appendChild(css);
+        var script = document.createElement('script');
+        script.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
+        script.async = true;
+        script.onload = function() {
+            if (window.L && window.L.map) resolve(window.L);
+            else reject(new Error('Leaflet did not load'));
+        };
+        script.onerror = function() { reject(new Error('Leaflet did not load')); };
+        document.head.appendChild(script);
+    });
+    return leafletPromise.catch(function(err) {
+        leafletPromise = null;
+        throw err;
+    });
+}
+function showReflectedQuery(raw) {
+    var text = String(raw == null ? '' : raw);
+    var hero = document.getElementById('hero-input');
+    if (hero) hero.value = text;
+    var el = document.getElementById('hero-detect');
+    if (!el) return;
+    el.innerHTML = '<div class="error-card">Could not look up "' + escHtml(text) + '"</div>';
+}
 // ── DNSBL list (shared by IP Lookup risk score and Blacklist tab) ────────────
 var DNSBL_LISTS = [
     { name: 'Spamhaus ZEN',         host: 'zen.spamhaus.org' },
@@ -1207,7 +1272,7 @@ function lookupIP() {
                             if (dns6.Answer && dns6.Answer.length > 0) {
                                 doIPLookup(dns6.Answer[dns6.Answer.length - 1].data, query);
                             } else {
-                                ipResults.innerHTML = '<div class="error-card">Could not resolve "' + query + '" — domain not found</div>';
+                                ipResults.innerHTML = '<div class="error-card">Could not resolve "' + escHtml(query) + '" — domain not found</div>';
                                 ipBtn.disabled = false; ipBtn.textContent = 'Look Up';
                             }
                         });
@@ -1285,7 +1350,7 @@ function doIPLookup(ip, originalDomain) {
         .then(function(r) { return r.json(); })
         .then(function(d) {
             if (d.error) {
-                ipResults.innerHTML = '<div class="error-card">Could not look up "' + ip + '" — ' + (d.error.message || 'invalid IP') + '</div>' + shareBarHtml('ip', ip);
+                ipResults.innerHTML = '<div class="error-card">Could not look up "' + escHtml(ip) + '" — ' + escHtml(d.error && d.error.message || 'invalid IP') + '</div>' + shareBarHtml('ip', ip);
             } else {
                 d.originalDomain = originalDomain;
                 Promise.all([vpnPromise, rdapPromise, abusePromise, dnsblPromise, ptrPromise, geoPromise]).then(function(extra) {
@@ -1301,11 +1366,6 @@ function doIPLookup(ip, originalDomain) {
 }
 
 // ── Risk Score Calculation ───────────────────────────────────────────────────
-function escHtml(s) {
-    return String(s == null ? '' : s)
-        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
-
 function lookupVerdict(d, orgName, asn, isHosting, vpnData, abuseData, dnsblResults) {
     var owner = (orgName && orgName !== '—') ? orgName : ((d.org && d.org !== '—') ? d.org : 'Unknown network');
     var placeBits = [];
@@ -1461,7 +1521,7 @@ function renderRiskPanel(risk, ip) {
     var html = '<div class="' + panelClass + '">';
     // SVG gauge
     html += '<div class="risk-gauge">';
-    html += '<svg viewBox="0 0 90 90"><circle class="risk-gauge-bg" cx="45" cy="45" r="38"/>';
+    html += '<svg viewBox="0 0 90 90" aria-hidden="true" focusable="false"><circle class="risk-gauge-bg" cx="45" cy="45" r="38"/>';
     html += '<circle class="risk-gauge-fill" cx="45" cy="45" r="38" stroke="' + risk.color + '" stroke-dasharray="' + circumference + '" stroke-dashoffset="' + offset + '"/></svg>';
     html += '<div class="risk-gauge-score" style="color:' + risk.color + ';">' + risk.score + '</div>';
     html += '</div>';
@@ -1471,12 +1531,12 @@ function renderRiskPanel(risk, ip) {
     html += '<div class="risk-factors">';
     for (var i = 0; i < risk.factors.length; i++) {
         var f = risk.factors[i];
-        html += '<span class="risk-factor risk-factor-' + f.level + '">' + f.label + '</span>';
+        html += '<span class="risk-factor risk-factor-' + escHtml(f.level) + '">' + escHtml(f.label) + '</span>';
     }
     html += '</div>';
     // CTA for medium/high/critical
     if (risk.score >= 16) {
-        html += '<div class="risk-cta">Seeing this IP on your network? <a href="https://ignix.co.uk" target="_blank">Get 24/7 AI-powered monitoring \u2192</a></div>';
+        html += '<div class="risk-cta">Seeing this IP on your network? <a href="https://ignix.co.uk" target="_blank" rel="noopener noreferrer">Get 24/7 AI-powered monitoring \u2192</a></div>';
     }
     html += '</div></div>';
     return html;
@@ -1678,9 +1738,9 @@ function renderIPResults(d, vpnData, rdapData, abuseData, dnsblResults, ptrData,
 
     // Action bar
     html += '<div class="action-bar fade-in">';
-    html += '<button class="action-btn" onclick="copyReport()"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Copy Report</button>';
-    html += '<button class="action-btn" onclick="exportJSON()"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Export JSON</button>';
-    html += '<button class="action-btn" onclick="generateAbuseReport()"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Report Abuse</button>';
+    html += '<button class="action-btn" onclick="copyReport()"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Copy Report</button>';
+    html += '<button class="action-btn" onclick="exportJSON()"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Export JSON</button>';
+    html += '<button class="action-btn" onclick="generateAbuseReport()"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Report Abuse</button>';
     var ptrText = (ptrData && ptrData.ptr) ? (ptrData.ptr + (ptrData.confirmed ? ' (forward-confirmed)' : ' (no forward match)')) : 'No PTR record';
     var ipRows = [
         { label: 'IP', value: ip },
@@ -1703,7 +1763,7 @@ function renderIPResults(d, vpnData, rdapData, abuseData, dnsblResults, ptrData,
     var ipSummary = findingSummary('IP lookup: ' + ip, ipRows, 'ip', d.originalDomain || ip);
     html += window.ignixShare ? window.ignixShare.actionButtons(window.ignixShare.absolute(window.ignixShare.homepageQuery('ip', d.originalDomain || ip))) : '';
     html += window.ignixShare ? window.ignixShare.summaryButton(ipSummary) : '';
-    html += '<button class="action-btn" onclick="showReportForm(\'' + ip + '\')"><svg viewBox="0 0 24 24"><path d="M12 9v2m0 4h.01M5.07 19H19a2.12 2.12 0 001.83-3.19L13.83 4.65a2.12 2.12 0 00-3.66 0L3.24 15.81A2.12 2.12 0 005.07 19z"/></svg>Report IP</button>';
+    html += '<button class="action-btn" data-report-ip="' + escHtml(ip) + '" onclick="showReportForm(this.getAttribute(\'data-report-ip\'))"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 9v2m0 4h.01M5.07 19H19a2.12 2.12 0 001.83-3.19L13.83 4.65a2.12 2.12 0 00-3.66 0L3.24 15.81A2.12 2.12 0 005.07 19z"/></svg>Report IP</button>';
     html += '</div>';
 
     // Community reports section
@@ -1714,7 +1774,7 @@ function renderIPResults(d, vpnData, rdapData, abuseData, dnsblResults, ptrData,
 
     // IP header
     html += '<div class="ip-header fade-in">' +
-            '<div class="ip-address-display">' + (d.originalDomain ? '<span style="font-size:13px;color:var(--text-dim);display:block;margin-bottom:2px;font-family:JetBrains Mono,monospace;">' + d.originalDomain + ' \u2192</span>' : '') + ip + '</div>' +
+            '<div class="ip-address-display">' + (d.originalDomain ? '<span style="font-size:13px;color:var(--text-dim);display:block;margin-bottom:2px;font-family:JetBrains Mono,monospace;">' + escHtml(d.originalDomain) + ' \u2192</span>' : '') + escHtml(ip) + '</div>' +
             '<div class="ip-tags"><span class="tag ' + (isHosting ? 'tag-hosting' : 'tag-residential') + '">' + (isHosting ? 'Hosting / DC' : 'Residential / Business') + '</span>' +
             '<span class="tag" style="background:rgba(167,139,250,0.12);color:var(--purple);border:1px solid rgba(167,139,250,0.25);">' + (isIPv6(ip) ? 'IPv6' : 'IPv4') + '</span></div>' +
         '</div>';
@@ -1729,27 +1789,27 @@ function renderIPResults(d, vpnData, rdapData, abuseData, dnsblResults, ptrData,
 
     // Location card
     html += '<div class="result-card"><div class="card-title">Location</div>' +
-        '<div class="data-row"><span class="data-key">Country</span><span class="data-val">' + flag + countryLabel + '</span></div>' +
-        '<div class="data-row"><span class="data-key">Region</span><span class="data-val muted">' + (d.region || '—') + '</span></div>' +
-        '<div class="data-row"><span class="data-key">City</span><span class="data-val muted">' + (d.city || '—') + '</span></div>' +
-        '<div class="data-row"><span class="data-key">Postcode</span><span class="data-val muted">' + (d.postal || '—') + '</span></div>' +
-        '<div class="data-row"><span class="data-key">Coordinates</span><span class="data-val muted" style="font-size:11px;">' + coords + '</span></div>' +
-        '<div class="data-row"><span class="data-key">Timezone</span><span class="data-val muted">' + (d.timezone || '—') + '</span></div>' +
+        '<div class="data-row"><span class="data-key">Country</span><span class="data-val">' + flag + escHtml(countryLabel) + '</span></div>' +
+        '<div class="data-row"><span class="data-key">Region</span><span class="data-val muted">' + escHtml(d.region || '—') + '</span></div>' +
+        '<div class="data-row"><span class="data-key">City</span><span class="data-val muted">' + escHtml(d.city || '—') + '</span></div>' +
+        '<div class="data-row"><span class="data-key">Postcode</span><span class="data-val muted">' + escHtml(d.postal || '—') + '</span></div>' +
+        '<div class="data-row"><span class="data-key">Coordinates</span><span class="data-val muted" style="font-size:11px;">' + escHtml(coords) + '</span></div>' +
+        '<div class="data-row"><span class="data-key">Timezone</span><span class="data-val muted">' + escHtml(d.timezone || '—') + '</span></div>' +
     '</div>';
 
     // Network card
     html += '<div class="result-card"><div class="card-title">Network</div>' +
-        '<div class="data-row"><span class="data-key">ASN</span><span class="data-val"><a href="#" onclick="setAndLookup(\'asn\',\'' + asn + '\');return false;" style="color:var(--blue-bright);text-decoration:none;">' + asn + '</a></span></div>' +
-        (rdapData && rdapData.cidr0_cidrs && rdapData.cidr0_cidrs.length > 0 ? '<div class="data-row"><span class="data-key">Prefix</span><span class="data-val muted">' + rdapData.cidr0_cidrs[0].v4prefix + '/' + rdapData.cidr0_cidrs[0].length + '</span></div>' : '') +
-        '<div class="data-row"><span class="data-key">Organisation</span><span class="data-val muted" style="font-size:11px;">' + orgName + '</span></div>' +
-        '<div class="data-row"><span class="data-key">ISP / Org</span><span class="data-val muted" style="font-size:11px;">' + org + '</span></div>' +
-        '<div class="data-row"><span class="data-key">Hostname</span><span class="data-val muted" style="font-size:11px;">' + (d.hostname || '—') + '</span></div>' +
+        '<div class="data-row"><span class="data-key">ASN</span><span class="data-val">' + lookupAnchor('asn', asn, asn, ' style="color:var(--blue-bright);text-decoration:none;"') + '</span></div>' +
+        (rdapData && rdapData.cidr0_cidrs && rdapData.cidr0_cidrs.length > 0 ? '<div class="data-row"><span class="data-key">Prefix</span><span class="data-val muted">' + escHtml(rdapData.cidr0_cidrs[0].v4prefix + '/' + rdapData.cidr0_cidrs[0].length) + '</span></div>' : '') +
+        '<div class="data-row"><span class="data-key">Organisation</span><span class="data-val muted" style="font-size:11px;">' + escHtml(orgName) + '</span></div>' +
+        '<div class="data-row"><span class="data-key">ISP / Org</span><span class="data-val muted" style="font-size:11px;">' + escHtml(org) + '</span></div>' +
+        '<div class="data-row"><span class="data-key">Hostname</span><span class="data-val muted" style="font-size:11px;">' + escHtml(d.hostname || '—') + '</span></div>' +
         (ptrData && ptrData.ptr ?
-            '<div class="data-row"><span class="data-key">Reverse DNS</span><span class="data-val muted" style="font-size:11px;">' + ptrData.ptr +
+            '<div class="data-row"><span class="data-key">Reverse DNS</span><span class="data-val muted" style="font-size:11px;">' + escHtml(ptrData.ptr) +
             (ptrData.confirmed ? ' <span style="color:var(--green);font-size:10px;">&#10003; FCrDNS</span>' : ' <span style="color:var(--amber);font-size:10px;">&#9888; no forward match</span>') +
             '</span></div>' :
             '<div class="data-row"><span class="data-key">Reverse DNS</span><span class="data-val muted" style="font-size:11px;">No PTR record</span></div>') +
-        (abuseEmail !== '—' ? '<div class="data-row"><span class="data-key">Abuse Contact</span><span class="data-val blue" style="font-size:11px;"><a href="mailto:' + abuseEmail + '" style="color:var(--blue-bright);text-decoration:none;">' + abuseEmail + '</a></span></div>' : '') +
+        (abuseEmail !== '—' && safeHref('mailto:' + abuseEmail) ? '<div class="data-row"><span class="data-key">Abuse Contact</span><span class="data-val blue" style="font-size:11px;"><a href="' + safeHref('mailto:' + abuseEmail) + '" style="color:var(--blue-bright);text-decoration:none;">' + escHtml(abuseEmail) + '</a></span></div>' : '') +
     '</div>';
 
     // Threat Intelligence card (VPN/Proxy/Tor)
@@ -1775,7 +1835,7 @@ function renderIPResults(d, vpnData, rdapData, abuseData, dnsblResults, ptrData,
             '<div class="data-row"><span class="data-key">Risk Level</span><span class="data-val ' + abuseColor + '">' + abuseLabel + '</span></div>' +
             '<div class="data-row"><span class="data-key">Reports</span><span class="data-val">' + (ad.totalReports || 0) + '</span></div>' +
             '<div class="data-row"><span class="data-key">Last Reported</span><span class="data-val muted">' + lastReported + '</span></div>' +
-            '<div class="data-row"><span class="data-key">Usage Type</span><span class="data-val muted">' + (ad.usageType || '—') + '</span></div>' +
+            '<div class="data-row"><span class="data-key">Usage Type</span><span class="data-val muted">' + escHtml(ad.usageType || '—') + '</span></div>' +
         '</div>';
     }
 
@@ -1786,9 +1846,9 @@ function renderIPResults(d, vpnData, rdapData, abuseData, dnsblResults, ptrData,
             '<div class="data-row"><span class="data-key">Checked</span><span class="data-val muted">' + scoredLists.length + ' DNSBLs</span></div>' +
             '<div class="data-row"><span class="data-key">Spamhaus</span><span class="data-val amber" title="' + SPAMHAUS_SKIP_TIP + '">Not checked</span></div>';
         if (listedCount > 0) {
-            html += '<div class="data-row"><span class="data-key">Listed On</span><span class="data-val red" style="font-size:11px;text-align:right;">' + listedNames.join(', ') + '</span></div>';
+            html += '<div class="data-row"><span class="data-key">Listed On</span><span class="data-val red" style="font-size:11px;text-align:right;">' + escHtml(listedNames.join(', ')) + '</span></div>';
         }
-        html += '<div class="data-row"><span class="data-key">Full Check</span><span class="data-val"><a href="#" onclick="setAndLookup(\'bl\',\'' + ip + '\');return false;" style="color:var(--blue-bright);text-decoration:none;font-size:11px;">Detailed blacklist check \u2192</a></span></div>';
+        html += '<div class="data-row"><span class="data-key">Full Check</span><span class="data-val">' + lookupAnchor('bl', ip, 'Detailed blacklist check \u2192', ' style="color:var(--blue-bright);text-decoration:none;font-size:11px;"') + '</span></div>';
         html += '</div>';
     }
 
@@ -1847,9 +1907,9 @@ function renderIPResults(d, vpnData, rdapData, abuseData, dnsblResults, ptrData,
     if (hasCoords) {
         var mapCity = (geoData && geoData.city) || d.city;
         var mapCountry = countryLabel || d.country;
-        setTimeout(function() {
+        ensureLeaflet().then(function(L) {
             var mapEl = document.getElementById('ip-map');
-            if (mapEl && mapEl._leaflet_id) return;
+            if (!mapEl || mapEl._leaflet_id) return;
             var map = L.map('ip-map', { zoomControl: true, scrollWheelZoom: false, dragging: true, attributionControl: true }).setView([mapLat, mapLng], 10);
             L.tileLayer('https://basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}{r}.png?key=cb1_4vue_1_44937e0c66057b97742bc2db', {
                 attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
@@ -1857,8 +1917,11 @@ function renderIPResults(d, vpnData, rdapData, abuseData, dnsblResults, ptrData,
                 maxNativeZoom: 18
             }).addTo(map);
             var marker = L.circleMarker([mapLat, mapLng], { radius: 8, fillColor: '#3b82f6', color: '#1d4ed8', weight: 2, opacity: 1, fillOpacity: 0.8 }).addTo(map);
-            marker.bindPopup('<span style="font-family:JetBrains Mono,monospace;font-size:12px;">' + ip + '<br>' + [mapCity, mapCountry].filter(Boolean).join(', ') + '</span>');
-        }, 100);
+            marker.bindPopup('<span style="font-family:JetBrains Mono,monospace;font-size:12px;">' + escHtml(ip) + '<br>' + escHtml([mapCity, mapCountry].filter(Boolean).join(', ')) + '</span>');
+        }).catch(function() {
+            var mapEl = document.getElementById('ip-map');
+            if (mapEl) mapEl.innerHTML = '<div class="dns-empty" style="padding:16px;">Map unavailable</div>';
+        });
     }
 }
 
@@ -2014,7 +2077,7 @@ function renderDNSResults(domain, results) {
             });
         }
     });
-    var html = '<div class="ip-header fade-in"><div class="ip-address-display">' + domain + '</div></div>' + shareBarHtml('dns', domain, findingSummary('DNS lookup: ' + domain, summaryRows, 'dns', domain));
+    var html = '<div class="ip-header fade-in"><div class="ip-address-display">' + escHtml(domain) + '</div></div>' + shareBarHtml('dns', domain, findingSummary('DNS lookup: ' + domain, summaryRows, 'dns', domain));
     var hasAny = false;
     results.forEach(function(r) {
         if (!r.data || !r.data.Answer || r.data.Answer.length === 0) return;
@@ -2023,12 +2086,12 @@ function renderDNSResults(domain, results) {
         r.data.Answer.forEach(function(rec) {
             var data = rec.data;
             if (r.type === 'TXT') data = data.replace(/^"|"$/g, '');
-            html += '<div class="dns-record"><span class="dns-type-badge dns-' + r.type + '">' + r.type + '</span><span class="dns-record-data">' + data + '</span><span class="dns-ttl">TTL ' + rec.TTL + 's</span></div>';
+            html += '<div class="dns-record"><span class="dns-type-badge dns-' + escHtml(r.type) + '">' + escHtml(r.type) + '</span><span class="dns-record-data">' + escHtml(data) + '</span><span class="dns-ttl">TTL ' + escHtml(rec.TTL) + 's</span></div>';
         });
         html += '</div>';
     });
     if (!hasAny) {
-        html += '<div class="error-card">No DNS records found for "' + domain + '"</div>';
+        html += '<div class="error-card">No DNS records found for "' + escHtml(domain) + '"</div>';
     }
     dnsResults.innerHTML = html;
     setWatchSlot('dns-watch', domain);
@@ -2059,8 +2122,8 @@ function renderCerts(domain, certs) {
         html += '<div class="dns-record" style="flex-wrap:wrap;gap:6px;">' +
             '<span class="dns-type-badge dns-A" style="background:rgba(167,139,250,0.15);color:#a78bfa;min-width:32px;">SSL</span>' +
             '<span class="dns-record-data" style="flex:1;min-width:200px;">' +
-                '<span style="color:var(--text);">' + name + '</span>' +
-                '<span style="color:var(--text-faint);margin-left:8px;font-size:11px;">' + issuer + '</span>' +
+                '<span style="color:var(--text);">' + escHtml(name) + '</span>' +
+                '<span style="color:var(--text-faint);margin-left:8px;font-size:11px;">' + escHtml(issuer) + '</span>' +
             '</span>' +
             '<span class="dns-ttl" style="color:' + (expired ? 'var(--red)' : 'var(--green)') + ';">' + from + ' → ' + to + '</span>' +
         '</div>';
@@ -2115,8 +2178,8 @@ function renderBlacklistResults(ip, results, abuseData) {
             '<div class="data-row"><span class="data-key">Risk Level</span><span class="data-val" style="color:' + scoreColor + ';">' + scoreLabel + '</span></div>' +
             '<div class="data-row"><span class="data-key">Total Reports</span><span class="data-val">' + (d.totalReports || 0) + '</span></div>' +
             '<div class="data-row"><span class="data-key">Last Reported</span><span class="data-val muted">' + lastReported + '</span></div>' +
-            '<div class="data-row"><span class="data-key">ISP</span><span class="data-val muted" style="font-size:11px;">' + (d.isp || '—') + '</span></div>' +
-            '<div class="data-row"><span class="data-key">Usage Type</span><span class="data-val muted">' + (d.usageType || '—') + '</span></div>' +
+            '<div class="data-row"><span class="data-key">ISP</span><span class="data-val muted" style="font-size:11px;">' + escHtml(d.isp || '—') + '</span></div>' +
+            '<div class="data-row"><span class="data-key">Usage Type</span><span class="data-val muted">' + escHtml(d.usageType || '—') + '</span></div>' +
         '</div>';
     }
 
@@ -2129,7 +2192,7 @@ function renderBlacklistResults(ip, results, abuseData) {
     var errors = results.filter(function(r) { return r.status === 'error'; }).length;
     var listColor = listed > 0 ? 'var(--red)' : 'var(--green)';
     var html = abuseHtml + '<div class="ip-header fade-in">' +
-        '<div class="ip-address-display">' + ip + '</div>' +
+        '<div class="ip-address-display">' + escHtml(ip) + '</div>' +
         '<div class="ip-tags"><span class="tag" style="' + (listed > 0 ? 'background:rgba(248,113,113,0.12);color:var(--red);border:1px solid rgba(248,113,113,0.25)' : 'background:rgba(74,222,128,0.12);color:var(--green);border:1px solid rgba(74,222,128,0.25)') + '">' + (listed > 0 ? listed + ' LISTED' : 'CLEAN') + '</span></div>' +
     '</div>' + shareBarHtml('bl', ip, findingSummary('Blacklist check: ' + ip, blSummaryRows, 'bl', ip));
     html += '<div class="bl-summary fade-in">' +
@@ -2141,7 +2204,7 @@ function renderBlacklistResults(ip, results, abuseData) {
     results.forEach(function(r) {
         html += '<div class="bl-row"' + (r.skipped ? ' title="' + SPAMHAUS_SKIP_TIP + '"' : '') + '>' +
             '<div class="bl-dot bl-dot-' + (r.skipped ? 'error' : r.status) + '"></div>' +
-            '<span class="bl-name">' + r.name + '</span>' +
+            '<span class="bl-name">' + escHtml(r.name) + '</span>' +
             '<span class="' + (r.listed ? 'bl-status-listed' : 'bl-status-clean') + '"' + (r.skipped ? ' title="' + SPAMHAUS_SKIP_TIP + '"' : '') + '>' + (r.listed ? 'LISTED' : (r.skipped || r.status === 'error' || r.unavailable) ? 'Not checked' : 'clean') + '</span>' +
         '</div>';
     });
@@ -2225,7 +2288,7 @@ function lookupWHOIS() {
             whoisBtn.textContent = 'Look Up';
         })
         .catch(function(err) {
-            whoisResults.innerHTML = '<div class="error-card">WHOIS lookup failed - ' + (err.message || 'please check input and try again') + '</div>';
+            whoisResults.innerHTML = '<div class="error-card">WHOIS lookup failed - ' + escHtml(err.message || 'please check input and try again') + '</div>';
             whoisBtn.disabled = false;
             whoisBtn.textContent = 'Look Up';
         });
@@ -2235,15 +2298,16 @@ function renderWHOISDomain(query, f, raw) {
     function row(label, value, opts) {
         opts = opts || {};
         if (!value || (Array.isArray(value) && value.length === 0)) value = '-';
-        if (Array.isArray(value)) value = value.join('<br>');
+        if (Array.isArray(value)) value = value.map(function(v) { return escHtml(v); }).join('<br>');
+        else value = escHtml(value);
         var cls = opts.muted ? 'muted' : (opts.color || '');
-        return '<div class="data-row"><span class="data-key">' + label + '</span><span class="data-val ' + cls + '">' + value + '</span></div>';
+        return '<div class="data-row"><span class="data-key">' + escHtml(label) + '</span><span class="data-val ' + escHtml(cls) + '">' + value + '</span></div>';
     }
     var redactionNote = '';
     if (!f.registrant && !f.admin_email && !f.registrant_country) {
         redactionNote = '<div style="font-size:12px;color:var(--text-dim);padding:10px 14px;background:rgba(251,191,36,0.06);border:1px solid rgba(251,191,36,0.18);border-radius:8px;margin-top:14px;">Registrant contact details are not shown. Most domain registrars redact this under GDPR and similar privacy regulations - this is normal, not an error.</div>';
     }
-    var rawEsc = raw ? raw.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') : '';
+    var rawEsc = raw ? escHtml(raw) : '';
     var whoisDomainSummary = findingSummary('WHOIS: ' + query, [
         { label: 'Domain', value: query },
         { label: 'Registrar', value: f.registrar || '' },
@@ -2252,7 +2316,7 @@ function renderWHOISDomain(query, f, raw) {
         { label: 'Name servers', value: (f.name_servers || []).slice(0, 4).join(', ') }
     ], 'whois', query);
     whoisResults.innerHTML =
-        '<div class="ip-header fade-in"><div class="ip-address-display">' + query + '<span style="font-size:13px;color:var(--text-dim);margin-left:12px;font-family:JetBrains Mono,monospace;">domain</span></div></div>' +
+        '<div class="ip-header fade-in"><div class="ip-address-display">' + escHtml(query) + '<span style="font-size:13px;color:var(--text-dim);margin-left:12px;font-family:JetBrains Mono,monospace;">domain</span></div></div>' +
         shareBarHtml('whois', query, whoisDomainSummary) +
         '<div class="results-grid fade-in">' +
             '<div class="result-card"><div class="card-title">Registration</div>' +
@@ -2270,7 +2334,7 @@ function renderWHOISDomain(query, f, raw) {
             '</div>' +
             '<div class="result-card" style="grid-column: 1 / -1;"><div class="card-title">Name Servers</div>' +
                 (f.name_servers && f.name_servers.length ?
-                    f.name_servers.map(function(ns){ return '<div class="data-row"><span class="data-val blue" style="font-family:JetBrains Mono,monospace;">' + ns + '</span></div>'; }).join('') :
+                    f.name_servers.map(function(ns){ return '<div class="data-row"><span class="data-val blue" style="font-family:JetBrains Mono,monospace;">' + escHtml(ns) + '</span></div>'; }).join('') :
                     '<div class="data-row"><span class="data-val muted">-</span></div>') +
             '</div>' +
         '</div>' +
@@ -2340,26 +2404,26 @@ function renderWHOIS(query, d) {
         { label: 'Abuse', value: abuseEmail !== '—' ? abuseEmail : '' }
     ], 'whois', query);
     whoisResults.innerHTML =
-        '<div class="ip-header fade-in"><div class="ip-address-display">' + query + '<span style="font-size:13px;color:var(--text-dim);margin-left:12px;font-family:JetBrains Mono,monospace;">' + name + '</span></div></div>' +
+        '<div class="ip-header fade-in"><div class="ip-address-display">' + escHtml(query) + '<span style="font-size:13px;color:var(--text-dim);margin-left:12px;font-family:JetBrains Mono,monospace;">' + escHtml(name) + '</span></div></div>' +
         shareBarHtml('whois', query, whoisIpSummary) +
         '<div class="results-grid fade-in">' +
             '<div class="result-card"><div class="card-title">Network</div>' +
-                '<div class="data-row"><span class="data-key">Name</span><span class="data-val">' + name + '</span></div>' +
-                '<div class="data-row"><span class="data-key">CIDR</span><span class="data-val blue">' + cidr + '</span></div>' +
-                '<div class="data-row"><span class="data-key">Range</span><span class="data-val muted" style="font-size:11px;">' + network + '</span></div>' +
-                '<div class="data-row"><span class="data-key">Type</span><span class="data-val muted">' + type + '</span></div>' +
-                '<div class="data-row"><span class="data-key">Status</span><span class="data-val green">' + status + '</span></div>' +
-                '<div class="data-row"><span class="data-key">Registry</span><span class="data-val muted">' + registry + '</span></div>' +
+                '<div class="data-row"><span class="data-key">Name</span><span class="data-val">' + escHtml(name) + '</span></div>' +
+                '<div class="data-row"><span class="data-key">CIDR</span><span class="data-val blue">' + escHtml(cidr) + '</span></div>' +
+                '<div class="data-row"><span class="data-key">Range</span><span class="data-val muted" style="font-size:11px;">' + escHtml(network) + '</span></div>' +
+                '<div class="data-row"><span class="data-key">Type</span><span class="data-val muted">' + escHtml(type) + '</span></div>' +
+                '<div class="data-row"><span class="data-key">Status</span><span class="data-val green">' + escHtml(status) + '</span></div>' +
+                '<div class="data-row"><span class="data-key">Registry</span><span class="data-val muted">' + escHtml(registry) + '</span></div>' +
             '</div>' +
             '<div class="result-card"><div class="card-title">Registrant</div>' +
-                '<div class="data-row"><span class="data-key">Organisation</span><span class="data-val">' + registrantName + '</span></div>' +
-                '<div class="data-row"><span class="data-key">Address</span><span class="data-val muted" style="font-size:11px;text-align:right;white-space:pre-line;">' + registrantAddr.replace(/\n/g, ', ') + '</span></div>' +
-                '<div class="data-row"><span class="data-key">Registered</span><span class="data-val muted">' + registered + '</span></div>' +
-                '<div class="data-row"><span class="data-key">Last Changed</span><span class="data-val muted">' + lastChanged + '</span></div>' +
+                '<div class="data-row"><span class="data-key">Organisation</span><span class="data-val">' + escHtml(registrantName) + '</span></div>' +
+                '<div class="data-row"><span class="data-key">Address</span><span class="data-val muted" style="font-size:11px;text-align:right;white-space:pre-line;">' + escHtml(String(registrantAddr).replace(/\n/g, ', ')) + '</span></div>' +
+                '<div class="data-row"><span class="data-key">Registered</span><span class="data-val muted">' + escHtml(registered) + '</span></div>' +
+                '<div class="data-row"><span class="data-key">Last Changed</span><span class="data-val muted">' + escHtml(lastChanged) + '</span></div>' +
             '</div>' +
             '<div class="result-card"><div class="card-title">Abuse Contact</div>' +
-                '<div class="data-row"><span class="data-key">Email</span><span class="data-val blue" style="font-size:11px;">' + (abuseEmail !== '—' ? '<a href="mailto:' + abuseEmail + '" style="color:var(--blue-bright);text-decoration:none;">' + abuseEmail + '</a>' : '—') + '</span></div>' +
-                '<div class="data-row"><span class="data-key">Phone</span><span class="data-val muted">' + abusePhone + '</span></div>' +
+                '<div class="data-row"><span class="data-key">Email</span><span class="data-val blue" style="font-size:11px;">' + (abuseEmail !== '—' && safeHref('mailto:' + abuseEmail) ? '<a href="' + safeHref('mailto:' + abuseEmail) + '" style="color:var(--blue-bright);text-decoration:none;">' + escHtml(abuseEmail) + '</a>' : escHtml(abuseEmail || '—')) + '</span></div>' +
+                '<div class="data-row"><span class="data-key">Phone</span><span class="data-val muted">' + escHtml(abusePhone) + '</span></div>' +
             '</div>' +
         '</div>';
 }
@@ -2416,7 +2480,7 @@ function renderTools(ip, ping, scan) {
         var openPorts = (scan.ports || []).map(function(p) { return p.port + '/' + p.service; });
         toolRows.push({ label: 'Open ports', value: openPorts.length ? openPorts.join(', ') : 'none' });
     }
-    var html = '<div class="ip-header fade-in"><div class="ip-address-display">' + ip + '</div></div>' + shareBarHtml('tools', ip, findingSummary('Network tools: ' + ip, toolRows, 'tools', ip));
+    var html = '<div class="ip-header fade-in"><div class="ip-address-display">' + escHtml(ip) + '</div></div>' + shareBarHtml('tools', ip, findingSummary('Network tools: ' + ip, toolRows, 'tools', ip));
     html += '<div class="results-grid fade-in">';
 
     if (ping) {
@@ -2450,8 +2514,8 @@ function renderTools(ip, ping, scan) {
         for (var i = 0; i < scan.ports.length; i++) {
             var p = scan.ports[i];
             html += '<div class="dns-record">';
-            html += '<span class="dns-type-badge dns-A" style="min-width:48px;">' + p.port + '</span>';
-            html += '<span class="dns-record-data"><span style="color:var(--text);">' + p.service + '</span></span>';
+            html += '<span class="dns-type-badge dns-A" style="min-width:48px;">' + escHtml(p.port) + '</span>';
+            html += '<span class="dns-record-data"><span style="color:var(--text);">' + escHtml(p.service) + '</span></span>';
             html += '<span class="dns-ttl" style="color:var(--amber);">open</span>';
             html += '</div>';
         }
@@ -2475,7 +2539,7 @@ function appendTraceroute(ip, trace) {
     var el = document.getElementById('traceroute-section');
     if (!el) return;
     if (!trace || trace.error) {
-        el.innerHTML = '<div class="card-title">Traceroute</div><div class="dns-empty">' + (trace && trace.error ? trace.error : 'Traceroute failed') + '</div>';
+        el.innerHTML = '<div class="card-title">Traceroute</div><div class="dns-empty">' + escHtml(trace && trace.error ? trace.error : 'Traceroute failed') + '</div>';
         return;
     }
     var html = '<div class="card-title">Traceroute</div>';
@@ -2489,7 +2553,7 @@ function appendTraceroute(ip, trace) {
             if (h.ip === '*') {
                 html += '<span class="dns-record-data" style="color:var(--text-faint);">* * *</span>';
             } else {
-                var hostDisplay = h.host !== h.ip ? h.host + ' <span style="color:var(--text-faint);">(' + h.ip + ')</span>' : h.ip;
+                var hostDisplay = h.host !== h.ip ? escHtml(h.host) + ' <span style="color:var(--text-faint);">(' + escHtml(h.ip) + ')</span>' : escHtml(h.ip);
                 html += '<span class="dns-record-data" style="color:' + hopColor + ';">' + hostDisplay + '</span>';
             }
             html += '<span class="dns-ttl" style="color:' + (h.rtt !== null && h.rtt > 100 ? 'var(--amber)' : 'var(--text-dim)') + ';">' + rttText + '</span>';
@@ -2559,20 +2623,22 @@ function renderASN(asn, rdap, prefixText) {
         { label: 'Organisation', value: orgName },
         { label: 'Prefixes', value: prefixes.length + ' announced' }
     ], 'asn', asn);
-    var html = '<div class="ip-header fade-in"><div class="ip-address-display">' + asn;
-    html += '<span style="font-size:13px;color:var(--text-dim);margin-left:12px;font-family:JetBrains Mono,monospace;">' + name + '</span></div></div>' + shareBarHtml('asn', asn, asnSummary);
+    var html = '<div class="ip-header fade-in"><div class="ip-address-display">' + escHtml(asn);
+    html += '<span style="font-size:13px;color:var(--text-dim);margin-left:12px;font-family:JetBrains Mono,monospace;">' + escHtml(name) + '</span></div></div>' + shareBarHtml('asn', asn, asnSummary);
     html += '<div class="results-grid fade-in">';
     html += '<div class="result-card"><div class="card-title">ASN Details</div>';
-    html += '<div class="data-row"><span class="data-key">ASN</span><span class="data-val blue">' + asn + '</span></div>';
-    html += '<div class="data-row"><span class="data-key">Name</span><span class="data-val">' + name + '</span></div>';
-    html += '<div class="data-row"><span class="data-key">Organisation</span><span class="data-val">' + orgName + '</span></div>';
-    html += '<div class="data-row"><span class="data-key">Registry</span><span class="data-val muted">' + registry + '</span></div>';
-    html += '<div class="data-row"><span class="data-key">Registered</span><span class="data-val muted">' + registered + '</span></div>';
-    html += '<div class="data-row"><span class="data-key">Status</span><span class="data-val green">' + status + '</span></div>';
+    html += '<div class="data-row"><span class="data-key">ASN</span><span class="data-val blue">' + escHtml(asn) + '</span></div>';
+    html += '<div class="data-row"><span class="data-key">Name</span><span class="data-val">' + escHtml(name) + '</span></div>';
+    html += '<div class="data-row"><span class="data-key">Organisation</span><span class="data-val">' + escHtml(orgName) + '</span></div>';
+    html += '<div class="data-row"><span class="data-key">Registry</span><span class="data-val muted">' + escHtml(registry) + '</span></div>';
+    html += '<div class="data-row"><span class="data-key">Registered</span><span class="data-val muted">' + escHtml(registered) + '</span></div>';
+    html += '<div class="data-row"><span class="data-key">Status</span><span class="data-val green">' + escHtml(status) + '</span></div>';
     html += '</div>';
     html += '<div class="result-card"><div class="card-title">Abuse Contact</div>';
     if (abuseEmail) {
-        html += '<div class="data-row"><span class="data-key">Email</span><span class="data-val blue" style="font-size:11px;"><a href="mailto:' + abuseEmail + '" style="color:var(--blue-bright);text-decoration:none;">' + abuseEmail + '</a></span></div>';
+        var abuseHref = safeHref('mailto:' + abuseEmail);
+        if (abuseHref) html += '<div class="data-row"><span class="data-key">Email</span><span class="data-val blue" style="font-size:11px;"><a href="' + abuseHref + '" style="color:var(--blue-bright);text-decoration:none;">' + escHtml(abuseEmail) + '</a></span></div>';
+        else html += '<div class="data-row"><span class="data-key">Email</span><span class="data-val blue" style="font-size:11px;">' + escHtml(abuseEmail) + '</span></div>';
     }
     html += '<div class="data-row"><span class="data-key">Prefixes</span><span class="data-val">' + prefixes.length + ' announced</span></div>';
     html += '</div></div>';
@@ -2580,7 +2646,7 @@ function renderASN(asn, rdap, prefixText) {
         html += '<div class="dns-section fade-in" style="margin-top:10px;"><div class="card-title">Announced Prefixes (' + prefixes.length + ')</div>';
         var show = prefixes.slice(0, 50);
         for (var j = 0; j < show.length; j++) {
-            html += '<div class="dns-record"><span class="dns-type-badge dns-NS" style="min-width:48px;">IPv4</span><span class="dns-record-data">' + show[j] + '</span></div>';
+            html += '<div class="dns-record"><span class="dns-type-badge dns-NS" style="min-width:48px;">IPv4</span><span class="dns-record-data">' + escHtml(show[j]) + '</span></div>';
         }
         if (prefixes.length > 50) {
             html += '<div class="dns-empty" style="padding:8px 0;">... and ' + (prefixes.length - 50) + ' more</div>';
@@ -2674,7 +2740,7 @@ function submitRegistration() {
     .then(function(r) { return r.json(); })
     .then(function(d) {
         if (d.error) {
-            document.getElementById('reg-status').innerHTML = '<span style="color:var(--red);">' + d.error + '</span>';
+            document.getElementById('reg-status').innerHTML = '<span style="color:var(--red);">' + escHtml(d.error) + '</span>';
         } else if (d.status === 'already_verified') {
             // Already verified — log them in directly
             setBulkToken(d.token);
@@ -2683,7 +2749,10 @@ function submitRegistration() {
             showToast('Welcome back!');
         } else if (d.dev_verify_url) {
             // Dev mode — no email sending
-            document.getElementById('reg-status').innerHTML = '<span style="color:var(--amber);">Dev mode: <a href="' + d.dev_verify_url + '" target="_blank" style="color:var(--blue-bright);">Click to verify</a></span>';
+            var verifyHref = safeHref(d.dev_verify_url);
+            document.getElementById('reg-status').innerHTML = verifyHref
+                ? '<span style="color:var(--amber);">Dev mode: <a href="' + verifyHref + '" target="_blank" rel="noopener noreferrer" style="color:var(--blue-bright);">Click to verify</a></span>'
+                : '<span style="color:var(--amber);">Dev mode: verification link was not a valid http(s) URL</span>';
         } else {
             document.getElementById('reg-status').innerHTML = '<span style="color:var(--green);">&#10003; Check your inbox — click the link to verify</span>';
         }
@@ -2771,7 +2840,7 @@ function runBulkLookup() {
         }
         if (r.status === 429) {
             return r.json().then(function(d) {
-                document.getElementById('bulk-results').innerHTML = '<div class="error-card">' + (d.error || 'Rate limit exceeded') + '</div>';
+                document.getElementById('bulk-results').innerHTML = '<div class="error-card">' + escHtml(d.error || 'Rate limit exceeded') + '</div>';
                 throw new Error('ratelimit');
             });
         }
@@ -2820,8 +2889,8 @@ function renderBulkResults(data) {
 
     // Action bar
     html += '<div class="action-bar fade-in">';
-    html += '<button class="action-btn" onclick="exportBulkCSV()"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Export CSV</button>';
-    html += '<button class="action-btn" onclick="exportBulkJSON()"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Export JSON</button>';
+    html += '<button class="action-btn" onclick="exportBulkCSV()"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Export CSV</button>';
+    html += '<button class="action-btn" onclick="exportBulkJSON()"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Export JSON</button>';
     if (window.ignixShare && window.ignixShare.summaryButton) {
         var bulkRows = results.map(function(r) {
             var bl = r.blacklist_count > 0 ? (r.blacklist_count + ' listed') : 'clean';
@@ -2861,7 +2930,7 @@ function renderBulkResults(data) {
 
     // CTA
     if (highCount > 0 || medCount > 0) {
-        html += '<div style="text-align:center;margin-top:16px;font-size:12px;color:var(--text-faint);">Seeing suspicious IPs on your network? <a href="https://ignix.co.uk" target="_blank" style="color:var(--blue-bright);text-decoration:none;">Get 24/7 AI-powered monitoring \u2192</a></div>';
+        html += '<div style="text-align:center;margin-top:16px;font-size:12px;color:var(--text-faint);">Seeing suspicious IPs on your network? <a href="https://ignix.co.uk" target="_blank" rel="noopener noreferrer" style="color:var(--blue-bright);text-decoration:none;">Get 24/7 AI-powered monitoring \u2192</a></div>';
     }
 
     document.getElementById('bulk-results').innerHTML = html;
@@ -2875,11 +2944,11 @@ function buildBulkRow(r) {
     var blClass = r.blacklist_count > 0 ? 'style="color:var(--red);"' : '';
     var typeText = r.is_hosting ? 'Hosting' : 'Residential';
     return '<tr>' +
-        '<td><a class="ip-link" onclick="setAndLookup(\'ip\',\'' + r.ip + '\')">' + r.ip + '</a></td>' +
-        '<td class="' + riskClass + '">' + r.risk_label + '</td>' +
-        '<td class="' + riskClass + '">' + r.risk_score + '</td>' +
-        '<td>' + (r.country || '—') + '</td>' +
-        '<td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;" title="' + (r.org || '') + '">' + org + '</td>' +
+        '<td>' + lookupAnchor('ip', r.ip, r.ip, ' class="ip-link"') + '</td>' +
+        '<td class="' + riskClass + '">' + escHtml(r.risk_label) + '</td>' +
+        '<td class="' + riskClass + '">' + escHtml(r.risk_score) + '</td>' +
+        '<td>' + escHtml(r.country || '—') + '</td>' +
+        '<td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;" title="' + escHtml(r.org || '') + '">' + escHtml(org) + '</td>' +
         '<td ' + blClass + '>' + blText + '</td>' +
         '<td>' + typeText + '</td>' +
     '</tr>';
@@ -2975,15 +3044,15 @@ function loadIPHistory(ip) {
                 var barColor = t.risk_score >= 40 ? 'var(--red)' : t.risk_score >= 16 ? 'var(--amber)' : 'var(--green)';
                 var barWidth = Math.max(4, Math.min(20, Math.floor(300 / d.timeline.length)));
                 var dateLabel = t.date.substring(5); // MM-DD
-                html += '<div style="display:flex;flex-direction:column;align-items:center;flex:1;max-width:' + barWidth + 'px;" title="' + t.date + ': Risk ' + t.risk_score + ' (' + t.risk_label + ') — ' + t.lookups + ' lookups">';
+                html += '<div style="display:flex;flex-direction:column;align-items:center;flex:1;max-width:' + barWidth + 'px;" title="' + escHtml(t.date + ': Risk ' + t.risk_score + ' (' + t.risk_label + ') — ' + t.lookups + ' lookups') + '">';
                 html += '<div style="width:100%;height:' + h + 'px;background:' + barColor + ';border-radius:2px 2px 0 0;min-width:4px;opacity:0.8;"></div>';
                 html += '</div>';
             }
             html += '</div>';
             // Date labels — show first and last
             html += '<div style="display:flex;justify-content:space-between;margin-top:4px;">';
-            html += '<span style="font-size:9px;color:var(--text-faint);font-family:JetBrains Mono,monospace;">' + d.timeline[0].date + '</span>';
-            html += '<span style="font-size:9px;color:var(--text-faint);font-family:JetBrains Mono,monospace;">' + d.timeline[d.timeline.length - 1].date + '</span>';
+            html += '<span style="font-size:9px;color:var(--text-faint);font-family:JetBrains Mono,monospace;">' + escHtml(d.timeline[0].date) + '</span>';
+            html += '<span style="font-size:9px;color:var(--text-faint);font-family:JetBrains Mono,monospace;">' + escHtml(d.timeline[d.timeline.length - 1].date) + '</span>';
             html += '</div>';
             html += '</div>';
 
@@ -3014,7 +3083,7 @@ function loadCommunityReports(ip) {
             html += '<div class="card-title" style="color:var(--amber);">Community Reports (' + d.total_reports + ')</div>';
             for (var i = 0; i < d.categories.length; i++) {
                 var cat = d.categories[i];
-                html += '<span class="risk-factor risk-factor-red" style="margin-right:6px;">' + (catLabels[cat.category] || cat.category) + ' (' + cat.count + ')</span>';
+                html += '<span class="risk-factor risk-factor-red" style="margin-right:6px;">' + escHtml(catLabels[cat.category] || cat.category) + ' (' + escHtml(cat.count) + ')</span>';
             }
             if (d.recent && d.recent.length > 0) {
                 html += '<div style="margin-top:10px;">';
@@ -3022,8 +3091,8 @@ function loadCommunityReports(ip) {
                     var r = d.recent[j];
                     var date = new Date(r.date + 'Z').toLocaleDateString('en-GB', {day:'numeric',month:'short',year:'numeric'});
                     html += '<div style="font-size:11px;color:var(--text-faint);padding:3px 0;border-top:1px solid var(--border);">';
-                    html += '<span style="color:var(--text-muted);">' + (catLabels[r.category] || r.category) + '</span>';
-                    if (r.comment) html += ' — ' + r.comment;
+                    html += '<span style="color:var(--text-muted);">' + escHtml(catLabels[r.category] || r.category) + '</span>';
+                    if (r.comment) html += ' — ' + escHtml(r.comment);
                     html += ' <span style="color:var(--text-faint);">(' + date + ')</span>';
                     html += '</div>';
                 }
@@ -3049,16 +3118,16 @@ function showReportForm(ip) {
         {val:'other', label:'Other'}
     ];
     var html = '<div id="report-form-container" class="result-card fade-in" style="margin-top:8px;border-color:var(--amber);">';
-    html += '<div class="card-title" style="color:var(--amber);">Report ' + ip + '</div>';
+    html += '<div class="card-title" style="color:var(--amber);">Report ' + escHtml(ip) + '</div>';
     html += '<div style="margin-bottom:10px;font-size:12px;color:var(--text-muted);">Help the community by reporting malicious activity from this IP.</div>';
     html += '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">';
     for (var i = 0; i < catLabels.length; i++) {
         html += '<button class="filter-btn" onclick="selectReportCat(this,\'' + catLabels[i].val + '\')" data-cat="' + catLabels[i].val + '" style="padding:5px 12px;border-radius:6px;border:1px solid var(--border2);background:transparent;color:var(--text-dim);font-size:11px;cursor:pointer;">' + catLabels[i].label + '</button>';
     }
     html += '</div>';
-    html += '<input type="text" id="report-comment" placeholder="Optional: brief description of what you observed" style="width:100%;padding:8px 12px;border-radius:6px;border:1px solid var(--border2);background:var(--surface);color:var(--text);font-size:12px;outline:none;margin-bottom:10px;">';
+    html += '<input type="text" id="report-comment" aria-label="Report comment" placeholder="Optional: brief description of what you observed" style="width:100%;padding:8px 12px;border-radius:6px;border:1px solid var(--border2);background:var(--surface);color:var(--text);font-size:12px;outline:none;margin-bottom:10px;">';
     html += '<div style="display:flex;gap:8px;align-items:center;">';
-    html += '<button class="action-btn" onclick="submitReport(\'' + ip + '\')" style="background:var(--amber);color:var(--bg);font-weight:600;">Submit Report</button>';
+    html += '<button class="action-btn" data-report-ip="' + escHtml(ip) + '" onclick="submitReport(this.getAttribute(\'data-report-ip\'))" style="background:var(--amber);color:var(--bg);font-weight:600;">Submit Report</button>';
     html += '<button class="action-btn" onclick="document.getElementById(\'report-form-container\').remove()">Cancel</button>';
     html += '<span id="report-status" style="font-size:11px;color:var(--text-faint);"></span>';
     html += '</div></div>';
@@ -3221,12 +3290,12 @@ function renderMonitorList(ips, limit) {
         html += '<div class="dns-record" style="align-items:center;">';
         html += '<div class="bl-dot" style="background:' + statusColor + ';"></div>';
         html += '<span style="flex:1;min-width:0;">';
-        html += '<a class="ip-link" onclick="setAndLookup(\'ip\',\'' + m.ip + '\')" style="color:var(--blue-bright);cursor:pointer;text-decoration:none;font-size:12px;">' + m.ip + '</a>';
-        if (m.label) html += ' <span style="color:var(--text-faint);font-size:11px;">' + m.label + '</span>';
+        html += lookupAnchor('ip', m.ip, m.ip, ' class="ip-link" style="color:var(--blue-bright);cursor:pointer;text-decoration:none;font-size:12px;"');
+        if (m.label) html += ' <span style="color:var(--text-faint);font-size:11px;">' + escHtml(m.label) + '</span>';
         html += '</span>';
         html += '<span style="color:' + blColor + ';font-size:11px;font-family:JetBrains Mono,monospace;margin-right:10px;">' + blText + '</span>';
         html += '<span style="color:var(--text-faint);font-size:10px;font-family:JetBrains Mono,monospace;margin-right:10px;">' + checked + '</span>';
-        html += '<button class="action-btn" onclick="removeMonitorIP(\'' + m.ip + '\')" style="font-size:10px;padding:2px 6px;color:var(--red);">&times;</button>';
+        html += '<button class="action-btn" data-ip="' + escHtml(m.ip) + '" onclick="removeMonitorIP(this.getAttribute(\'data-ip\'))" style="font-size:10px;padding:2px 6px;color:var(--red);">&times;</button>';
         html += '</div>';
     }
     html += '</div>';
@@ -3413,9 +3482,9 @@ function analyseHeaders() {
     // Auth results
     if (spfMatch || dkimMatch || dmarcMatch) {
         var authHtml = '';
-        if (spfMatch) { var spfOk = spfMatch[1].toLowerCase() === 'pass'; authHtml += '<span class="risk-factor risk-factor-' + (spfOk ? 'green' : 'red') + '">SPF ' + spfMatch[1] + '</span> '; }
-        if (dkimMatch) { var dkimOk = dkimMatch[1].toLowerCase() === 'pass'; authHtml += '<span class="risk-factor risk-factor-' + (dkimOk ? 'green' : 'red') + '">DKIM ' + dkimMatch[1] + '</span> '; }
-        if (dmarcMatch) { var dmarcOk = dmarcMatch[1].toLowerCase() === 'pass'; authHtml += '<span class="risk-factor risk-factor-' + (dmarcOk ? 'green' : 'red') + '">DMARC ' + dmarcMatch[1] + '</span> '; }
+        if (spfMatch) { var spfOk = spfMatch[1].toLowerCase() === 'pass'; authHtml += '<span class="risk-factor risk-factor-' + (spfOk ? 'green' : 'red') + '">SPF ' + escHtml(spfMatch[1]) + '</span> '; }
+        if (dkimMatch) { var dkimOk = dkimMatch[1].toLowerCase() === 'pass'; authHtml += '<span class="risk-factor risk-factor-' + (dkimOk ? 'green' : 'red') + '">DKIM ' + escHtml(dkimMatch[1]) + '</span> '; }
+        if (dmarcMatch) { var dmarcOk = dmarcMatch[1].toLowerCase() === 'pass'; authHtml += '<span class="risk-factor risk-factor-' + (dmarcOk ? 'green' : 'red') + '">DMARC ' + escHtml(dmarcMatch[1]) + '</span> '; }
         html += '<div class="data-row"><span class="data-key">Auth</span><span class="data-val">' + authHtml + '</span></div>';
     }
     html += '<div class="data-row"><span class="data-key">Hops</span><span class="data-val">' + hops.length + ' servers</span></div>';
@@ -3430,12 +3499,12 @@ function analyseHeaders() {
         html += '<div class="dns-record" style="flex-wrap:wrap;gap:6px;">';
         html += '<span class="dns-type-badge dns-NS" style="min-width:28px;font-size:10px;">' + h.hop + '</span>';
         html += '<span class="dns-record-data" style="flex:1;min-width:200px;">';
-        if (h.from) html += '<span style="color:var(--text);">' + h.from + '</span> ';
+        if (h.from) html += '<span style="color:var(--text);">' + escHtml(h.from) + '</span> ';
         if (h.mainIp) {
-            html += '<a class="ip-link" onclick="setAndLookup(\'ip\',\'' + h.mainIp + '\')" style="color:var(--blue-bright);cursor:pointer;text-decoration:none;font-size:11px;">' + h.mainIp + '</a> ';
+            html += lookupAnchor('ip', h.mainIp, h.mainIp, ' class="ip-link" style="color:var(--blue-bright);cursor:pointer;text-decoration:none;font-size:11px;"') + ' ';
         }
-        if (h.by) html += '<span style="color:var(--text-faint);font-size:11px;">→ ' + h.by + '</span>';
-        if (isPrivate && h.ips.length > 0) html += ' <span style="color:var(--text-faint);font-size:10px;">(internal: ' + h.ips[0] + ')</span>';
+        if (h.by) html += '<span style="color:var(--text-faint);font-size:11px;">→ ' + escHtml(h.by) + '</span>';
+        if (isPrivate && h.ips.length > 0) html += ' <span style="color:var(--text-faint);font-size:10px;">(internal: ' + escHtml(h.ips[0]) + ')</span>';
         html += '</span>';
         // Placeholder for risk badge — will be filled by lookups
         html += '<span class="header-hop-risk" id="hop-risk-' + i + '" style="font-size:10px;"></span>';
@@ -3505,11 +3574,11 @@ function analyseHeaders() {
             ipResultsHtml += '<div class="dns-record" style="flex-wrap:wrap;gap:6px;">';
             ipResultsHtml += '<span class="dns-type-badge ' + (lr.is_hosting ? 'dns-TXT' : 'dns-A') + '" style="min-width:32px;font-size:10px;">' + (lr.is_hosting ? 'DC' : 'ISP') + '</span>';
             ipResultsHtml += '<span class="dns-record-data" style="flex:1;min-width:200px;">';
-            ipResultsHtml += '<a class="ip-link" onclick="setAndLookup(\'ip\',\'' + lr.ip + '\')" style="color:var(--blue-bright);cursor:pointer;text-decoration:none;">' + lr.ip + '</a> ';
-            ipResultsHtml += '<span style="color:var(--text-faint);font-size:11px;">' + flag + lr.org + '</span>';
-            if (lr.hostname) ipResultsHtml += '<br><span style="color:var(--text-faint);font-size:10px;">' + lr.hostname + '</span>';
+            ipResultsHtml += lookupAnchor('ip', lr.ip, lr.ip, ' class="ip-link" style="color:var(--blue-bright);cursor:pointer;text-decoration:none;"') + ' ';
+            ipResultsHtml += '<span style="color:var(--text-faint);font-size:11px;">' + flag + escHtml(lr.org) + '</span>';
+            if (lr.hostname) ipResultsHtml += '<br><span style="color:var(--text-faint);font-size:10px;">' + escHtml(lr.hostname) + '</span>';
             ipResultsHtml += '</span>';
-            ipResultsHtml += '<span class="dns-ttl"><a onclick="setAndLookup(\'ip\',\'' + lr.ip + '\')" style="color:var(--blue-bright);text-decoration:none;font-size:10px;cursor:pointer;">Full report →</a></span>';
+            ipResultsHtml += '<span class="dns-ttl">' + lookupAnchor('ip', lr.ip, 'Full report →', ' style="color:var(--blue-bright);text-decoration:none;font-size:10px;cursor:pointer;"') + '</span>';
             ipResultsHtml += '</div>';
 
             // Update hop risk badges
@@ -3517,7 +3586,7 @@ function analyseHeaders() {
                 for (var hi = 0; hi < hopIpMap[lr.ip].length; hi++) {
                     var badge = document.getElementById('hop-risk-' + hopIpMap[lr.ip][hi]);
                     if (badge) {
-                        badge.innerHTML = '<span class="risk-factor risk-factor-' + (lr.is_hosting ? 'blue' : 'green') + '">' + flag + lr.country + '</span>';
+                        badge.innerHTML = '<span class="risk-factor risk-factor-' + (lr.is_hosting ? 'blue' : 'green') + '">' + flag + escHtml(lr.country) + '</span>';
                     }
                 }
             }
@@ -3529,10 +3598,6 @@ function analyseHeaders() {
 
         document.getElementById('header-ip-results').innerHTML = ipResultsHtml;
     });
-}
-
-function escHtml(str) {
-    return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
 // ── URL Check ────────────────────────────────────────────────────────────────
@@ -3652,14 +3717,14 @@ function checkURL() {
 
         // Render results
         // URL header
-        html += '<div class="ip-header fade-in"><div class="ip-address-display" style="font-size:16px;word-break:break-all;">' + url.replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</div>';
-        html += '<div class="ip-tags"><span class="tag" style="background:rgba(59,130,246,0.12);color:var(--blue-bright);border:1px solid rgba(59,130,246,0.25);">' + domain + '</span></div></div>';
+        html += '<div class="ip-header fade-in"><div class="ip-address-display" style="font-size:16px;word-break:break-all;">' + escHtml(url) + '</div>';
+        html += '<div class="ip-tags"><span class="tag" style="background:rgba(59,130,246,0.12);color:var(--blue-bright);border:1px solid rgba(59,130,246,0.25);">' + escHtml(domain) + '</span></div></div>';
 
         // Risk card
         html += '<div class="result-card fade-in" style="border-color:' + riskColor + '30;"><div class="card-title" style="color:' + riskColor + ';">URL Assessment: ' + riskLabel + '</div>';
         if (risks.length > 0) {
             for (var r = 0; r < risks.length; r++) {
-                html += '<div style="margin-bottom:4px;"><span class="risk-factor risk-factor-' + risks[r].level + '">' + risks[r].text + '</span></div>';
+                html += '<div style="margin-bottom:4px;"><span class="risk-factor risk-factor-' + escHtml(risks[r].level) + '">' + escHtml(risks[r].text) + '</span></div>';
             }
         } else {
             html += '<div style="color:var(--green);font-size:13px;">No significant risk indicators detected.</div>';
@@ -3671,14 +3736,14 @@ function checkURL() {
 
         // Domain info
         html += '<div class="result-card"><div class="card-title">Domain</div>';
-        html += '<div class="data-row"><span class="data-key">Domain</span><span class="data-val">' + domain + '</span></div>';
+        html += '<div class="data-row"><span class="data-key">Domain</span><span class="data-val">' + escHtml(domain) + '</span></div>';
         if (regDate) {
             var regDisplay = new Date(regDate).toLocaleDateString('en-GB', {day:'numeric',month:'short',year:'numeric'});
             html += '<div class="data-row"><span class="data-key">Registered</span><span class="data-val ' + (score >= 30 ? 'red' : 'muted') + '">' + regDisplay + '</span></div>';
         }
         if (domainAge) html += '<div class="data-row"><span class="data-key">Age</span><span class="data-val green">' + domainAge + '</span></div>';
         if (hasNS && ns.Answer) {
-            html += '<div class="data-row"><span class="data-key">Nameservers</span><span class="data-val muted" style="font-size:11px;">' + ns.Answer.slice(0,2).map(function(n) { return n.data.replace(/\.$/,''); }).join(', ') + '</span></div>';
+            html += '<div class="data-row"><span class="data-key">Nameservers</span><span class="data-val muted" style="font-size:11px;">' + escHtml(ns.Answer.slice(0,2).map(function(n) { return String(n.data || '').replace(/\.$/,''); }).join(', ')) + '</span></div>';
         }
         // Registrar
         if (rdap && rdap.entities) {
@@ -3686,7 +3751,7 @@ function checkURL() {
                 if (rdap.entities[e].roles && rdap.entities[e].roles.indexOf('registrar') >= 0) {
                     var registrar = rdap.entities[e].vcardArray ? '' : (rdap.entities[e].handle || '');
                     if (rdap.entities[e].publicIds) registrar = rdap.entities[e].publicIds[0].identifier || registrar;
-                    if (registrar) html += '<div class="data-row"><span class="data-key">Registrar</span><span class="data-val muted" style="font-size:11px;">' + registrar + '</span></div>';
+                    if (registrar) html += '<div class="data-row"><span class="data-key">Registrar</span><span class="data-val muted" style="font-size:11px;">' + escHtml(registrar) + '</span></div>';
                 }
             }
         }
@@ -3695,12 +3760,12 @@ function checkURL() {
         // DNS resolution
         html += '<div class="result-card"><div class="card-title">DNS</div>';
         if (resolvedIP) {
-            html += '<div class="data-row"><span class="data-key">Resolves To</span><span class="data-val"><a onclick="setAndLookup(\'ip\',\'' + resolvedIP + '\')" style="color:var(--blue-bright);cursor:pointer;text-decoration:none;">' + resolvedIP + '</a></span></div>';
+            html += '<div class="data-row"><span class="data-key">Resolves To</span><span class="data-val">' + lookupAnchor('ip', resolvedIP, resolvedIP, ' style="color:var(--blue-bright);cursor:pointer;text-decoration:none;"') + '</span></div>';
         } else {
             html += '<div class="data-row"><span class="data-key">Resolves To</span><span class="data-val red">Does not resolve</span></div>';
         }
         if (aaaa && aaaa.Answer && aaaa.Answer.length > 0) {
-            html += '<div class="data-row"><span class="data-key">IPv6</span><span class="data-val muted" style="font-size:11px;">' + aaaa.Answer[0].data + '</span></div>';
+            html += '<div class="data-row"><span class="data-key">IPv6</span><span class="data-val muted" style="font-size:11px;">' + escHtml(aaaa.Answer[0].data) + '</span></div>';
         }
         if (hasMX) {
             html += '<div class="data-row"><span class="data-key">Mail Servers</span><span class="data-val green">Yes (' + mx.Answer.length + ')</span></div>';
@@ -3714,7 +3779,7 @@ function checkURL() {
 
         // IP lookup link
         if (resolvedIP) {
-            html += '<div style="margin-top:10px;text-align:center;"><a onclick="setAndLookup(\'ip\',\'' + resolvedIP + '\')" style="color:var(--blue-bright);cursor:pointer;text-decoration:none;font-size:13px;font-family:JetBrains Mono,monospace;">Full IP report for ' + resolvedIP + ' →</a></div>';
+            html += '<div style="margin-top:10px;text-align:center;">' + lookupAnchor('ip', resolvedIP, 'Full IP report for ' + resolvedIP + ' →', ' style="color:var(--blue-bright);cursor:pointer;text-decoration:none;font-size:13px;font-family:JetBrains Mono,monospace;"') + '</div>';
         }
 
         html += shareBarHtml('urlcheck', url, findingSummary('URL check: ' + domain, [
@@ -3727,10 +3792,10 @@ function checkURL() {
         ], 'urlcheck', url));
         // Report button
         html += '<div style="margin-top:12px;display:flex;gap:8px;align-items:center;">';
-        html += '<button class="action-btn" onclick="showDomainReportForm(\'' + domain + '\', \'url\')"><svg viewBox="0 0 24 24" style="width:14px;height:14px;"><path d="M12 9v2m0 4h.01M5.07 19H19a2.12 2.12 0 001.83-3.19L13.83 4.65a2.12 2.12 0 00-3.66 0L3.24 15.81A2.12 2.12 0 005.07 19z"/></svg> Report this URL</button>';
+        html += '<button type="button" class="action-btn" data-domain="' + escHtml(domain) + '" data-check-type="url" onclick="showDomainReportForm(this.getAttribute(\'data-domain\'), this.getAttribute(\'data-check-type\'))"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width:14px;height:14px;"><path d="M12 9v2m0 4h.01M5.07 19H19a2.12 2.12 0 001.83-3.19L13.83 4.65a2.12 2.12 0 00-3.66 0L3.24 15.81A2.12 2.12 0 005.07 19z"/></svg> Report this URL</button>';
         html += '</div>';
-        html += '<div id="domain-report-form"></div>';
-        html += '<div id="domain-reports"></div>';
+        html += '<div class="domain-report-form"></div>';
+        html += '<div class="domain-reports"></div>';
 
         results.innerHTML = html;
         setWatchSlot('url-watch', domain);
@@ -3745,7 +3810,7 @@ function checkURL() {
         } catch(e) {}
 
         // Load community reports
-        loadDomainReports(domain);
+        loadDomainReports(domain, 'url');
 
         btn.disabled = false; btn.textContent = 'Check URL';
     });
@@ -3882,14 +3947,14 @@ function checkEmail() {
         else { var riskLabel = 'Looks Legitimate'; var riskColor = 'var(--green)'; }
 
         // Render
-        html += '<div class="ip-header fade-in"><div class="ip-address-display" style="font-size:18px;">' + (email || domain) + '</div>';
-        html += '<div class="ip-tags"><span class="tag" style="background:rgba(59,130,246,0.12);color:var(--blue-bright);border:1px solid rgba(59,130,246,0.25);">' + domain + '</span></div></div>';
+        html += '<div class="ip-header fade-in"><div class="ip-address-display" style="font-size:18px;">' + escHtml(email || domain) + '</div>';
+        html += '<div class="ip-tags"><span class="tag" style="background:rgba(59,130,246,0.12);color:var(--blue-bright);border:1px solid rgba(59,130,246,0.25);">' + escHtml(domain) + '</span></div></div>';
 
         // Assessment
         html += '<div class="result-card fade-in" style="border-color:' + riskColor + '30;"><div class="card-title" style="color:' + riskColor + ';">Sender Assessment: ' + riskLabel + '</div>';
         if (risks.length > 0) {
             for (var r = 0; r < risks.length; r++) {
-                html += '<div style="margin-bottom:4px;"><span class="risk-factor risk-factor-' + risks[r].level + '">' + risks[r].text + '</span></div>';
+                html += '<div style="margin-bottom:4px;"><span class="risk-factor risk-factor-' + escHtml(risks[r].level) + '">' + escHtml(risks[r].text) + '</span></div>';
             }
         } else {
             html += '<div style="color:var(--green);font-size:13px;">Domain has proper email authentication and appears legitimate.</div>';
@@ -3901,11 +3966,11 @@ function checkEmail() {
         // Email authentication
         html += '<div class="result-card"><div class="card-title">Email Authentication</div>';
         html += '<div class="data-row"><span class="data-key">SPF</span><span class="data-val ' + (hasSPF ? 'green' : 'red') + '">' + (hasSPF ? 'Configured' : 'Not Found') + '</span></div>';
-        html += '<div class="data-row"><span class="data-key">DKIM</span><span class="data-val ' + (hasDKIM ? 'green' : 'amber') + '">' + (hasDKIM ? 'Found (selector: ' + dkim.selector + ')' : 'Not detected') + '</span></div>';
+        html += '<div class="data-row"><span class="data-key">DKIM</span><span class="data-val ' + (hasDKIM ? 'green' : 'amber') + '">' + (hasDKIM ? 'Found (selector: ' + escHtml(dkim.selector) + ')' : 'Not detected') + '</span></div>';
         html += '<div class="data-row"><span class="data-key">DMARC</span><span class="data-val ' + (hasDMARC ? 'green' : 'red') + '">' + (hasDMARC ? 'Configured' : 'Not Found') + '</span></div>';
         if (hasMX) {
             var mxServers = mx.Answer.sort(function(a, b) { return (a.data || '').localeCompare(b.data || ''); });
-            html += '<div class="data-row"><span class="data-key">Mail Servers</span><span class="data-val muted" style="font-size:11px;">' + mxServers.slice(0,3).map(function(m) { return m.data.replace(/\.$/,''); }).join('<br>') + '</span></div>';
+            html += '<div class="data-row"><span class="data-key">Mail Servers</span><span class="data-val muted" style="font-size:11px;">' + mxServers.slice(0,3).map(function(m) { return escHtml(String(m.data || '').replace(/\.$/,'')); }).join('<br>') + '</span></div>';
         } else {
             html += '<div class="data-row"><span class="data-key">Mail Servers</span><span class="data-val red">None — cannot receive email</span></div>';
         }
@@ -3913,17 +3978,17 @@ function checkEmail() {
 
         // Domain info
         html += '<div class="result-card"><div class="card-title">Domain Info</div>';
-        html += '<div class="data-row"><span class="data-key">Domain</span><span class="data-val">' + domain + '</span></div>';
+        html += '<div class="data-row"><span class="data-key">Domain</span><span class="data-val">' + escHtml(domain) + '</span></div>';
         if (regDate) {
             var regDisplay = new Date(regDate).toLocaleDateString('en-GB', {day:'numeric',month:'short',year:'numeric'});
             html += '<div class="data-row"><span class="data-key">Registered</span><span class="data-val ' + (score >= 30 ? 'red' : 'muted') + '">' + regDisplay + '</span></div>';
         }
         if (domainAge) html += '<div class="data-row"><span class="data-key">Age</span><span class="data-val green">' + domainAge + '</span></div>';
         if (resolvedIP) {
-            html += '<div class="data-row"><span class="data-key">IP</span><span class="data-val"><a onclick="setAndLookup(\'ip\',\'' + resolvedIP + '\')" style="color:var(--blue-bright);cursor:pointer;text-decoration:none;">' + resolvedIP + '</a></span></div>';
+            html += '<div class="data-row"><span class="data-key">IP</span><span class="data-val">' + lookupAnchor('ip', resolvedIP, resolvedIP, ' style="color:var(--blue-bright);cursor:pointer;text-decoration:none;"') + '</span></div>';
         }
         if (ns && ns.Answer) {
-            html += '<div class="data-row"><span class="data-key">Nameservers</span><span class="data-val muted" style="font-size:11px;">' + ns.Answer.slice(0,2).map(function(n) { return n.data.replace(/\.$/,''); }).join(', ') + '</span></div>';
+            html += '<div class="data-row"><span class="data-key">Nameservers</span><span class="data-val muted" style="font-size:11px;">' + escHtml(ns.Answer.slice(0,2).map(function(n) { return String(n.data || '').replace(/\.$/,''); }).join(', ')) + '</span></div>';
         }
         html += '</div>';
 
@@ -3933,17 +3998,17 @@ function checkEmail() {
         if (hasSPF || hasDMARC) {
             html += '<div class="dns-section fade-in" style="margin-top:10px;"><div class="card-title">Record Details</div>';
             if (hasSPF) {
-                html += '<div class="dns-record"><span class="dns-type-badge dns-TXT">SPF</span><span class="dns-record-data" style="font-size:11px;word-break:break-all;">' + spfRecord.replace(/"/g, '') + '</span></div>';
+                html += '<div class="dns-record"><span class="dns-type-badge dns-TXT">SPF</span><span class="dns-record-data" style="font-size:11px;word-break:break-all;">' + escHtml(spfRecord) + '</span></div>';
             }
             if (hasDMARC && dmarcRecord) {
-                html += '<div class="dns-record"><span class="dns-type-badge dns-TXT">DMARC</span><span class="dns-record-data" style="font-size:11px;word-break:break-all;">' + dmarcRecord.replace(/"/g, '') + '</span></div>';
+                html += '<div class="dns-record"><span class="dns-type-badge dns-TXT">DMARC</span><span class="dns-record-data" style="font-size:11px;word-break:break-all;">' + escHtml(dmarcRecord) + '</span></div>';
             }
             html += '</div>';
         }
 
         // Full IP report link
         if (resolvedIP) {
-            html += '<div style="margin-top:10px;text-align:center;"><a onclick="setAndLookup(\'ip\',\'' + resolvedIP + '\')" style="color:var(--blue-bright);cursor:pointer;text-decoration:none;font-size:13px;font-family:JetBrains Mono,monospace;">Full IP report for ' + resolvedIP + ' →</a></div>';
+            html += '<div style="margin-top:10px;text-align:center;">' + lookupAnchor('ip', resolvedIP, 'Full IP report for ' + resolvedIP + ' →', ' style="color:var(--blue-bright);cursor:pointer;text-decoration:none;font-size:13px;font-family:JetBrains Mono,monospace;"') + '</div>';
         }
 
         var dmarcPolicy = '';
@@ -3961,10 +4026,10 @@ function checkEmail() {
         ], 'emailcheck', input));
         // Report button
         html += '<div style="margin-top:12px;display:flex;gap:8px;align-items:center;">';
-        html += '<button class="action-btn" onclick="showDomainReportForm(\'' + domain + '\', \'sender\')"><svg viewBox="0 0 24 24" style="width:14px;height:14px;"><path d="M12 9v2m0 4h.01M5.07 19H19a2.12 2.12 0 001.83-3.19L13.83 4.65a2.12 2.12 0 00-3.66 0L3.24 15.81A2.12 2.12 0 005.07 19z"/></svg> Report this sender</button>';
+        html += '<button type="button" class="action-btn" data-domain="' + escHtml(domain) + '" data-check-type="sender" onclick="showDomainReportForm(this.getAttribute(\'data-domain\'), this.getAttribute(\'data-check-type\'))"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width:14px;height:14px;"><path d="M12 9v2m0 4h.01M5.07 19H19a2.12 2.12 0 001.83-3.19L13.83 4.65a2.12 2.12 0 00-3.66 0L3.24 15.81A2.12 2.12 0 005.07 19z"/></svg> Report this sender</button>';
         html += '</div>';
-        html += '<div id="domain-report-form"></div>';
-        html += '<div id="domain-reports"></div>';
+        html += '<div class="domain-report-form"></div>';
+        html += '<div class="domain-reports"></div>';
 
         results.innerHTML = html;
         setWatchSlot('email-watch', domain);
@@ -3979,18 +4044,29 @@ function checkEmail() {
         } catch(e) {}
 
         // Load community reports
-        loadDomainReports(domain);
+        loadDomainReports(domain, 'sender');
 
         btn.disabled = false; btn.textContent = 'Check Sender';
     });
 }
 
 // ── Domain Reporting Functions ───────────────────────────────────────────────
-function loadDomainReports(domain) {
+function domainPane(checkType) {
+    return document.getElementById(checkType === 'sender' ? 'tab-emailcheck' : 'tab-urlcheck');
+}
+function domainReportForm(checkType) {
+    var pane = domainPane(checkType);
+    return pane ? pane.querySelector('.domain-report-form') : null;
+}
+function domainReportList(checkType) {
+    var pane = domainPane(checkType);
+    return pane ? pane.querySelector('.domain-reports') : null;
+}
+function loadDomainReports(domain, checkType) {
     fetch(TOOLS_API + '/domain-reports/' + encodeURIComponent(domain))
         .then(function(r) { return r.json(); })
         .then(function(d) {
-            var el = document.getElementById('domain-reports');
+            var el = domainReportList(checkType);
             if (!el || d.total_reports === 0) return;
             var catLabels = {spam:'Spam',phishing:'Phishing',malware:'Malware',scam:'Scam',impersonation:'Impersonation',other:'Other'};
             var html = '<div class="result-card" style="margin-top:10px;">';
@@ -3998,7 +4074,7 @@ function loadDomainReports(domain) {
             if (d.total_checks > 0) html += '<div style="font-size:11px;color:var(--text-faint);margin-bottom:8px;">Checked ' + d.total_checks + ' times by ignixip users</div>';
             for (var i = 0; i < d.categories.length; i++) {
                 var cat = d.categories[i];
-                html += '<span class="risk-factor risk-factor-red" style="margin-right:6px;">' + (catLabels[cat.category] || cat.category) + ' (' + cat.count + ')</span>';
+                html += '<span class="risk-factor risk-factor-red" style="margin-right:6px;">' + escHtml(catLabels[cat.category] || cat.category) + ' (' + escHtml(cat.count) + ')</span>';
             }
             if (d.recent && d.recent.length > 0) {
                 html += '<div style="margin-top:10px;">';
@@ -4006,8 +4082,8 @@ function loadDomainReports(domain) {
                     var r = d.recent[j];
                     var date = new Date(r.date + 'Z').toLocaleDateString('en-GB', {day:'numeric',month:'short',year:'numeric'});
                     html += '<div style="font-size:11px;color:var(--text-faint);padding:3px 0;border-top:1px solid var(--border);">';
-                    html += '<span style="color:var(--text-muted);">' + (catLabels[r.category] || r.category) + '</span>';
-                    if (r.comment) html += ' — ' + r.comment;
+                    html += '<span style="color:var(--text-muted);">' + escHtml(catLabels[r.category] || r.category) + '</span>';
+                    if (r.comment) html += ' — ' + escHtml(r.comment);
                     html += ' <span style="color:var(--text-faint);">(' + date + ')</span>';
                     html += '</div>';
                 }
@@ -4019,11 +4095,10 @@ function loadDomainReports(domain) {
         .catch(function() {});
 }
 
-var selectedDomainReportCat = '';
 function showDomainReportForm(domain, checkType) {
-    var existing = document.getElementById('domain-report-form');
+    var existing = domainReportForm(checkType);
     if (!existing) return;
-    if (existing.innerHTML) { existing.innerHTML = ''; return; }
+    if (existing.innerHTML) { existing.innerHTML = ''; delete existing.dataset.category; return; }
     var catLabels = [
         {val:'spam', label:'Spam'},
         {val:'phishing', label:'Phishing'},
@@ -4033,24 +4108,24 @@ function showDomainReportForm(domain, checkType) {
         {val:'other', label:'Other'}
     ];
     var html = '<div class="result-card" style="margin-top:8px;border-color:var(--amber);">';
-    html += '<div class="card-title" style="color:var(--amber);">Report ' + domain + '</div>';
+    html += '<div class="card-title" style="color:var(--amber);">Report ' + escHtml(domain) + '</div>';
     html += '<div style="margin-bottom:10px;font-size:12px;color:var(--text-muted);">Help the community — flag this ' + (checkType === 'sender' ? 'sender' : 'URL') + ' as suspicious.</div>';
     html += '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">';
     for (var i = 0; i < catLabels.length; i++) {
-        html += '<button class="filter-btn" onclick="selectDomainReportCat(this,\'' + catLabels[i].val + '\')" style="padding:5px 12px;border-radius:6px;border:1px solid var(--border2);background:transparent;color:var(--text-dim);font-size:11px;cursor:pointer;">' + catLabels[i].label + '</button>';
+        html += '<button type="button" class="filter-btn" data-cat="' + escHtml(catLabels[i].val) + '" onclick="selectDomainReportCat(this)" style="padding:5px 12px;border-radius:6px;border:1px solid var(--border2);background:transparent;color:var(--text-dim);font-size:11px;cursor:pointer;">' + escHtml(catLabels[i].label) + '</button>';
     }
     html += '</div>';
-    html += '<input type="text" id="domain-report-comment" placeholder="Optional: describe what you received" style="width:100%;padding:8px 12px;border-radius:6px;border:1px solid var(--border2);background:var(--surface);color:var(--text);font-size:12px;outline:none;margin-bottom:10px;">';
+    html += '<input type="text" class="domain-report-comment" aria-label="Report comment" placeholder="Optional: describe what you received" style="width:100%;padding:8px 12px;border-radius:6px;border:1px solid var(--border2);background:var(--surface);color:var(--text);font-size:12px;outline:none;margin-bottom:10px;">';
     html += '<div style="display:flex;gap:8px;align-items:center;">';
-    html += '<button class="action-btn" onclick="submitDomainReport(\'' + domain + '\', \'' + checkType + '\')" style="background:var(--amber);color:var(--bg);font-weight:600;">Submit Report</button>';
-    html += '<button class="action-btn" onclick="document.getElementById(\'domain-report-form\').innerHTML=\'\'">Cancel</button>';
-    html += '<span id="domain-report-status" style="font-size:11px;color:var(--text-faint);"></span>';
+    html += '<button type="button" class="action-btn" data-domain="' + escHtml(domain) + '" data-check-type="' + escHtml(checkType) + '" onclick="submitDomainReport(this)" style="background:var(--amber);color:var(--bg);font-weight:600;">Submit Report</button>';
+    html += '<button type="button" class="action-btn" onclick="var f=this.closest(\'.domain-report-form\'); if(f){f.innerHTML=\'\'; delete f.dataset.category;}">Cancel</button>';
+    html += '<span class="domain-report-status" style="font-size:11px;color:var(--text-faint);"></span>';
     html += '</div></div>';
     existing.innerHTML = html;
 }
 
-function selectDomainReportCat(btn, cat) {
-    var form = document.getElementById('domain-report-form');
+function selectDomainReportCat(btn) {
+    var form = btn.closest('.domain-report-form');
     if (!form) return;
     form.querySelectorAll('.filter-btn').forEach(function(b) {
         b.style.background = 'transparent';
@@ -4060,44 +4135,44 @@ function selectDomainReportCat(btn, cat) {
     btn.style.background = 'rgba(251,191,36,0.12)';
     btn.style.color = 'var(--amber)';
     btn.style.borderColor = 'var(--amber)';
-    selectedDomainReportCat = cat;
+    form.dataset.category = btn.getAttribute('data-cat') || '';
 }
 
-function submitDomainReport(domain, checkType) {
-    if (!selectedDomainReportCat) {
-        document.getElementById('domain-report-status').textContent = 'Select a category';
-        document.getElementById('domain-report-status').style.color = 'var(--red)';
+function submitDomainReport(btn) {
+    var form = btn.closest('.domain-report-form');
+    if (!form) return;
+    var domain = btn.getAttribute('data-domain');
+    var checkType = btn.getAttribute('data-check-type');
+    var status = form.querySelector('.domain-report-status');
+    var commentEl = form.querySelector('.domain-report-comment');
+    if (!form.dataset.category) {
+        if (status) { status.textContent = 'Select a category'; status.style.color = 'var(--red)'; }
         return;
     }
-    var comment = document.getElementById('domain-report-comment').value.trim();
-    var status = document.getElementById('domain-report-status');
-    status.textContent = 'Submitting...';
-    status.style.color = 'var(--text-dim)';
+    var comment = commentEl ? commentEl.value.trim() : '';
+    if (status) { status.textContent = 'Submitting...'; status.style.color = 'var(--text-dim)'; }
 
     fetch(TOOLS_API + '/report-domain', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ domain: domain, check_type: checkType, category: selectedDomainReportCat, comment: comment })
+        body: JSON.stringify({ domain: domain, check_type: checkType, category: form.dataset.category, comment: comment })
     })
     .then(function(r) { return r.json(); })
     .then(function(d) {
         if (d.error) {
-            status.textContent = d.error;
-            status.style.color = 'var(--red)';
+            if (status) { status.textContent = d.error; status.style.color = 'var(--red)'; }
         } else {
-            status.textContent = 'Reported — thank you!';
-            status.style.color = 'var(--green)';
+            if (status) { status.textContent = 'Reported — thank you!'; status.style.color = 'var(--green)'; }
             showToast('Domain reported — ' + d.report_count + ' total reports');
-            selectedDomainReportCat = '';
+            delete form.dataset.category;
             setTimeout(function() {
-                document.getElementById('domain-report-form').innerHTML = '';
-                loadDomainReports(domain);
+                form.innerHTML = '';
+                loadDomainReports(domain, checkType);
             }, 1500);
         }
     })
     .catch(function() {
-        status.textContent = 'Failed to submit';
-        status.style.color = 'var(--red)';
+        if (status) { status.textContent = 'Failed to submit'; status.style.color = 'var(--red)'; }
     });
 }
 
@@ -4123,9 +4198,8 @@ function newsHostOk(url, hosts) {
 }
 
 function newsPlain(html) {
-    var d = document.createElement('div');
-    d.innerHTML = String(html || '');
-    return (d.textContent || d.innerText || '').replace(/\s+/g, ' ').trim();
+    var doc = new DOMParser().parseFromString(String(html || ''), 'text/html');
+    return (doc.body.textContent || '').replace(/\s+/g, ' ').trim();
 }
 
 function newsClip(s, n) {
@@ -4170,7 +4244,10 @@ function renderNewsGrid(items) {
     grid.innerHTML = picked.map(function(item) {
         var when = newsDate(item.pubDate);
         var meta = item.source + (when ? ' · ' + when : '');
-        return '<a href="' + escHtml(item.link) + '" target="_blank" rel="noopener noreferrer"><small>' + escHtml(meta) + '</small>' + escHtml(newsClip(item.title, 110)) + '</a>';
+        var href = safeHref(item.link);
+        var inner = '<small>' + escHtml(meta) + '</small>' + escHtml(newsClip(item.title, 110));
+        if (!href) return '<span>' + inner + '</span>';
+        return '<a href="' + href + '" target="_blank" rel="noopener noreferrer">' + inner + '</a>';
     }).join('');
 }
 
@@ -4258,17 +4335,20 @@ function loadNewsBanner() {
         });
 }
 
-function showRouteError(tab) {
+function showRouteError(tab, raw) {
     var ids = { ip: 'ip-results', dns: 'dns-results', bl: 'bl-results', whois: 'whois-results', asn: 'asn-results', tools: 'tools-results', urlcheck: 'url-results', emailcheck: 'email-results' };
+    var inputs = { ip: 'ip-input', dns: 'dns-input', bl: 'bl-input', whois: 'whois-input', asn: 'asn-input', tools: 'tools-input', urlcheck: 'url-input', emailcheck: 'email-input' };
+    var input = document.getElementById(inputs[tab] || '');
+    if (input && raw) input.value = raw;
     var el = document.getElementById(ids[tab] || '');
-    if (el) el.innerHTML = '<div class="error-card">That link does not contain a valid lookup.</div>';
+    if (el) el.innerHTML = '<div class="error-card">Could not look up "' + escHtml(raw || '') + '" — that link does not contain a valid lookup.</div>';
 }
 
-function openCleanTab(tab) {
+function openCleanTab(tab, raw) {
     if (window.ignixShare) window.ignixShare.clearNoindex();
     history.replaceState({}, '', '/?tab=' + encodeURIComponent(tab));
     switchTab(tab, { silent: true });
-    showRouteError(tab);
+    showRouteError(tab, raw);
 }
 
 window.addEventListener('load', function() {
@@ -4283,7 +4363,7 @@ window.addEventListener('load', function() {
     if (carried) {
         var carriedValue = window.ignixShare ? window.ignixShare.normalize(carried.tab, carried.value) : '';
         if (!carriedValue) {
-            openCleanTab(carried.tab);
+            openCleanTab(carried.tab, carried.value);
             return;
         }
         history.replaceState({}, '', window.ignixShare.homepageQuery(carried.tab, carriedValue));
@@ -4309,8 +4389,10 @@ window.addEventListener('load', function() {
     if (params.get('q') && !params.get('tab') && params.get('full') !== '1') {
         var heroValue = window.ignixShare ? window.ignixShare.normalizeHero(params.get('q')) : '';
         if (!heroValue) {
+            var rejectedQuery = params.get('q') || '';
             if (window.ignixShare) window.ignixShare.clearNoindex();
             history.replaceState({}, '', '/');
+            showReflectedQuery(rejectedQuery);
             return;
         }
         heroSearch(heroValue);
@@ -4344,7 +4426,7 @@ window.addEventListener('load', function() {
     }
     var cleaned = window.ignixShare.normalize(tab, raw);
     if (!cleaned) {
-        openCleanTab(tab);
+        openCleanTab(tab, raw);
         return;
     }
     if (params.get('full') !== '1' && (tab === 'ip' || tab === 'asn') && goIndexable(cleaned)) return;
