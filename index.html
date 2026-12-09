@@ -1296,24 +1296,27 @@ function doIPLookup(ip, originalDomain) {
     var abusePromise = fetch('https://portal.ignix.co.uk/api/abuseipdb/' + encodeURIComponent(ip))
         .then(function(r) { return r.json(); }).catch(function() { return null; });
 
-    // ipapi.co is the location text my-ip.html prefers. ipinfo (via /ipinfo) fills the
-    // same fields when ipapi has no city, so the two pages don't name different towns.
-    var geoPromise = fetch('https://ipapi.co/' + encodeURIComponent(ip) + '/json/')
-        .then(function(r) { return r.json(); })
-        .then(function(d) {
-            if (!d || d.error || !d.city) return null;
-            return {
-                lat: parseFloat(d.latitude),
-                lng: parseFloat(d.longitude),
-                city: d.city,
-                region: d.region,
-                country: d.country_name,
-                countryCode: d.country_code || d.country,
-                postal: d.postal,
-                timezone: d.timezone
-            };
-        })
-        .catch(function() { return null; });
+    // Location text prefers tools.ignixip.com/ipinfo, the same order as my-ip.html.
+    // ipapi.co fills the same fields only when that proxy fails or returns no city,
+    // so the two pages name the same place.
+    function ipapiGeo() {
+        return fetch('https://ipapi.co/' + encodeURIComponent(ip) + '/json/')
+            .then(function(r) { return r.json(); })
+            .then(function(d) {
+                if (!d || d.error || !d.city) return null;
+                return {
+                    lat: parseFloat(d.latitude),
+                    lng: parseFloat(d.longitude),
+                    city: d.city,
+                    region: d.region,
+                    country: d.country_name,
+                    countryCode: d.country_code || d.country,
+                    postal: d.postal,
+                    timezone: d.timezone
+                };
+            })
+            .catch(function() { return null; });
+    }
 
     // DNSBL checks — use IPv6-specific lists when needed
     var reversed = reverseIP(ip);
@@ -1346,23 +1349,40 @@ function doIPLookup(ip, originalDomain) {
         })
         .catch(function() { return { ptr: null, confirmed: false }; });
 
+    function renderLookup(record, geo) {
+        record.originalDomain = originalDomain;
+        Promise.all([vpnPromise, rdapPromise, abusePromise, dnsblPromise, ptrPromise, Promise.resolve(geo)]).then(function(extra) {
+            renderIPResults(record, extra[0], extra[1], extra[2], extra[3], extra[4], extra[5]);
+        });
+        ipBtn.disabled = false; ipBtn.textContent = 'Look Up';
+    }
+
+    function useFallback(d) {
+        ipapiGeo().then(function(geo) {
+            if (d && !d.error) {
+                renderLookup(d, geo);
+                return;
+            }
+            if (geo && geo.city) {
+                renderLookup({ ip: ip }, geo);
+                return;
+            }
+            if (d && d.error) {
+                ipResults.innerHTML = '<div class="error-card">Could not look up "' + escHtml(ip) + '" — ' + escHtml(d.error && d.error.message || 'invalid IP') + '</div>' + shareBarHtml('ip', ip);
+            } else {
+                ipResults.innerHTML = '<div class="error-card">Lookup failed — check your connection</div>' + shareBarHtml('ip', ip);
+            }
+            ipBtn.disabled = false; ipBtn.textContent = 'Look Up';
+        });
+    }
+
     fetch('https://tools.ignixip.com/ipinfo/' + encodeURIComponent(ip))
         .then(function(r) { return r.json(); })
         .then(function(d) {
-            if (d.error) {
-                ipResults.innerHTML = '<div class="error-card">Could not look up "' + escHtml(ip) + '" — ' + escHtml(d.error && d.error.message || 'invalid IP') + '</div>' + shareBarHtml('ip', ip);
-            } else {
-                d.originalDomain = originalDomain;
-                Promise.all([vpnPromise, rdapPromise, abusePromise, dnsblPromise, ptrPromise, geoPromise]).then(function(extra) {
-                    renderIPResults(d, extra[0], extra[1], extra[2], extra[3], extra[4], extra[5]);
-                });
-            }
-            ipBtn.disabled = false; ipBtn.textContent = 'Look Up';
+            if (d && !d.error && d.city) renderLookup(d, null);
+            else useFallback(d);
         })
-        .catch(function() {
-            ipResults.innerHTML = '<div class="error-card">Lookup failed — check your connection</div>' + shareBarHtml('ip', ip);
-            ipBtn.disabled = false; ipBtn.textContent = 'Look Up';
-        });
+        .catch(function() { useFallback(null); });
 }
 
 // ── Risk Score Calculation ───────────────────────────────────────────────────
@@ -1892,7 +1912,7 @@ function renderIPResults(d, vpnData, rdapData, abuseData, dnsblResults, ptrData,
     // Load IP history timeline
     loadIPHistory(ip);
 
-    // Initialize map after DOM update — prefer ipapi.co coords for accuracy
+    // Initialize map after DOM update — proxy coordinates, or ipapi.co when that fallback supplied the city
     var mapLat, mapLng, hasCoords = false;
     if (geoData && geoData.lat && geoData.lng) {
         mapLat = geoData.lat;
